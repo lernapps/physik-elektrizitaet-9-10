@@ -98,16 +98,16 @@ blocks:
         id: schnipsel-springt-weg
         text: Der Schnipsel springt zum Ballon, bleibt kurz hängen und wird dann abgestoßen. Warum?
         options:
-          - text: Er hat vom Ballon Elektronen aufgenommen und ist jetzt negativ wie der Ballon.
+          - text: Er hat vom Ballon Elektronen bekommen und ist nun negativ wie dieser.
             correct: true
             info: Bei der Berührung gehen Elektronen vom Ballon auf den Schnipsel über. Dann sind beide negativ und stoßen sich ab.
-          - text: Er hat seine Ladung verloren und ist darum nicht mehr neutral.
+          - text: Er hat bei der Berührung Ladung verloren und ist nicht mehr neutral.
             correct: false
             info: Der Schnipsel war neutral. Er hat Elektronen bekommen, nicht verloren.
           - text: Der Ballon hat nach einiger Zeit wieder alle Elektronen zurückgezogen.
             correct: false
             info: Elektronen werden nicht zurückgezogen. Sie wandern bei der Berührung auf den Schnipsel.
-          - text: Die Anziehung wird mit der Zeit schwächer, bis nichts mehr hält.
+          - text: Die Anziehung wird mit der Zeit schwächer, bis nichts mehr halten kann.
             correct: false
             info: Dann würde der Schnipsel einfach herunterfallen. Er wird aber weggestoßen, weil gleichnamige Ladungen sich abstoßen.
         explanation: Bei der Berührung gleicht sich Ladung aus. Der Schnipsel wird negativ wie der Ballon, und gleichnamige Ladungen stoßen sich ab.
@@ -124,16 +124,16 @@ blocks:
         id: blitz
         text: Was geschieht bei einem Blitz?
         options:
-          - text: Elektronen springen durch die Luft von einem Pol zum anderen und gleichen die Ladungen aus.
+          - text: Elektronen springen durch die Luft und gleichen die Ladungen aus.
             correct: true
             info: Zwischen Wolke und Erde hat sich ein Unterschied der Ladung aufgebaut. Der Blitz gleicht ihn aus.
-          - text: Die Wolke erzeugt beim Blitz neue Ladung aus der Luft.
+          - text: Die Wolke erzeugt beim Blitz neue Ladung aus der Luft ringsum.
             correct: false
             info: Es entsteht keine neue Ladung. Vorhandene Ladungen wandern.
-          - text: Positive Ladungen fallen aus der Wolke zur Erde.
+          - text: Positive Ladungen fallen aus der Wolke zur Erde und gleichen aus.
             correct: false
             info: Wandern können nur Elektronen. Der Ladungsausgleich geschieht mit ihnen.
-          - text: Die Wolke wird durch den Blitz elektrisch aufgeladen.
+          - text: Die Wolke wird durch den Blitz erst richtig elektrisch aufgeladen.
             correct: false
             info: Aufgeladen wurde sie vorher durch die Bewegung in der Wolke. Der Blitz entlädt sie.
         explanation: Ein Blitz ist ein Ladungsausgleich über eine große Strecke, wie der Funke an der Türklinke im Kleinen.

@@ -110,16 +110,16 @@ blocks:
         id: kern-beim-reiben
         text: "Warum wandern beim Reiben Elektronen, aber nie Kerne?"
         options:
-          - text: Die Elektronen sind außen in der Hülle und halten schwächer als der Kern im Inneren.
+          - text: Die Elektronen sitzen außen und lockerer als der Kern im Inneren.
             correct: true
             info: Die Kerne sitzen fest in der Mitte der Atome. Elektronen der äußeren Hülle lassen sich lösen.
-          - text: Kerne sind schwerer, aber sonst könnten sie auch wandern.
+          - text: Kerne sind schwerer, aber sonst könnten auch sie genauso wandern.
             correct: false
             info: Die Masse ist nicht der Grund. Kerne sind fest im Körper gebunden, so wie die Atome selbst.
-          - text: Weil Kerne negativ geladen sind und sich selbst abstoßen.
+          - text: Weil Kerne negativ geladen sind und sich daher gegenseitig abstoßen.
             correct: false
             info: Kerne sind positiv, nicht negativ. Elektronen sind negativ.
-          - text: Es wandern beide, aber die Kerne wandern langsamer.
+          - text: Es wandern beide, aber die Kerne wandern dabei deutlich langsamer.
             correct: false
             info: Beim Reiben wandern nur Elektronen. Kerne bleiben in ihrem Körper.
         explanation: Der Kern liegt tief im Atom und bleibt. Elektronen der äußeren Hülle können zu einem anderen Körper wechseln.

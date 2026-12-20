@@ -98,16 +98,16 @@ blocks:
         id: ohm-immer
         text: Ein Schüler sagt, das ohmsche Gesetz gelte für jedes Bauteil. Was erwiderst du?
         options:
-          - text: Bei der Glühlampe nicht, denn ihr Widerstand ändert sich mit der Temperatur.
+          - text: Bei der Glühlampe nicht, denn ihr Widerstand ändert sich mit der Wärme.
             correct: true
             info: "Die Kennlinie der Lampe ist gekrümmt. Das Verhältnis U : I ist nicht überall gleich."
-          - text: Es gilt, aber nur bei hoher Spannung.
+          - text: Es gilt immer, aber erst bei sehr hoher Spannung am Bauteil selbst.
             correct: false
             info: Die Höhe der Spannung entscheidet nicht. Es kommt auf die Temperatur und das Bauteil an.
-          - text: Es gilt nur für Kupfer, nicht für andere Metalle.
+          - text: Es gilt nur für Kupfer, nicht aber für Eisen oder andere Metalle.
             correct: false
             info: Es gilt für alle Metalldrähte bei gleicher Temperatur, nicht nur für Kupfer.
-          - text: Es gilt nur für Gleichstrom aus einer Batterie.
+          - text: Es gilt nur für Gleichstrom aus einer Batterie, nicht für Steckdosen.
             correct: false
             info: Für Metalldrähte gilt es auch bei Wechselspannung, solange die Temperatur gleich bleibt.
         explanation: Das ohmsche Gesetz gilt für Metalldrähte bei gleicher Temperatur, nicht für jedes Bauteil.

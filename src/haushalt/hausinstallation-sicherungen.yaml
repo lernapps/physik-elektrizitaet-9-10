@@ -105,16 +105,16 @@ blocks:
         id: schutz-mensch
         text: Jemand fasst mit nassen Händen an eine blanke Leitung. Die 16-A-Sicherung löst nicht aus. Warum nicht?
         options:
-          - text: Durch den Menschen fließen weniger als 16 A, und die Sicherung schützt nur die Leitung.
+          - text: Der Strom durch den Menschen bleibt unter 16 A, die Leitung ist geschützt.
             correct: true
             info: Auch weniger als 16 A kann tödlich sein. Der Schutz des Menschen ist eine andere Einrichtung als die Sicherung.
-          - text: Die Sicherung ist defekt und hätte auslösen müssen.
+          - text: Die Sicherung ist defekt und hätte bei Berührung sofort auslösen müssen.
             correct: false
             info: Sie arbeitet richtig. Sie ist für den Schutz der Leitung gebaut, nicht für den des Menschen.
-          - text: Die Sicherung löst bei einem Stromschlag nur nach einer Minute aus.
+          - text: Die Sicherung löst bei einem Stromschlag erst nach etwa einer Minute aus.
             correct: false
             info: Es kommt nicht auf die Zeit an. Der Strom durch den Menschen bleibt unter dem Auslösewert der Sicherung.
-          - text: Bei Menschen fließt kein Strom, denn der Körper ist ein Nichtleiter.
+          - text: Bei Menschen fließt kein Strom, denn der Körper ist ein Nichtleiter wie Gummi.
             correct: false
             info: Der Körper leitet, besonders mit nassen Händen. Deshalb sind Stromschläge gefährlich.
         explanation: Eine Sicherung schützt die Leitung vor Überhitzung. Menschen schützen andere Einrichtungen wie der FI-Schutzschalter.
@@ -122,10 +122,10 @@ blocks:
         id: kurzschluss
         text: Bei einem Kurzschluss löst die Sicherung sofort aus. Wie kommt das?
         options:
-          - text: Der Widerstand ist fast null, also fließt nach I = U durch R ein sehr großer Strom.
+          - text: Der Widerstand ist fast null, also fließt ein sehr großer Strom.
             correct: true
             info: Der Strom steigt weit über 16 A, und die Leitung würde in kurzer Zeit heiß.
-          - text: Die Spannung steigt bei einem Kurzschluss stark an.
+          - text: Die Spannung steigt bei einem Kurzschluss stark über 230 V an.
             correct: false
             info: Die Spannung bleibt bei 230 V. Es ist der Widerstand, der fast verschwindet.
           - text: Der Widerstand ist sehr groß, also fließt gar kein Strom mehr.

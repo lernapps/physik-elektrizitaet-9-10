@@ -105,16 +105,16 @@ blocks:
         id: kw-kwh
         text: Auf der Stromrechnung steht „1520 kWh“. Was ist das?
         options:
-          - text: Die Energie, die ein Haushalt in einem Jahr in andere Energieformen umgewandelt hat.
+          - text: Die Energie, die der Haushalt in einem Jahr umgewandelt hat.
             correct: true
             info: Kilowattstunden sind eine Einheit der Energie, so wie Joule.
-          - text: Die Leistung, mit der der Haushalt in einem Jahr Strom bezogen hat.
+          - text: Die Leistung, mit der der Haushalt in einem Jahr Strom bezog.
             correct: false
             info: Leistung wird in W oder kW gemessen, nicht in kWh.
           - text: Die Stromstärke, mit der der Haushalt das Netz belastet hat.
             correct: false
             info: Die Stromstärke wird in A gemessen. Eine kWh ist Leistung mal Zeit.
-          - text: Die Menge an Strom, die im Haus verbraucht und nicht mehr da ist.
+          - text: Die Menge Strom, die im Haus verbraucht und nicht mehr da ist.
             correct: false
             info: Strom wird nicht verbraucht. Elektronen laufen im Kreis weiter, die Energie wird umgewandelt.
         explanation: Eine kWh ist Energie, nämlich ein Kilowatt, eine Stunde lang.

@@ -104,16 +104,16 @@ blocks:
         id: effektivwert
         text: "Auf der Steckdose steht 230 V. Was bedeutet das bei Wechselspannung?"
         options:
-          - text: Das ist der Effektivwert, der im Gerät dieselbe Leistung ergäbe wie 230 V Gleichspannung.
+          - text: Der Effektivwert, also die Gleichspannung mit gleicher Leistung.
             correct: true
             info: Der Höchstwert der Wechselspannung ist größer, etwa 325 V. Für die Leistung zählt der Effektivwert.
-          - text: Das ist der höchste Wert, den die Spannung erreicht.
+          - text: Der höchste Wert, den die Spannung bei jeder Schwingung erreicht.
             correct: false
             info: Der Höchstwert liegt bei etwa 325 V. 230 V ist der Effektivwert.
-          - text: Das ist der Mittelwert über eine Schwingung, positiv und negativ gemeinsam.
+          - text: Der Mittelwert über eine Schwingung, positiv und negativ gemeinsam.
             correct: false
             info: Der Mittelwert der Spannung ist null, weil sie positiv und negativ gleich oft ist. Der Effektivwert ist etwas anderes.
-          - text: Das ist die Spannung, die gerade anliegt, sie bleibt immer gleich.
+          - text: Die Spannung, die gerade anliegt, sie bleibt immer gleich.
             correct: false
             info: Bei Wechselspannung ändert sich der Wert ständig. 230 V ist ein Kennwert dafür.
         explanation: Der Effektivwert 230 V ist die Gleichspannung, die dieselbe Leistung ergäbe.

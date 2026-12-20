@@ -129,16 +129,16 @@ blocks:
         id: reihe-groesser
         text: Eine Lichterkette hat viele gleiche Lampen in Reihe. Was passiert mit dem Gesamtwiderstand, wenn eine Lampe mehr dazukommt?
         options:
-          - text: Er wird größer, denn die Elektronen müssen durch einen weiteren Widerstand.
+          - text: Er wird größer, denn die Elektronen müssen durch noch eine Lampe.
             correct: true
             info: In der Reihenschaltung addieren sich die Widerstände, der Gesamtwiderstand wächst.
-          - text: Er wird kleiner, denn mehr Lampen sind mehr Wege.
+          - text: Er wird kleiner, denn mehr Lampen bedeuten mehr Wege für den Strom.
             correct: false
             info: Mehr Wege hintereinander sind nicht mehr Wege nebeneinander. Das wäre die Parallelschaltung.
-          - text: Er bleibt gleich, denn alle Lampen sind gleich.
+          - text: Er bleibt gleich, denn alle Lampen der Kette sind gleich gebaut.
             correct: false
             info: Jede zusätzliche Lampe hemmt den Strom zusätzlich.
-          - text: Er hängt nur von der Batterie ab, nicht von den Lampen.
+          - text: Er hängt nur von der Batterie ab und nicht von den Lampen darin.
             correct: false
             info: Der Widerstand gehört zu den Bauteilen. Die Batterie bestimmt die Spannung, nicht den Widerstand.
         explanation: "Reihe: Widerstände addieren sich, der Gesamtwiderstand wächst mit jeder Lampe."
