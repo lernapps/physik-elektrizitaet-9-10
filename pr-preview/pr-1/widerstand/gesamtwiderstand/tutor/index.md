@@ -56,7 +56,7 @@ Den Gesamtwiderstand von Reihen- und Parallelschaltungen berechnen und mit Elekt
 Zwei Widerstände zusammen wirken wie ein einziger. Wie groß ist er? Nach dieser Seite berechnest du den
 Gesamtwiderstand von Reihen- und Parallelschaltungen und siehst vorher, ob er größer oder kleiner wird.
 
-Stelle in der Lupe einen Draht mit **2 m** Länge und **0,1 mm²** ein: Er hat 10 Ω. Dann
+In der Lupe ist ein Quadrat mit „+“ ein Atomrumpf und ein Kreis mit „−“ ein Elektron. Stelle einen Draht mit **2 m** Länge und **0,1 mm²** ein: Er hat 10 Ω. Dann
 **verlängere** ihn auf 4 m. Das ist, als hinge ein zweiter, gleicher Draht hinten dran: eine **Reihenschaltung**.
 Danach stelle wieder 2 m ein und mache den Querschnitt doppelt so groß, 0,2 mm². Das ist, als lägen zwei gleiche
 Drähte nebeneinander: eine **Parallelschaltung**. Lies jedes Mal R ab.
@@ -71,14 +71,15 @@ Widerstände **addieren** sich.
 $R_{\text{ges}} = R_1 + R_2$
 
 **Parallelschaltung:** Die Elektronen haben mehrere Wege nebeneinander, wie in einem dickeren Draht. Es fließt mehr
-Strom, der Gesamtwiderstand ist **kleiner** als jeder einzelne. Es addieren sich die Kehrwerte, die Leitwerte:
+Strom, der Gesamtwiderstand ist **kleiner** als jeder einzelne. Es addieren sich die Kehrwerte, also 1 durch R:
 
 $\frac{1}{R_{\text{ges}}} = \frac{1}{R_1} + \frac{1}{R_2} \quad\text{oder}\quad R_{\text{ges}} = \frac{R_1 \cdot R_2}{R_1 + R_2}$
 
 **Merke: Merke**
 
 Reihe: $R_{\text{ges}}$ ist **größer** als der größte Einzelwiderstand. Parallel: $R_{\text{ges}}$ ist **kleiner**
-als der kleinste. Beides lässt sich vor dem Rechnen prüfen. Das Wasserbild passt: Eine zweite Röhre
+als der kleinste. Beides lässt sich vor dem Rechnen prüfen. In einer **gemischten Schaltung** fasst du erst die
+parallelen Widerstände zu einem zusammen und addierst ihn dann zu denen in Reihe. Das Wasserbild passt: Eine zweite Röhre
 nebeneinander lässt mehr Wasser durch.
 
 ### Übung
@@ -87,17 +88,22 @@ nebeneinander lässt mehr Wasser durch.
 
 - Aufgabe `reihe-parallel` (unten)
 
-- Aufgabe `strom-parallel` (unten)
+- Aufgabe `zweiter-widerstand` (unten)
 
 - Aufgabe `parallel-kleiner` (unten)
 
 - Aufgabe `reihe-groesser` (unten)
 
+### Rückblick auf das Kapitel Widerstand und Schaltungen
+
+Du kannst jetzt erklären, wovon der Widerstand eines Drahtes abhängt, eine Messreihe auswerten und den Gesamtwiderstand von
+Schaltungen berechnen. Als Nächstes geht es um das Haus: Leistung, Energie und Sicherungen.
+
 ### Aufgabe parallel-gesamt
 
 - Aufgabe: „Zwei Widerstände mit {a} Ω und {b} Ω sind parallel geschaltet. Wie groß ist der Gesamtwiderstand, in Ω?“
 - Antwortformat: eine Zahl eintippen (Ω)
-- Tipp der App: „Rechne $R = \frac{R_1 \cdot R_2}{R_1 + R_2}$. Das Ergebnis muss kleiner sein als beide Widerstände.“
+- Tipp der App: „Die Formel für parallele Widerstände steht im Abschnitt „Erklärung“.“
 - Lösungsweg:
   - $R_{\text{ges}} = \frac{{a} \cdot {b}}{{a} + {b}} = {answer}\,\Omega$.
 - Typische Fehler und was die App sagt:
@@ -140,98 +146,146 @@ Nr. | a | b | Lösung | F1 | F2
 
 ### Aufgabe reihe-parallel
 
-- Aufgabe: „Ein Widerstand mit {a} Ω liegt in Reihe mit zwei parallelen Widerständen zu je {b} Ω. Wie groß ist der Gesamtwiderstand, in Ω?“
+- Aufgabe: „Ein Widerstand mit {a} Ω liegt in Reihe mit einer Parallelschaltung aus {b} Ω und {c} Ω. Wie groß ist der Gesamtwiderstand, in Ω?“
 - Antwortformat: eine Zahl eintippen (Ω)
 - Tipp der App: „Fasse zuerst die zwei parallelen Widerstände zu einem zusammen. Dieser liegt dann in Reihe mit dem ersten.“
 - Lösungsweg:
-  - Zwei gleiche Widerstände parallel: {b} Ω : 2. In Reihe mit {a} Ω: $R_{\text{ges}} = {a} + {b} : 2 = {answer}\,\Omega$.
+  - Parallel: $\frac{{b} \cdot {c}}{{b} + {c}}$ Ω. In Reihe mit {a} Ω ergibt sich $R_{\text{ges}} = {answer}\,\Omega$.
 - Typische Fehler und was die App sagt:
   - F1: „Du hast alle drei Widerstände addiert. Die zwei parallelen ersetzt zuerst ein einziger Widerstand, der kleiner ist als jeder von ihnen.“
-  - F2: „Du hast nur einen der zwei parallelen Widerstände gezählt. Zwei gleiche parallele Widerstände ergeben die Hälfte eines einzelnen.“
+  - F2: „Du hast den Mittelwert der parallelen Widerstände genommen. Parallel ist der Gesamtwiderstand kleiner als der kleinste.“
 - Link zu Nummer n: `../?reihe-parallel=n&via=tutor#reihe-parallel`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
 
 ```
-Nr. | a | b | Lösung | F1 | F2
-1 | 60 | 60 | 90 Ω | 180 | 120
-2 | 60 | 80 | 100 Ω | 220 | 140
-3 | 50 | 80 | 90 Ω | 210 | 130
-4 | 30 | 80 | 70 Ω | 190 | 110
-5 | 60 | 120 | 120 Ω | 300 | 180
-6 | 30 | 120 | 90 Ω | 270 | 150
-7 | 40 | 20 | 50 Ω | 80 | 60
-8 | 10 | 40 | 30 Ω | 90 | 50
-9 | 40 | 100 | 90 Ω | 240 | 140
-10 | 50 | 100 | 100 Ω | 250 | 150
-11 | 60 | 40 | 80 Ω | 140 | 100
-12 | 40 | 80 | 80 Ω | 200 | 120
-13 | 20 | 20 | 30 Ω | 60 | 40
-14 | 10 | 100 | 60 Ω | 210 | 110
-15 | 20 | 120 | 80 Ω | 260 | 140
-16 | 20 | 100 | 70 Ω | 220 | 120
-17 | 30 | 40 | 50 Ω | 110 | 70
-18 | 50 | 40 | 70 Ω | 130 | 90
-19 | 40 | 60 | 70 Ω | 160 | 100
-20 | 60 | 20 | 70 Ω | 100 | 80
-21 | 10 | 60 | 40 Ω | 130 | 70
-22 | 10 | 80 | 50 Ω | 170 | 90
-23 | 30 | 100 | 80 Ω | 230 | 130
-24 | 50 | 120 | 110 Ω | 290 | 170
-25 | 60 | 100 | 110 Ω | 260 | 160
-26 | 20 | 80 | 60 Ω | 180 | 100
-27 | 30 | 20 | 40 Ω | 70 | 50
-28 | 40 | 120 | 100 Ω | 280 | 160
-29 | 50 | 20 | 60 Ω | 90 | 70
-30 | 50 | 60 | 80 Ω | 170 | 110
-31 | 30 | 60 | 60 Ω | 150 | 90
-32 | 20 | 60 | 50 Ω | 140 | 80
-33 | 40 | 40 | 60 Ω | 120 | 80
-34 | 10 | 120 | 70 Ω | 250 | 130
-35 | 10 | 20 | 20 Ω | 50 | 30
-36 | 20 | 40 | 40 Ω | 100 | 60
+Nr. | a | b | c | Lösung | F1 | F2
+1 | 50 | 30 | 60 | 70 Ω | 140 | 95
+2 | 50 | 60 | 30 | 70 Ω | 140 | 95
+3 | 40 | 60 | 30 | 60 Ω | 130 | 85
+4 | 30 | 60 | 120 | 70 Ω | 210 | 120
+5 | 50 | 120 | 30 | 74 Ω | 200 | 125
+6 | 30 | 60 | 30 | 50 Ω | 120 | 75
+7 | 20 | 60 | 120 | 60 Ω | 200 | 110
+8 | 20 | 30 | 20 | 32 Ω | 70 | 45
+9 | 40 | 60 | 20 | 55 Ω | 120 | 80
+10 | 10 | 20 | 30 | 22 Ω | 60 | 35
+11 | 40 | 60 | 120 | 80 Ω | 220 | 130
+12 | 20 | 20 | 30 | 32 Ω | 70 | 45
+13 | 10 | 120 | 60 | 50 Ω | 190 | 100
+14 | 20 | 120 | 60 | 60 Ω | 200 | 110
+15 | 30 | 30 | 60 | 50 Ω | 120 | 75
+16 | 30 | 20 | 30 | 42 Ω | 80 | 55
+17 | 30 | 120 | 30 | 54 Ω | 180 | 105
+18 | 10 | 60 | 20 | 25 Ω | 90 | 50
+19 | 30 | 30 | 120 | 54 Ω | 180 | 105
+20 | 50 | 60 | 20 | 65 Ω | 130 | 90
+21 | 50 | 20 | 30 | 62 Ω | 100 | 75
+22 | 10 | 30 | 20 | 22 Ω | 60 | 35
+23 | 40 | 20 | 60 | 55 Ω | 120 | 80
+24 | 10 | 60 | 30 | 30 Ω | 100 | 55
+25 | 10 | 30 | 120 | 34 Ω | 160 | 85
+26 | 30 | 30 | 20 | 42 Ω | 80 | 55
+27 | 20 | 30 | 120 | 44 Ω | 170 | 95
+28 | 20 | 60 | 20 | 35 Ω | 100 | 60
+29 | 40 | 30 | 20 | 52 Ω | 90 | 65
+30 | 30 | 20 | 60 | 45 Ω | 110 | 70
+31 | 10 | 60 | 120 | 50 Ω | 190 | 100
+32 | 50 | 120 | 60 | 90 Ω | 230 | 140
+33 | 20 | 120 | 30 | 44 Ω | 170 | 95
+34 | 10 | 30 | 60 | 30 Ω | 100 | 55
+35 | 30 | 120 | 60 | 70 Ω | 210 | 120
+36 | 50 | 30 | 20 | 62 Ω | 100 | 75
+37 | 50 | 60 | 120 | 90 Ω | 230 | 140
+38 | 50 | 20 | 60 | 65 Ω | 130 | 90
+39 | 10 | 120 | 30 | 34 Ω | 160 | 85
+40 | 40 | 120 | 30 | 64 Ω | 190 | 115
+41 | 20 | 30 | 60 | 40 Ω | 110 | 65
+42 | 20 | 20 | 60 | 35 Ω | 100 | 60
+43 | 50 | 30 | 120 | 74 Ω | 200 | 125
+44 | 40 | 30 | 120 | 64 Ω | 190 | 115
+45 | 40 | 20 | 30 | 52 Ω | 90 | 65
+46 | 30 | 60 | 20 | 45 Ω | 110 | 70
+47 | 10 | 20 | 60 | 25 Ω | 90 | 50
+48 | 40 | 30 | 60 | 60 Ω | 130 | 85
+49 | 40 | 120 | 60 | 80 Ω | 220 | 130
+50 | 20 | 60 | 30 | 40 Ω | 110 | 65
 ```
 
-### Aufgabe strom-parallel
+### Aufgabe zweiter-widerstand
 
-- Aufgabe: „An {u} V sind zwei Widerstände mit {a} Ω und {b} Ω parallel angeschlossen. Wie groß ist die Stromstärke in der gemeinsamen Zuleitung, in A?“
-- Antwortformat: eine Zahl eintippen (A)
-- Tipp der App: „Berechne erst den Gesamtwiderstand der Parallelschaltung, dann I = U : R.“
+- Aufgabe: „An {e.u} V sind zwei Widerstände parallel angeschlossen. Einer hat {e.r1} Ω. In der gemeinsamen Leitung fließen {e.i} A. Wie groß ist der zweite Widerstand, in Ω?“
+- Antwortformat: eine Zahl eintippen (Ω)
+- Tipp der App: „Berechne erst den Gesamtwiderstand aus U und I. Welchen Strom nimmt der erste Zweig auf? Der Rest fließt durch den zweiten.“
 - Lösungsweg:
-  - $R_{\text{ges}} = \frac{{a} \cdot {b}}{{a} + {b}}\,\Omega$, dann $I = U / R_{\text{ges}} = {answer}\,\text{A}$.
+  - Der erste Zweig nimmt {e.u} V : {e.r1} Ω auf, den Rest der {e.i} A nimmt der zweite. Daraus folgt für den zweiten Widerstand {answer} Ω.
 - Typische Fehler und was die App sagt:
-  - F1: „Du hast die Widerstände addiert. Parallel ist der Gesamtwiderstand kleiner als jeder einzelne.“
-- Link zu Nummer n: `../?strom-parallel=n&via=tutor#strom-parallel`
+  - F1: „Du hast gerechnet wie in der Reihenschaltung, wo sich die Widerstände addieren. Parallel addieren sich die Stromstärken in den Zweigen.“
+  - F2: „Das ist der Gesamtwiderstand beider Zweige zusammen, nicht der des zweiten.“
+- Link zu Nummer n: `../?zweiter-widerstand=n&via=tutor#zweiter-widerstand`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
 
 ```
-Nr. | u | a | b | Lösung | F1
-1 | 6 | 30 | 60 | 0,3 A | 0,066667
-2 | 24 | 30 | 20 | 2 A | 0,48
-3 | 24 | 30 | 30 | 1,6 A | 0,4
-4 | 6 | 60 | 60 | 0,2 A | 0,05
-5 | 24 | 20 | 30 | 2 A | 0,48
-6 | 6 | 30 | 20 | 0,5 A | 0,12
-7 | 24 | 20 | 20 | 2,4 A | 0,6
-8 | 24 | 60 | 20 | 1,6 A | 0,3
-9 | 6 | 20 | 20 | 0,6 A | 0,15
-10 | 12 | 30 | 60 | 0,6 A | 0,133333
-11 | 24 | 30 | 60 | 1,2 A | 0,266667
-12 | 12 | 20 | 20 | 1,2 A | 0,3
-13 | 12 | 20 | 60 | 0,8 A | 0,15
-14 | 12 | 60 | 60 | 0,4 A | 0,1
-15 | 6 | 20 | 30 | 0,5 A | 0,12
-16 | 12 | 30 | 20 | 1 A | 0,24
-17 | 6 | 30 | 30 | 0,4 A | 0,1
-18 | 12 | 30 | 30 | 0,8 A | 0,2
-19 | 6 | 60 | 20 | 0,4 A | 0,075
-20 | 12 | 20 | 30 | 1 A | 0,24
-21 | 12 | 60 | 20 | 0,8 A | 0,15
-22 | 24 | 60 | 30 | 1,2 A | 0,266667
-23 | 24 | 60 | 60 | 0,8 A | 0,2
-24 | 12 | 60 | 30 | 0,6 A | 0,133333
-25 | 6 | 60 | 30 | 0,3 A | 0,066667
-26 | 24 | 20 | 60 | 1,6 A | 0,3
-27 | 6 | 20 | 60 | 0,4 A | 0,075
+Nr. | e.u | e.r1 | e.i | Lösung | F1 | F2
+1 | 6 | 40 | 0,2 | 120 Ω | −10 | 30
+2 | 6 | 120 | 0,25 | 30 Ω | −96 | 24
+3 | 24 | 60 | 1,6 | 20 Ω | −45 | 15
+4 | 12 | 120 | 0,3 | 60 Ω | −80 | 40
+5 | 24 | 20 | 1,4 | 120 Ω | −2,857143 | 17,142857
+6 | 6 | 30 | 0,25 | 120 Ω | −6 | 24
+7 | 24 | 40 | 0,8 | 120 Ω | −10 | 30
+8 | 12 | 20 | 0,9 | 40 Ω | −6,666667 | 13,333333
+9 | 24 | 60 | 1,2 | 30 Ω | −40 | 20
+10 | 12 | 40 | 0,9 | 20 Ω | −26,666667 | 13,333333
+11 | 24 | 30 | 1,4 | 40 Ω | −12,857143 | 17,142857
+12 | 24 | 20 | 2 | 30 Ω | −8 | 12
+13 | 12 | 40 | 0,7 | 30 Ω | −22,857143 | 17,142857
+14 | 24 | 30 | 2 | 20 Ω | −18 | 12
+15 | 12 | 30 | 1 | 20 Ω | −18 | 12
+16 | 12 | 60 | 0,5 | 40 Ω | −36 | 24
+17 | 12 | 20 | 1 | 30 Ω | −8 | 12
+18 | 6 | 40 | 0,35 | 30 Ω | −22,857143 | 17,142857
+19 | 12 | 120 | 0,4 | 40 Ω | −90 | 30
+20 | 12 | 60 | 0,3 | 120 Ω | −20 | 40
+21 | 6 | 30 | 0,5 | 20 Ω | −18 | 12
+22 | 24 | 60 | 1 | 40 Ω | −36 | 24
+23 | 12 | 120 | 0,5 | 30 Ω | −96 | 24
+24 | 6 | 30 | 0,35 | 40 Ω | −12,857143 | 17,142857
+25 | 6 | 20 | 0,35 | 120 Ω | −2,857143 | 17,142857
+26 | 6 | 30 | 0,3 | 60 Ω | −10 | 20
+27 | 12 | 30 | 0,6 | 60 Ω | −10 | 20
+28 | 6 | 60 | 0,4 | 20 Ω | −45 | 15
+29 | 12 | 20 | 0,8 | 60 Ω | −5 | 15
+30 | 6 | 20 | 0,45 | 40 Ω | −6,666667 | 13,333333
+31 | 12 | 120 | 0,7 | 20 Ω | −102,857143 | 17,142857
+32 | 6 | 20 | 0,4 | 60 Ω | −5 | 15
+33 | 6 | 120 | 0,35 | 20 Ω | −102,857143 | 17,142857
+34 | 12 | 30 | 0,7 | 40 Ω | −12,857143 | 17,142857
+35 | 24 | 120 | 1 | 30 Ω | −96 | 24
+36 | 24 | 30 | 1 | 120 Ω | −6 | 24
+37 | 12 | 60 | 0,6 | 30 Ω | −40 | 20
+38 | 6 | 60 | 0,3 | 30 Ω | −40 | 20
+39 | 24 | 40 | 1 | 60 Ω | −16 | 24
+40 | 12 | 30 | 0,5 | 120 Ω | −6 | 24
+41 | 12 | 40 | 0,5 | 60 Ω | −16 | 24
+42 | 24 | 40 | 1,4 | 30 Ω | −22,857143 | 17,142857
+43 | 24 | 120 | 1,4 | 20 Ω | −102,857143 | 17,142857
+44 | 24 | 120 | 0,6 | 60 Ω | −80 | 40
+45 | 6 | 60 | 0,15 | 120 Ω | −20 | 40
+46 | 24 | 40 | 1,8 | 20 Ω | −26,666667 | 13,333333
+47 | 6 | 20 | 0,5 | 30 Ω | −8 | 12
+48 | 6 | 60 | 0,25 | 40 Ω | −36 | 24
+49 | 24 | 20 | 1,8 | 40 Ω | −6,666667 | 13,333333
+50 | 24 | 60 | 0,6 | 120 Ω | −20 | 40
+51 | 6 | 120 | 0,2 | 40 Ω | −90 | 30
+52 | 24 | 20 | 1,6 | 60 Ω | −5 | 15
+53 | 12 | 20 | 0,7 | 120 Ω | −2,857143 | 17,142857
+54 | 24 | 120 | 0,8 | 40 Ω | −90 | 30
+55 | 12 | 60 | 0,8 | 20 Ω | −45 | 15
+56 | 6 | 40 | 0,45 | 20 Ω | −26,666667 | 13,333333
+57 | 24 | 30 | 1,2 | 60 Ω | −10 | 20
+58 | 6 | 120 | 0,15 | 60 Ω | −80 | 40
+59 | 12 | 40 | 0,4 | 120 Ω | −10 | 30
+60 | 6 | 40 | 0,25 | 60 Ω | −16 | 24
 ```
 
 ### Aufgabe parallel-kleiner
@@ -241,8 +295,8 @@ Nr. | u | a | b | Lösung | F1
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
   - ✓ Er ist kleiner als 1 Ω, denn der Strom hat jetzt zwei Wege. – Parallel ist der Gesamtwiderstand immer kleiner als der kleinste Einzelwiderstand.
   - ✗ Er liegt zwischen 1 Ω und 100 Ω, wie ein Mittelwert. – Das gilt nicht. Zwei Wege nebeneinander leiten besser als der bessere allein.
-  - ✗ Er ist 101 Ω, denn Widerstände zählen zusammen. – Das wäre die Reihenschaltung. Parallel werden Leitwerte addiert, nicht Widerstände.
-  - ✗ Er ist 100 Ω, denn der kleine Widerstand ändert fast nichts. – Der kleine Widerstand ändert viel. Fast der ganze Strom fließt durch ihn, der Gesamtwiderstand ist knapp unter 1 Ω.
+  - ✗ Er ist 101 Ω, denn Widerstände zählen zusammen. – Das wäre die Reihenschaltung. Parallel addiert man die Kehrwerte, nicht die Widerstände.
+  - ✗ Er ist 100 Ω, denn der kleine Widerstand ändert fast nichts. – Der kleine Widerstand ändert viel. Fast der ganze Strom fließt durch ihn.
 - Lösung: Er ist kleiner als 1 Ω, denn der Strom hat jetzt zwei Wege.
 - Erklärung: Parallel gilt $R_{\text{ges}} < R_{\text{kleinster}}$. Hier etwa 0,99 Ω.
 - Link: [../?via=tutor#parallel-kleiner](../?via=tutor#parallel-kleiner)
@@ -252,9 +306,9 @@ Nr. | u | a | b | Lösung | F1
 - Aufgabe: Eine Lichterkette hat viele gleiche Lampen in Reihe. Was passiert mit dem Gesamtwiderstand, wenn eine Lampe mehr dazukommt?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✓ Er wird größer, denn die Elektronen müssen durch noch eine Lampe. – In der Reihenschaltung addieren sich die Widerstände, der Gesamtwiderstand wächst.
   - ✗ Er wird kleiner, denn mehr Lampen bedeuten mehr Wege für den Strom. – Mehr Wege hintereinander sind nicht mehr Wege nebeneinander. Das wäre die Parallelschaltung.
   - ✗ Er bleibt gleich, denn alle Lampen der Kette sind gleich gebaut. – Jede zusätzliche Lampe hemmt den Strom zusätzlich.
+  - ✓ Er wird größer, denn die Elektronen müssen durch noch eine Lampe. – In der Reihenschaltung addieren sich die Widerstände, der Gesamtwiderstand wächst.
   - ✗ Er hängt nur von der Batterie ab und nicht von den Lampen darin. – Der Widerstand gehört zu den Bauteilen. Die Batterie bestimmt die Spannung, nicht den Widerstand.
 - Lösung: Er wird größer, denn die Elektronen müssen durch noch eine Lampe.
 - Erklärung: Reihe: Widerstände addieren sich, der Gesamtwiderstand wächst mit jeder Lampe.

@@ -93,6 +93,12 @@ wird erst durch Aufnehmen oder Abgeben von Elektronen selbst geladen.
 
 - Aufgabe `blitz` (unten)
 
+### Rückblick auf das Kapitel Ladung
+
+Du kannst jetzt sagen, was beim Reiben passiert (Elektronen wandern), wie ein Atom aufgebaut ist (Kern und Hülle) und
+warum ein geladener Körper Neutrales anzieht (Elektronen verschieben sich). Als Nächstes wandern die Elektronen durch
+einen Draht: Das ist der elektrische Strom.
+
 ### Aufgabe schnipsel-seite
 
 - Was zu tun ist: Zwei gleich große Metallkugeln aus „+“ und „−“, jede anders geladen. Sie werden berührt und wieder getrennt. Das Kind gibt die Ladung jeder Kugel danach in e an (Zahl, Minus bei negativer Ladung). Oder: Zwei Ballons, die am selben neutralen Pulli gerieben wurden, mit ihren „+“ und „−“. Das Kind gibt die Ladung des Pullis in e an (Zahl, Minus bei negativer Ladung). Oder: Ein geladener Ballon nähert sich einem neutralen Papierschnipsel. Das Kind wählt, wohin sich die Elektronen im Schnipsel verschieben (eine von vier Aussagen).
@@ -253,9 +259,9 @@ Nr. | angaben | Lösung | F1 | F2
 - Aufgabe: Der Schnipsel springt zum Ballon, bleibt kurz hängen und wird dann abgestoßen. Warum?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✓ Er hat vom Ballon Elektronen bekommen und ist nun negativ wie dieser. – Bei der Berührung gehen Elektronen vom Ballon auf den Schnipsel über. Dann sind beide negativ und stoßen sich ab.
   - ✗ Er hat bei der Berührung Ladung verloren und ist nicht mehr neutral. – Der Schnipsel war neutral. Er hat Elektronen bekommen, nicht verloren.
   - ✗ Der Ballon hat nach einiger Zeit wieder alle Elektronen zurückgezogen. – Elektronen werden nicht zurückgezogen. Sie wandern bei der Berührung auf den Schnipsel.
+  - ✓ Er hat vom Ballon Elektronen bekommen und ist nun negativ wie dieser. – Bei der Berührung gehen Elektronen vom Ballon auf den Schnipsel über. Dann sind beide negativ und stoßen sich ab.
   - ✗ Die Anziehung wird mit der Zeit schwächer, bis nichts mehr halten kann. – Dann würde der Schnipsel einfach herunterfallen. Er wird aber weggestoßen, weil gleichnamige Ladungen sich abstoßen.
 - Lösung: Er hat vom Ballon Elektronen bekommen und ist nun negativ wie dieser.
 - Erklärung: Bei der Berührung gleicht sich Ladung aus. Der Schnipsel wird negativ wie der Ballon, und gleichnamige Ladungen stoßen sich ab.

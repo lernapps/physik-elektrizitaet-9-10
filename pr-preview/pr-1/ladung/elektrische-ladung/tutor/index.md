@@ -70,7 +70,7 @@ Es gibt zwei Arten von elektrischer Ladung: **positive** („+“) und **negativ
 $q = N_{+} - N_{-}$
 
 $N_{+}$ ist die Zahl der „+“, $N_{-}$ die der „−“. Gemessen wird $q$ in Elementarladungen **e**: Ein Körper mit
-drei „−“ mehr als „+“ hat $q = -3\,e$.
+drei „−“ mehr als „+“ hat $q = -3\,e$. In Coulomb (C) ist $e = 1{,}6 \cdot 10^{-19}\,\text{C}$.
 
 Beim Reiben wandern nur Elektronen. Der Ballon nimmt „−“ auf und ist danach **negativ geladen**. Dem Pulli fehlen
 genau so viele „−“: Er ist **positiv geladen**. Ladung entsteht nicht neu, sie wird nur verschoben. Das Bild ist
@@ -81,7 +81,7 @@ vereinfacht: Ballon und Pulli leiten schlecht, die übertragenen Elektronen blei
 Gleichnamige Ladungen stoßen sich ab (− und −, + und +). Ungleichnamige ziehen sich an (+ und −). Das gilt
 für Körper als Ganze nach ihrer Ladung $q$.
 
-- **Elementarladung**: Die kleinste Ladung eines Körpers. Ein Elektron trägt $-1\,e$. In Coulomb (C) ist $e = 1{,}6 \cdot 10^{-19}\,\text{C}$, und 1 nC (Nanocoulomb) sind $10^{-9}\,\text{C}$.
+- **Elementarladung**: Die kleinste Ladung eines Körpers. Ein Elektron trägt $-1\,e$. 1 nC (Nanocoulomb) sind $10^{-9}\,\text{C}$.
 
 ### Zwei Paare geladener Kugeln
 
@@ -205,7 +205,7 @@ Nr. | angaben | Lösung | F3 | F4
 
 - Aufgabe: „Ein Ballon trägt nach dem Reiben die Ladung −{q} nC. Wie viele Elektronen hat er mehr als „+“, in Milliarden?“
 - Antwortformat: eine Zahl eintippen (Milliarden)
-- Tipp der App: „Teile die Gesamtladung durch die Ladung eines Elektrons. 1 nC sind 10⁻⁹ C. Wie viel sind 10⁻⁹ geteilt durch 10⁻¹⁹?“
+- Tipp der App: „Wie viele Elektronen gehören zu der Ladung? Die Ladung eines Elektrons steht im Abschnitt „Erklärung“.“
 - Lösungsweg:
   - $N = Q / e = {q} \cdot 10^{-9}\,\text{C} : (1{,}6 \cdot 10^{-19}\,\text{C})$, das sind {answer} Milliarden Elektronen.
 - Typische Fehler und was die App sagt:
@@ -235,9 +235,9 @@ Nr. | q | Lösung | F1 | F2
 - Aufgabe: Ballon (−3 e) und Pulli (+3 e) waren vor dem Reiben neutral. Ben sagt: „3 e und 3 e sind zusammen 6 e. Beim Reiben ist also neue Ladung entstanden.“ Wo liegt sein Fehler?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✓ Er rechnet die Beträge zusammen und lässt die Vorzeichen weg. – Ladungen addiert man mit Vorzeichen. −3 e und +3 e geben zusammen 0 e, genau wie vorher.
   - ✗ Er hat vergessen, dass auch der Pulli Ladung verliert. – Er rechnet beide Körper. Sein Fehler liegt in der Rechnung.
   - ✗ Er hätte Elektronen und „+“ getrennt zählen müssen. – Getrennt zählen ändert die Summe nicht. Entscheidend ist, dass die Vorzeichen mitrechnen.
+  - ✓ Er rechnet die Beträge zusammen und lässt die Vorzeichen weg. – Ladungen addiert man mit Vorzeichen. −3 e und +3 e geben zusammen 0 e, genau wie vorher.
   - ✗ Es ist doch neue Ladung entstanden, nur weniger als er sagt. – Beim Reiben entsteht keine Ladung. Die Gesamtladung bleibt 0 e.
 - Lösung: Er rechnet die Beträge zusammen und lässt die Vorzeichen weg.
 - Erklärung: Die Gesamtladung beider Körper bleibt beim Reiben gleich. Ladung wird nur verschoben.

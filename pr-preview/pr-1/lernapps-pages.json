@@ -26,7 +26,7 @@
     },
     {
       "path": "strom-im-draht/wiederholung/",
-      "title": "Das brauchst du hier",
+      "title": "Das brauchst du hier: Strom und Spannung",
       "recap": [
         "physik/stromstaerke",
         "physik/spannung",
@@ -42,7 +42,7 @@
     },
     {
       "path": "widerstand/wiederholung/",
-      "title": "Das brauchst du hier",
+      "title": "Das brauchst du hier: Widerstand und Messen",
       "recap": [
         "physik/widerstand",
         "physik/stromstaerke-messen",
@@ -66,7 +66,7 @@
     },
     {
       "path": "widerstand/wiederholung-schaltungen/",
-      "title": "Das brauchst du hier: Schaltungen",
+      "title": "Das brauchst du hier: Reihe und parallel",
       "recap": [
         "physik/reihenschaltung-groessen",
         "physik/parallelschaltung-groessen"
@@ -81,7 +81,7 @@
     },
     {
       "path": "haushalt/wiederholung/",
-      "title": "Das brauchst du hier",
+      "title": "Das brauchst du hier: Leistung",
       "recap": "physik/leistung"
     },
     {

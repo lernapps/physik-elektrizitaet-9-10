@@ -56,22 +56,23 @@ Erklären, wie Sicherungen und Kurzschlussschutz die Leitung in der Hausinstalla
 Du steckst Wasserkocher, Toaster und Staubsauger in dieselbe Steckdosenleiste, und plötzlich ist es dunkel. Nach
 dieser Seite erklärst du, warum, und sagst vorher, wann eine Sicherung auslöst.
 
-Schalte im Bild die Geräte nacheinander ein. Beobachte das Amperemeter, die Hitze der Leitung und die Sicherung. Merke dir,
-welches Gerät die Sicherung zum Auslösen bringt. Mit dem Knopf unten schaltest du sie wieder ein.
+Schalte im Bild die Geräte nacheinander ein. Beobachte das Amperemeter, die Hitze der Leitung und die Sicherung. Finde
+eine Auswahl von Geräten, die die Sicherung auslösen lässt, und eine, die sie knapp nicht auslöst. Der Knopf unten
+schaltet die Sicherung wieder ein und alle Geräte aus.
 
 Interaktiv: Sechs Geräte hängen parallel an einer Leitung mit einer 16-A-Sicherung an 230 V: Fernseher (150 W), Toaster (800 W), Staubsauger (1600 W), Wasserkocher (2000 W), Heizlüfter (2000 W) und Leselampe (60 W). Zusammen dürfen sie nicht mehr als 3680 W haben, also 16 A. Wasserkocher, Heizlüfter und Staubsauger gleichzeitig (5600 W, 24,3 A) bringen die Sicherung nach zwei Sekunden zum Auslösen, und die Hitze der Leitung steigt bis zuletzt. Dann ist der Strom aus.
 
 ### Die Leitung schützen
 
 Alle Geräte hängen **parallel** an derselben Leitung. Die Stromstärken addieren sich in der Leitung. Jede Leitung
-hält nur eine bestimmte Stromstärke aus: Die Elektronen werden an den Atomrümpfen abgelenkt, und dabei erwärmt sich der
-Draht (Wärmewirkung des Stroms). Bei zu viel Strom wird er so heiß, dass die Isolierung schmilzt und ein Brand entsteht.
+hält nur eine bestimmte Stromstärke aus: Die Elektronen werden an den Atomrümpfen abgelenkt, und dabei erwärmt sich die
+Leitung (Wärmewirkung des Stroms). Bei zu viel Strom wird er so heiß, dass die Isolierung schmilzt und ein Brand entsteht.
 
 Die **Sicherung** trennt die Leitung, bevor das passiert. Eine Sicherung von 16 A löst aus, wenn länger mehr als 16 A
 fließen. Bei 230 V entspricht das $16\,\text{A} \cdot 230\,\text{V} = 3680\,\text{W}$. Im Bild löst sie nach zwei Sekunden
 Überlast aus. In Wirklichkeit dauert es bei kleiner Überlast länger.
 
-**Kurzschluss:** Verbindet man die beiden Leiter ohne Gerät dazwischen, ist der Widerstand fast null. Nach
+**Kurzschluss:** Verbindet man die beiden Drähte der Leitung ohne Gerät dazwischen, ist der Widerstand fast null. Nach
 $I = U / R$ fließt ein sehr großer Strom. Die Sicherung löst dann sofort aus.
 
 **Merke: Merke**
@@ -93,6 +94,12 @@ Geräte ausschalten, dann die Sicherung einschalten.
 - Aufgabe `kurzschluss` (unten)
 
 - Aufgabe `sicherung-menschenschutz` (unten)
+
+### Rückblick auf das ganze Thema
+
+Du hast den Weg vom geriebenen Ballon bis zur Sicherung im Haus gemacht. Strom besteht aus wandernden Elektronen, ein Draht
+hemmt sie, und im Haus addieren sich die Stromstärken der Geräte, bis die Sicherung die Leitung schützt. Mehr zu Magneten
+und Elektromotoren findest du in einem anderen Thema der Lernlandkarte.
 
 ### Aufgabe loest-aus
 
@@ -185,7 +192,7 @@ Nr. | angaben | Lösung | F1 | F2
 
 - Aufgabe: „Eine Leitung ist mit {i} A abgesichert. Wie viel Leistung dürfen die Geräte an ihr bei 230 V zusammen höchstens haben, in W?“
 - Antwortformat: eine Zahl eintippen (W)
-- Tipp der App: „P = U · I mit der Netzspannung.“
+- Tipp der App: „Die Formel für die Leistung steht auf der Seite davor.“
 - Lösungsweg:
   - $P = U \cdot I = 230\,\text{V} \cdot {i}\,\text{A} = {answer}\,\text{W}$.
 - Typische Fehler und was die App sagt:
@@ -208,7 +215,7 @@ Nr. | i | Lösung | F1 | F2
 
 - Aufgabe: „An einer Leitung mit 16-A-Sicherung laufen schon Geräte mit zusammen {p} W an 230 V. Wie viel Leistung darf ein weiteres Gerät höchstens haben, ohne dass die Sicherung auslöst, in W?“
 - Antwortformat: eine Zahl eintippen (W)
-- Tipp der App: „Wie viel Leistung ist bei 16 A und 230 V insgesamt erlaubt? Davon geht ab, was schon läuft.“
+- Tipp der App: „Rechne zuerst aus, wie viel Leistung die Sicherung insgesamt erlaubt. Davon geht ab, was schon läuft.“
 - Lösungsweg:
   - Erlaubt sind $230\,\text{V} \cdot 16\,\text{A} = 3680\,\text{W}$. Davon laufen schon {p} W, also bleiben {answer} W.
 - Typische Fehler und was die App sagt:
@@ -233,8 +240,8 @@ Nr. | p | Lösung | F1
 - Aufgabe: Jemand fasst mit nassen Händen an eine blanke Leitung. Die 16-A-Sicherung löst nicht aus. Warum nicht?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✓ Der Strom durch den Menschen bleibt unter 16 A, die Leitung ist geschützt. – Auch weniger als 16 A kann tödlich sein. Der Schutz des Menschen ist eine andere Einrichtung als die Sicherung.
   - ✗ Die Sicherung ist defekt und hätte bei Berührung sofort auslösen müssen. – Sie arbeitet richtig. Sie ist für den Schutz der Leitung gebaut, nicht für den des Menschen.
+  - ✓ Der Strom durch den Menschen bleibt unter 16 A, die Leitung ist geschützt. – Auch weniger als 16 A kann tödlich sein. Der Schutz des Menschen ist eine andere Einrichtung als die Sicherung.
   - ✗ Die Sicherung löst bei einem Stromschlag erst nach etwa einer Minute aus. – Es kommt nicht auf die Zeit an. Der Strom durch den Menschen bleibt unter dem Auslösewert der Sicherung.
   - ✗ Bei Menschen fließt kein Strom, denn der Körper ist ein Nichtleiter wie Gummi. – Der Körper leitet, besonders mit nassen Händen. Deshalb sind Stromschläge gefährlich.
 - Lösung: Der Strom durch den Menschen bleibt unter 16 A, die Leitung ist geschützt.
@@ -246,8 +253,8 @@ Nr. | p | Lösung | F1
 - Aufgabe: Bei einem Kurzschluss löst die Sicherung sofort aus. Wie kommt das?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✓ Der Widerstand ist fast null, also fließt ein sehr großer Strom. – Der Strom steigt weit über 16 A, und die Leitung würde in kurzer Zeit heiß.
   - ✗ Die Spannung steigt bei einem Kurzschluss stark über 230 V an. – Die Spannung bleibt bei 230 V. Es ist der Widerstand, der fast verschwindet.
+  - ✓ Der Widerstand ist fast null, also fließt ein sehr großer Strom. – Der Strom steigt weit über 16 A, und die Leitung würde in kurzer Zeit heiß.
   - ✗ Der Widerstand ist sehr groß, also fließt gar kein Strom mehr. – Das wäre eine Unterbrechung. Beim Kurzschluss fehlt der Widerstand, nicht die Verbindung.
   - ✗ Der Kurzschluss erzeugt neue Elektronen, die den Strom erhöhen. – Es entstehen keine neuen Elektronen. Die vorhandenen laufen mit großer Stromstärke.
 - Lösung: Der Widerstand ist fast null, also fließt ein sehr großer Strom.

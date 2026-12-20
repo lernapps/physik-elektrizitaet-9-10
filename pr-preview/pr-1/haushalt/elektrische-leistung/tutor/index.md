@@ -53,12 +53,11 @@ Die elektrische Leistung aus Spannung und Stromstärke berechnen; 230 V als Effe
 
 ### Wie viel Strom zieht ein Gerät?
 
-Auf jedem Gerät steht ein Typenschild mit einer Wattzahl. Nach dieser Seite rechnest du aus Spannung und Stromstärke
+Auf jedem Gerät steht eine Wattzahl. Die Steckdose liefert Wechselspannung mit 230 V (ein Effektivwert, mehr dazu im Merke-Kasten). Die Leitung ist das Kabel in der Wand, das die Steckdose speist. Nach dieser Seite rechnest du aus Spannung und Stromstärke
 die Leistung und sagst, wie viel Strom ein Gerät aus der Steckdose zieht.
 
 Schalte im Bild die Geräte einzeln ein und aus und lies am Amperemeter ab, wie die Stromstärke wächst. Vergleiche mit
-der Wattzahl auf dem Typenschild. Rechts siehst du die Leitung mit ihrer Sicherung: Mit ihr beschäftigst du dich erst
-auf der letzten Seite dieses Kapitels.
+der Wattzahl, die neben jedem Gerät steht (auf dem Typenschild des Geräts).
 
 Interaktiv: Drei Geräte hängen parallel an einer Steckdose mit 230 V: Leselampe (60 W), Fernseher (150 W) und Toaster (800 W). Ein Amperemeter zeigt die Gesamtstromstärke. Der Toaster allein zieht 3,5 A, die Leselampe 0,26 A, der Fernseher 0,65 A. Laufen mehrere Geräte, addieren sich die Stromstärken.
 
@@ -182,7 +181,7 @@ Nr. | angaben | Lösung | F3 | F4
 
 - Aufgabe: „Ein Gerät liegt an {u} V, und es fließen {i} A. Welche Leistung hat es, in W?“
 - Antwortformat: eine Zahl eintippen (W)
-- Tipp der App: „P = U · I. Setze beide Werte ein.“
+- Tipp der App: „Die Formel für die Leistung steht im Abschnitt „Erklärung“.“
 - Lösungsweg:
   - $P = U \cdot I = {u}\,\text{V} \cdot {i}\,\text{A} = {answer}\,\text{W}$.
 - Typische Fehler und was die App sagt:
@@ -230,9 +229,9 @@ Nr. | u | i | Lösung | F1 | F2
 
 ### Aufgabe strom-aus-typenschild
 
-- Aufgabe: „Auf dem Typenschild eines Geräts steht {p} W. Es hängt an 230 V. Wie groß ist die Stromstärke, in A?“
+- Aufgabe: „Auf einem Gerät steht {p} W. Es hängt an 230 V. Wie groß ist die Stromstärke, in A?“
 - Antwortformat: eine Zahl eintippen (A)
-- Tipp der App: „Stelle P = U · I nach I um.“
+- Tipp der App: „Die Formel für die Leistung steht im Abschnitt „Erklärung“. Stelle sie um.“
 - Lösungsweg:
   - $I = P : U = {p}\,\text{W} : 230\,\text{V} = {answer}\,\text{A}$.
 - Typische Fehler und was die App sagt:
@@ -313,10 +312,10 @@ Nr. | p | Lösung | F1 | F2
 - Aufgabe: Zwei Geräte hängen an 230 V. Gerät A hat 100 W, Gerät B hat 1000 W. Welche Aussage über den Strom stimmt?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✓ Durch B fließt zehnmal so viel Strom wie durch A, denn die Spannung ist gleich. – Bei gleicher Spannung verhalten sich die Stromstärken wie die Leistungen, I = P : U.
   - ✗ Durch beide fließt gleich viel Strom, denn die Steckdose liefert immer dasselbe. – Die Steckdose liefert dieselbe Spannung, aber die Geräte ziehen verschieden viel Strom.
   - ✗ Durch A fließt mehr Strom, denn es hat die kleinere Leistung und ist schwächer. – Eine kleinere Leistung heißt bei gleicher Spannung weniger Strom, nicht mehr.
   - ✗ Durch B fließt zehnmal so viel Spannung, denn die Leistung ist größer. – Die Spannung ist an beiden Geräten dieselbe. Es ist die Stromstärke, die sich unterscheidet.
+  - ✓ Durch B fließt zehnmal so viel Strom wie durch A, denn die Spannung ist gleich. – Bei gleicher Spannung verhalten sich die Stromstärken wie die Leistungen, I = P : U.
 - Lösung: Durch B fließt zehnmal so viel Strom wie durch A, denn die Spannung ist gleich.
 - Erklärung: I = P : U. Bei gleicher Spannung ist die Stromstärke proportional zur Leistung.
 - Link: [../?via=tutor#staerker-mehr-strom](../?via=tutor#staerker-mehr-strom)

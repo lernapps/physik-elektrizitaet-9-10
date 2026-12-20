@@ -74,22 +74,19 @@ $I = \frac{Q}{t}$
 
 Die Ladung $Q$ messen wir in Coulomb (C), $1\,\text{C} = 1\,\text{A} \cdot 1\,\text{s}$. Die Elektronen sind
 dabei **langsam**, oft nur Bruchteile eines Millimeters pro Sekunde. Die Lampe leuchtet trotzdem sofort. Der Draht
-ist voll von Elektronen. Schaltest du ein, setzen sich alle gleichzeitig in Bewegung, wie Wasser, das in einem
-vollen Rohr sofort überall fließt. Elektronen verschwinden nicht: Sie laufen im Kreis weiter.
+ist voll von Elektronen. Schaltest du ein, setzen sich alle gleichzeitig in Bewegung. Bei gleicher Stromstärke gehen in jeder Sekunde an jeder Stelle gleich viele Elektronen vorbei. In einem dünneren Draht müssen sie dafür schneller sein.
 
 **Merke: Merke**
 
 **Zwei Richtungen:** Die Elektronen sind negativ und wandern von − nach +. Die **technische Stromrichtung** hat
-man festgelegt, bevor man die Elektronen kannte: Sie zeigt von + nach −, also entgegengesetzt. Beides ist
-richtig, es sind zwei Vereinbarungen für dieselbe Bewegung.
+man festgelegt, bevor man die Elektronen kannte: Sie zeigt von + nach −, also entgegengesetzt.
 
 **Wechselstrom:** Die Steckdose wechselt die Pole im Takt. Die Elektronen pendeln dann nur um ihren Platz herum.
 Sie übertragen trotzdem Energie, so wie du durch Hin- und Herschieben eines Seils Energie überträgst, ohne dass
-sich das Seil von der Stelle bewegt. Im Bild dauert ein Pendeln zwei Sekunden, in der Steckdose ein Fünfzigstel.
+sich das Seil von der Stelle bewegt. Im Bild dauert ein Pendeln zwei Sekunden.
 
 **Grenze des Bildes:** Elektronen sind keine kleinen Kugeln, die an Atomrümpfe stoßen. Das Bild erklärt aber gut,
 warum ein Draht den Strom hemmt: Die Elektronen kommen nicht ungehindert durch, sie werden immer wieder abgelenkt.
-Das Wasserbild bleibt daneben nützlich: Das Rohr ist der Draht, die Pumpe die Spannungsquelle.
 
 ### Übung
 
@@ -101,11 +98,18 @@ Das Wasserbild bleibt daneben nützlich: Das Rohr ist der Draht, die Pumpe die S
 
 - Aufgabe `ladung-in-minuten` (unten)
 
+- Aufgabe `begriffe-zuordnen` (unten)
+
 - Aufgabe `einschalten-ablauf` (unten)
 
 - Aufgabe `lampe-sofort` (unten)
 
 - Aufgabe `wechselstrom-energie` (unten)
+
+### Rückblick auf das Kapitel Strom im Draht
+
+Du kannst jetzt Strom als wandernde Elektronen erklären und beide Richtungen nennen. Als Nächstes fragst du, warum ein Draht
+den Strom hemmt und wovon das abhängt: der Widerstand.
 
 ### Aufgabe richtung-der-elektronen
 
@@ -372,7 +376,7 @@ Nr. | angaben | optionen | Lösung | F5 | F6
 
 - Aufgabe: „Durch eine Glühlampe fließt {I} A. Wie viel Ladung fließt in {m} Minuten durch die Lampe, in Coulomb?“
 - Antwortformat: eine Zahl eintippen (C)
-- Tipp der App: „Stromstärke ist Ladung pro Zeit. Welche Zeit in Sekunden sind {m} Minuten?“
+- Tipp der App: „Die Formel für die Stromstärke und die Einheit Coulomb stehen im Abschnitt „Erklärung“.“
 - Lösungsweg:
   - {m} Minuten sind {m} · 60 s. Die Ladung ist $Q = I \cdot t = {I}\,\text{A} \cdot ({m} \cdot 60)\,\text{s} = {answer}\,\text{C}$.
 - Typische Fehler und was die App sagt:
@@ -452,6 +456,14 @@ Nr. | I | m | Lösung | F1 | F2
 67 | 0,4 | 10 | 240 C | 4 | 1500
 ```
 
+### Aufgabe begriffe-zuordnen
+
+- Aufgabe: Ordne jedem Begriff zu, was im Draht gilt.
+- Antwortformat: jedem Eintrag links den passenden rechts zuordnen
+- Lösung: Atomrümpfe – bleiben am Platz; Elektronen bei Gleichstrom – wandern von − nach +; Technische Stromrichtung – zeigt von + nach −; Elektronen bei Wechselstrom – pendeln hin und her
+- Erklärung: Atomrümpfe sitzen im Gitter. Elektronen wandern bei Gleichstrom zum Pluspol, bei Wechselstrom pendeln sie. Die technische Stromrichtung ist die Gegenrichtung der wandernden Elektronen.
+- Link: [../?via=tutor#begriffe-zuordnen](../?via=tutor#begriffe-zuordnen)
+
 ### Aufgabe einschalten-ablauf
 
 - Aufgabe: Du schließt den Schalter einer Taschenlampe. Bringe die Schritte in die richtige Reihenfolge.
@@ -465,8 +477,8 @@ Nr. | I | m | Lösung | F1 | F2
 - Aufgabe: Die Elektronen sind im Draht sehr langsam. Warum leuchtet die Lampe nach dem Einschalten trotzdem sofort?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✓ Der Draht ist überall voll von Elektronen, und alle setzen sich gleichzeitig in Bewegung. – Die Elektronen im Draht und im Glühfaden fangen alle zugleich an zu wandern. Keines muss von der Batterie bis zur Lampe laufen.
   - ✗ Ein Elektron läuft so schnell wie das Licht von der Batterie zur Lampe. – Elektronen im Draht sind sehr langsam. Es ist die Energie, die sich schnell ausbreitet, nicht ein einzelnes Elektron.
+  - ✓ Der Draht ist überall voll von Elektronen, und alle setzen sich gleichzeitig in Bewegung. – Die Elektronen im Draht und im Glühfaden fangen alle zugleich an zu wandern. Keines muss von der Batterie bis zur Lampe laufen.
   - ✗ Die Lampe speichert vorher Elektronen und lässt sie beim Einschalten frei. – Die Lampe speichert keine Elektronen. Sie sind im Metall des Glühfadens schon da.
   - ✗ Die Atomrümpfe geben die Elektronen nacheinander von der Batterie bis zur Lampe weiter. – Die Atomrümpfe bleiben am Platz. Sie reichen nichts weiter.
 - Lösung: Der Draht ist überall voll von Elektronen, und alle setzen sich gleichzeitig in Bewegung.
@@ -478,8 +490,8 @@ Nr. | I | m | Lösung | F1 | F2
 - Aufgabe: An einer Steckdose pendeln die Elektronen nur hin und her. Kann ein Gerät damit trotzdem Energie bekommen?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✓ Ja, denn die pendelnden Elektronen geben im Gerät laufend Energie ab. – Auch wer nur hin und her geht, kann Energie übertragen, so wie ein Seil, das man hin und her schüttelt.
   - ✗ Nein, denn wer nicht voran kommt, überträgt keine Energie. – Die Energie wird nicht vom Ort der Elektronen bestimmt, sondern davon, dass sie sich unter Spannung bewegen.
+  - ✓ Ja, denn die pendelnden Elektronen geben im Gerät laufend Energie ab. – Auch wer nur hin und her geht, kann Energie übertragen, so wie ein Seil, das man hin und her schüttelt.
   - ✗ Nein, nur mit einem Gleichrichter dahinter kommt Energie im Gerät an. – Ein Gleichrichter wird für manche Geräte gebraucht, aber Glühlampe oder Toaster laufen direkt an Wechselstrom.
   - ✗ Ja, denn bei Wechselstrom wandern die Elektronen zusätzlich noch zum Gerät. – Bei Wechselstrom gibt es keine Wanderung zum Gerät. Die Elektronen pendeln um ihren Platz.
 - Lösung: Ja, denn die pendelnden Elektronen geben im Gerät laufend Energie ab.

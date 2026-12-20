@@ -69,7 +69,7 @@ aus **Elektronen**, jedes mit der Ladung $-1\,e$. Das ist ein Modell: Die Elektr
 einem Ring. Der Ring im Bild zeigt nur, dass sie außen um den Kern liegen.
 
 Ein Atom ist **neutral**, wenn seine Hülle so viele Elektronen hat, wie die Kernladung in $e$ angibt. Der Kern liegt
-tief im Inneren und bleibt, wo er ist. Die äußeren Elektronen sitzen locker und können weggehen oder dazukommen. Ein
+tief im Inneren und bleibt, wo er ist. Auf der Seite davor stand ein „+“ für einen Atomrumpf: der Kern mit den inneren Elektronen, ohne die äußeren. Die äußeren Elektronen sitzen locker und können weggehen oder dazukommen. Ein
 Atom mit Überschuss oder Mangel an Elektronen heißt **Ion**. Mit $Z$ als Kernladung in $e$ und $N$ als Zahl der
 Elektronen gilt für die Ladung in $e$:
 
@@ -306,10 +306,10 @@ Nr. | k | q | Lösung | F1
 - Aufgabe: Warum wandern beim Reiben Elektronen, aber nie Kerne?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✓ Die Elektronen sitzen außen und lockerer als der Kern im Inneren. – Die Kerne sitzen fest in der Mitte der Atome. Elektronen der äußeren Hülle lassen sich lösen.
   - ✗ Kerne sind schwerer, aber sonst könnten auch sie genauso wandern. – Die Masse ist nicht der Grund. Kerne sind fest im Körper gebunden, so wie die Atome selbst.
   - ✗ Weil Kerne negativ geladen sind und sich daher gegenseitig abstoßen. – Kerne sind positiv, nicht negativ. Elektronen sind negativ.
   - ✗ Es wandern beide, aber die Kerne wandern dabei deutlich langsamer. – Beim Reiben wandern nur Elektronen. Kerne bleiben in ihrem Körper.
+  - ✓ Die Elektronen sitzen außen und lockerer als der Kern im Inneren. – Die Kerne sitzen fest in der Mitte der Atome. Elektronen der äußeren Hülle lassen sich lösen.
 - Lösung: Die Elektronen sitzen außen und lockerer als der Kern im Inneren.
 - Erklärung: Der Kern liegt tief im Atom und bleibt. Elektronen der äußeren Hülle können zu einem anderen Körper wechseln.
 - Link: [../?via=tutor#kern-beim-reiben](../?via=tutor#kern-beim-reiben)
