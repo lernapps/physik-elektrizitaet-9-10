@@ -48,7 +48,7 @@ const draehte = computed(() => {
       v-if="draehte"
       viewBox="0 0 320 160"
       role="img"
-      aria-label="Zwei Drähte aus Konstantan, der obere mit bekanntem Widerstand"
+      aria-label="Zwei Drähte aus demselben Material, der obere mit bekanntem Widerstand"
     >
       <text class="beschr" x="12" y="18">
         Draht 1: {{ zahl(draehte.l1, 1) }} m, {{ zahl(draehte.a1, 2) }} mm², {{ draehte.r1 }} Ω
@@ -56,7 +56,7 @@ const draehte = computed(() => {
       <rect class="draht" x="12" :y="26 + (24 - draehte.h1) / 2" :width="draehte.b1" :height="draehte.h1" />
       <text class="beschr" x="12" y="84">Draht 2: {{ zahl(draehte.l2, 1) }} m, {{ zahl(draehte.a2, 2) }} mm², ? Ω</text>
       <rect class="draht" x="12" :y="92 + (24 - draehte.h2) / 2" :width="draehte.b2" :height="draehte.h2" />
-      <text class="beschr" x="12" y="140">Beide Drähte sind aus Konstantan.</text>
+      <text class="beschr" x="12" y="140">Beide Drähte sind aus demselben Material.</text>
       <text class="beschr" x="12" y="154">Breite im Bild: Länge. Höhe: Querschnitt.</text>
     </svg>
     <template v-else>

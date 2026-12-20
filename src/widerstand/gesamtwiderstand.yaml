@@ -65,7 +65,7 @@ blocks:
         given:
           a: { oneOf: [10, 15, 20, 30, 40, 60, 120] }
           b: { oneOf: [10, 15, 20, 30, 40, 60, 120] }
-        where: ["decimals(a * b / (a + b)) <= 0"]
+        where: ["a != b", "decimals(a * b / (a + b)) <= 0"]
         task:
           text: "Zwei Widerstände mit {{a}} Ω und {{b}} Ω sind parallel geschaltet. Wie groß ist der Gesamtwiderstand, in Ω?"
         answer: { value: "a * b / (a + b)", compare: { number: { format: integer, unit: "Ω" } } }

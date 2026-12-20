@@ -52,8 +52,7 @@ blocks:
         blocks:
           - type: text
             text: |
-              Wer Elektronen abgibt, wird positiv. Wer sie aufnimmt, wird negativ. Der Kern ändert sich dabei nicht. Auf der
-              Seite davor steht ein „+“ für einen Atomrumpf: ein Atom ohne die Elektronen, die wandern können.
+              Wer Elektronen abgibt, wird positiv. Wer sie aufnimmt, wird negativ. Der Kern ändert sich dabei nicht. 
   - type: section
     id: uebung
     title: Übung
@@ -86,7 +85,7 @@ blocks:
         answer: { value: "0 - a", compare: { number: { format: integer, unit: e } } }
         mistakes:
           - value: "a"
-            message: Prüfe das Vorzeichen. Welche Ladung hat ein Elektron, und was überwiegt jetzt?
+            message: Welche Ladung hat ein Elektron? Überwiegt sie jetzt in der Hülle oder im Kern?
           - value: "k + a"
             message: Das ist die Zahl der Elektronen in der Hülle, nicht die Ladung.
         hint: Der Kern bleibt, die Hülle hat jetzt mehr Elektronen als der Kern Ladung hat.

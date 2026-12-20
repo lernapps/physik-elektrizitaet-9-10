@@ -151,13 +151,13 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
   switch (task.art) {
     case "elektronen-richtung":
       if (treffer === 0)
-        return "Du hast an die technische Stromrichtung gedacht. Die Elektronen sind negativ geladen. Wohin zieht der Pluspol negative Ladung, wohin stößt der Minuspol sie ab?";
+        return "Die Elektronen sind negativ geladen. Wohin zieht der Pluspol negative Ladung, wohin stößt der Minuspol sie ab?";
       if (treffer === 1)
         return "Die Atomrümpfe sitzen fest im Gitter, nur die Elektronen können wandern. Das Bild zeigt es: Die Quadrate bleiben, die Kreise bewegen sich.";
       return "Bei Gleichstrom gibt es eine feste Richtung. Überlege, wohin negative Ladungen von den Polen gezogen oder gestoßen werden.";
     case "technische-richtung":
       if (treffer === 0)
-        return "Das ist die Richtung, in die die Elektronen wandern. Die technische Stromrichtung wurde festgelegt, bevor man Elektronen kannte. Lies auf der Seite nach, wofür sie steht.";
+        return "Die technische Stromrichtung wurde festgelegt, bevor man Elektronen kannte. Lies auf der Seite nach, wofür sie steht.";
       if (treffer === 1)
         return "Die technische Stromrichtung ist festgelegt. Es gibt eine Vereinbarung, die unabhängig davon ist, was die Elektronen im Draht tun.";
       return "Die technische Stromrichtung ist festgelegt, unabhängig von dem, was die Elektronen tun. Lies auf der Seite nach, was man dabei vereinbart hat.";

@@ -13,8 +13,7 @@ blocks:
           Widerstand ändert, wenn man den Draht länger, dicker oder aus einem anderen Stoff macht.
 
           In der Lupe ist ein Quadrat mit „+“ ein Atomrumpf (bleibt am Platz) und ein Kreis mit „−“ ein Elektron. Die Lupe ist
-          an 3 V angeschlossen. Ändere den **Querschnitt**, also die Dicke des Drahtes: Achte auf die Zahl der Zeilen und auf das
-          Tempo der Elektronen. Ändere dann die **Länge**: Das Bild zeigt immer dasselbe Stück, nur die Werte unter dem Bild
+          an 3 V angeschlossen. Ändere den **Querschnitt**, also die Dicke des Drahtes: Es laufen mehr Elektronen nebeneinander, ihr Tempo bleibt gleich, und die Stromstärke wächst. Ändere dann die **Länge**: Das Bild zeigt immer dasselbe Stück, nur die Werte unter dem Bild
           ändern sich. Der Draht ist aus Konstantan, einer Mischung aus Metallen (Legierung), die den Strom schlecht leitet.
       - type: vue-component
         id: lupe-draht
@@ -30,8 +29,7 @@ blocks:
         nojs: |
           Ein Stück Konstantan-Draht, stark vergrößert, bei 3 V. Bei 2 m Länge und 0,2 mm² Querschnitt ist der Widerstand
           5 Ω, es fließen 0,6 A. Halbe Dicke (0,1 mm²) heißt doppelter Widerstand, 10 Ω, und die Stromstärke halbiert sich. Doppelte
-          Länge (4 m) heißt ebenfalls doppelter Widerstand. Im dünneren Draht gibt es weniger Zeilen von Atomrümpfen,
-          die Elektronen laufen schneller.
+          Länge (4 m) heißt ebenfalls doppelter Widerstand. Bei dünnerem Draht gibt es weniger Zeilen nebeneinander, die Elektronen laufen im Bild gleich schnell, aber es fließt weniger Strom.
   - type: section
     id: erklaerung
     title: Länge, Querschnitt und Material
@@ -60,8 +58,7 @@ blocks:
           - type: text
             text: |
               Länge und Querschnitt wirken **entgegengesetzt**: Mehr Länge, mehr Widerstand. Mehr Querschnitt, weniger Widerstand.
-              Das Bild mit den Atomrümpfen erklärt das, hat aber eine Grenze: Elektronen stoßen nicht wie Kugeln an. Der Widerstand
-              kommt aus ihrer Wechselwirkung mit den Atomrümpfen.
+              Das Bild mit den Atomrümpfen erklärt das, hat aber eine Grenze: Elektronen stoßen nicht wie Kugeln an. Der Widerstand kommt daher, dass die Atomrümpfe die Elektronen ablenken (ein Bild mit Grenze).
       - type: text
         text: |
           Dieselbe Sache siehst du an der **Messreihe**: Stelle Länge und Querschnitt ein und nimm Messpunkte auf. Der Widerstand

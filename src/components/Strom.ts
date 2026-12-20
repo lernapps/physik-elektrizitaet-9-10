@@ -109,8 +109,8 @@ export const lampeStrom = (u: number): number => (u <= 0 ? 0 : LAMPE_I * (u / LA
 
 /** Die Lupe: Atomrümpfe auf einem festen Gitter, Elektronen dazwischen. Maße in Bildpunkten. */
 export const LUPE = { x0: 16, breite: 288, zeile: 22, abstand: 36, schwingung: 2, ausschlag: 22 };
-/** Die Zeilen im Bild für einen Querschnitt in mm²: dicker heißt mehr Zeilen. */
-export const lupeZeilen = (querschnitt: number): number => Math.min(5, Math.max(2, Math.round(querschnitt * 10) + 1));
+/** Die Zeilen im Bild für einen Querschnitt in mm²: eine Zeile je 0,1 mm², dicker heißt mehr Zeilen. */
+export const lupeZeilen = (querschnitt: number): number => Math.min(5, Math.max(1, Math.round(querschnitt * 10)));
 /** Elektronen je Zeile im Bild: gleich viele, die Dichte ist in jedem Draht gleich. */
 export const ELEKTRONEN_JE_ZEILE = LUPE.breite / LUPE.abstand;
 

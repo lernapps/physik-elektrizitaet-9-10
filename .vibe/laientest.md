@@ -78,6 +78,35 @@ Echtzeit und Bewegung (Prüfer gemessen): Pendeln der Lupe 2,08 s (Soll 2 s), Si
 Reiben 1,8 s; unter `prefers-reduced-motion` steht ein Standbild mit „Weiter“ und „Eine Sekunde weiter“. Tests:
 `Strom.test.ts` (Echtzeit), `Haus.test.ts` (2000 ms).
 
+## Fachprüfung aller 14 Seiten (Lehrkraft Physik 9-10, Prüfliste des Owners)
+
+Quellen des Prüfers: Fachwissen; geprüft über Websuche: Leitungsschutzschalter (Prüfströme 1,13 und 1,45 · In), ρ von Kupfer
+und Eisen. Konstantan 0,5 Ω · mm² / m und die Elementarladung aus Fachwissen.
+
+| Fund | Behebung |
+|---|---|
+| `zweiter-draht`: „aus Konstantan, 12 Ω“ widersprach R = ρ · l / A der Seite | „aus demselben Material“, kein Stoffname mehr |
+| Lupe: Tempo bei fester Spannung hing vom Querschnitt ab, Text sagte das Gegenteil; Physik: gleich | Eine Zeile je 0,1 mm², Tempo ∝ I / Zeilen: bei fester Spannung gleich schnell, nur die Länge ändert es; Texte angepasst |
+| Kosten-Text (Screenreader): 82,5 kWh und 28,88 € statt 79,5 kWh und 27,83 € | Zahlen korrigiert |
+| Bild „schnipsel-nah“: „+“ oben, „−“ unten statt nah und fern | „−“ liegen auf der Seite vom Ballon weg, in einer Zeile |
+| Papier ist ein Isolator: Influenz zu glatt | Satz zu Polarisation im Papier und zu Metall |
+| Blitz: „Wandern können nur Elektronen“; kWh: „Elektronen laufen im Kreis weiter“ | Info-Texte präzisiert |
+| „stoßen an“ und „Wechselwirkung“ ohne Bildhinweis | „im Bild“, „ablenken“, „ein Bild mit Grenze“ |
+| Ohmsches Gesetz ohne Bedingung an der Formel; Effektivwert allgemein; Elementarladung „kleinste Ladung“ | Bedingung an der Formel; „an einem Heizdraht“; „kleinste frei vorkommende Ladung“ |
+| Sicherung: 2-s-Modell, Kurzschluss, „Widerstand fast null“ | Satz zu Überlast und Kurzschluss; „sehr klein“ |
+| `q = N₊ − N₋` ohne „jedes zählt 1 e“; Atomrumpf-Satz doppelt | Ergänzt und doppelten Satz gestrichen |
+| Rückmeldungen verrieten das Ergebnis durch Ausschluss (Richtungen, Vorzeichen, Effektivwert) | Umgeschrieben |
+| Dubletten `hoechste-leistung`, `sicherung-menschenschutz`; `parallel-gesamt` mit a = b | Ersetzt durch die Küchen-Aufgabe `kueche-leitung` (Sicherung nicht vergrößern); `a != b` |
+
+Anteil über das Wiederholen hinaus nach dem Prüfer: 60 bis 65 % der 50 Aufgaben, davon etwa 15 % Transfer. Der Schwierigkeitsverlauf
+steigt nicht gleichmäßig (Kapitel 3 am schwersten, Kapitel 4 meist Einsetzen und Anwenden).
+
+Vorschläge des Prüfers, die bewusst nicht umgesetzt wurden (Umfang): Ersatz von `ion-abgabe`, `kern-beim-reiben`, `blitz-ablauf`,
+`tempo-im-duennen-draht`, `begriffe-zuordnen`, `einschalten-ablauf`, `material-pruefen`, `ohm-immer`, `reihe-groesser`,
+`leistung-berechnen`, `staerker-mehr-strom`, `kw-kwh` durch Transferaufgaben. Sie gehören zu den Bausteinen (Wiederholen und
+Anwenden) und haben echte Fehlvorstellungen als Optionen; Transferaufgaben für ein Folgeversion-Update. Nicht umgesetzt auch: ein
+Kurzschluss im Bild der Sicherungsseite, Hinweis „Schmelzsicherung gegen Leitungsschutzschalter“.
+
 ## Offene Funde mit Begründung (bewusst gelassen)
 
 | Aufgaben | Grund |

@@ -50,7 +50,7 @@ blocks:
           - type: text
             text: |
               **230 V sind ein Effektivwert.** Die Steckdose liefert Wechselspannung, die ständig zwischen einem positiven und einem
-              negativen Höchstwert schwingt. Der Effektivwert ist die Gleichspannung, die im Gerät dieselbe Leistung ergäbe. Der
+              negativen Höchstwert schwingt. Der Effektivwert ist die Gleichspannung, die an einem Heizdraht dieselbe Leistung ergäbe. Der
               Höchstwert der Spannung ist mit etwa 325 V größer.
   - type: section
     id: uebung
@@ -108,7 +108,7 @@ blocks:
             info: Der Höchstwert der Wechselspannung ist größer, etwa 325 V. Für die Leistung zählt der Effektivwert.
           - text: Der höchste Wert, den die Spannung bei jeder Schwingung erreicht.
             correct: false
-            info: Der Höchstwert liegt bei etwa 325 V. 230 V ist der Effektivwert.
+            info: Der Höchstwert liegt bei etwa 325 V, nicht bei 230 V.
           - text: Der Mittelwert über eine Schwingung, positiv und negativ gemeinsam.
             correct: false
             info: Der Mittelwert der Spannung ist null, weil sie positiv und negativ gleich oft ist. Der Effektivwert ist etwas anderes.

@@ -41,15 +41,13 @@ blocks:
       - type: text
         text: |
           Alle Geräte hängen **parallel** an derselben Leitung. Die Stromstärken addieren sich in der Leitung. Jede Leitung
-          hält nur eine bestimmte Stromstärke aus: Die Elektronen werden an den Atomrümpfen abgelenkt, und dabei erwärmt sich die
-          Leitung (Wärmewirkung des Stroms). Bei zu viel Strom wird er so heiß, dass die Isolierung schmilzt und ein Brand entsteht.
+          hält nur eine bestimmte Stromstärke aus: Im Bild lenken die Atomrümpfe die Elektronen ab, und dabei erwärmt sich die Leitung (Wärmewirkung des Stroms). Bei zu viel Strom wird er so heiß, dass die Isolierung schmilzt und ein Brand entsteht.
 
           Die **Sicherung** trennt die Leitung, bevor das passiert. Eine Sicherung von 16 A löst aus, wenn länger mehr als 16 A
-          fließen. Bei 230 V entspricht das $16\,\text{A} \cdot 230\,\text{V} = 3680\,\text{W}$. Im Bild löst sie nach zwei Sekunden
-          Überlast aus. In Wirklichkeit dauert es bei kleiner Überlast länger.
+          fließen. Bei 230 V entspricht das $16\,\text{A} \cdot 230\,\text{V} = 3680\,\text{W}$. Im Bild löst sie nach zwei Sekunden Überlast aus. In Wirklichkeit löst sie bei kleiner Überlast erst nach Sekunden bis Minuten aus, bei einem Kurzschluss sofort.
       - type: text
         text: |
-          **Kurzschluss:** Verbindet man die beiden Drähte der Leitung ohne Gerät dazwischen, ist der Widerstand fast null. Nach
+          **Kurzschluss:** Verbindet man die beiden Drähte der Leitung ohne Gerät dazwischen, ist der Widerstand sehr klein. Nach
           $I = U / R$ fließt ein sehr großer Strom. Die Sicherung löst dann sofort aus.
       - type: note
         title: Merke
@@ -74,21 +72,23 @@ blocks:
             - { answer: 0, seed: 1 }
           rejected:
             - { answer: 1, seed: 1 }
-      - type: generated
-        id: hoechste-leistung
-        given:
-          i: { oneOf: [10, 13, 16, 20, 25, 32] }
-        task:
-          text: "Eine Leitung ist mit {{i}} A abgesichert. Wie viel Leistung dürfen die Geräte an ihr bei 230 V zusammen höchstens haben, in W?"
-        answer: { value: "i * 230", compare: { number: { format: integer, unit: W } } }
-        mistakes:
-          - value: "i"
-            message: Du hast nur die Stromstärke genommen. Die Leistung ist Spannung mal Stromstärke, P = U · I.
-          - value: "i * 100"
-            message: Mit der Netzspannung von 230 V rechnest du, nicht mit 100 V.
-        hint: Die Formel für die Leistung steht auf der Seite davor.
-        steps:
-          - "$P = U \\cdot I = 230\\,\\text{V} \\cdot {{i}}\\,\\text{A} = {{answer}}\\,\\text{W}$."
+      - type: single-choice
+        id: kueche-leitung
+        text: "In einer Küche laufen Toaster (800 W) und Mikrowelle (1200 W) an einer Leitung mit 16-A-Sicherung. Der Wasserkocher (2000 W) soll dazu. Was ist sinnvoll?"
+        options:
+          - text: Den Wasserkocher an einen anderen Stromkreis anschließen.
+            correct: true
+            info: Zusammen wären es 4000 W, mehr als die 3680 W, die die Leitung verträgt. Ein zweiter Stromkreis hat eine eigene Leitung.
+          - text: Eine Sicherung mit 25 A einsetzen, dann löst nichts mehr aus.
+            correct: false
+            info: Die Leitung ist nur für 16 A gebaut. Eine größere Sicherung löst nicht aus, aber die Leitung kann überhitzen.
+          - text: Eine Steckdosenleiste mit mehr Steckplätzen benutzen.
+            correct: false
+            info: Mehr Steckplätze ändern nichts an der Leitung. Sie bekommt dieselbe Stromstärke zu tragen.
+          - text: Den Wasserkocher nur kurz einschalten, dann hält die Sicherung.
+            correct: false
+            info: Auch kurze Überlast erwärmt die Leitung. Die Sicherung löst nach einer kurzen Zeit aus.
+        explanation: Die Leistung aller Geräte an einer Leitung darf zusammen höchstens 3680 W betragen. Mehr verteilt man auf zwei Stromkreise.
       - type: generated
         id: restleistung
         given:
@@ -136,11 +136,6 @@ blocks:
             correct: false
             info: Es entstehen keine neuen Elektronen. Die vorhandenen laufen mit großer Stromstärke.
         explanation: Fast kein Widerstand bedeutet fast ungebremster Strom. Die Sicherung trennt die Leitung sofort.
-      - type: true-false
-        id: sicherung-menschenschutz
-        text: Eine 16-A-Sicherung schützt einen Menschen vor einem lebensgefährlichen Stromschlag.
-        answer: false
-        explanation: Sie schützt die Leitung vor Überhitzung. Auch viel weniger als 16 A durch den Körper kann tödlich sein.
   - type: section
     id: rueckblick
     title: Rückblick auf das ganze Thema

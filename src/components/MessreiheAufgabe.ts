@@ -247,7 +247,7 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
 export const angaben = (task: Task): string => {
   if (task.draehte) {
     const d = task.draehte;
-    return `Beide Drähte sind aus Konstantan. Draht 1: ${zahl(d.l1, 1)} m lang, ${zahl(d.a1, 2)} mm² Querschnitt, ${zahl(d.r1, 0)} Ω. Draht 2: ${zahl(d.l2, 1)} m lang, ${zahl(d.a2, 2)} mm² Querschnitt.`;
+    return `Beide Drähte sind aus demselben Material. Draht 1: ${zahl(d.l1, 1)} m lang, ${zahl(d.a1, 2)} mm² Querschnitt, ${zahl(d.r1, 0)} Ω. Draht 2: ${zahl(d.l2, 1)} m lang, ${zahl(d.a2, 2)} mm² Querschnitt.`;
   }
   return task.reihen
     .map((r) => `${r.titel}: ${r.punkte.map((p) => `${zahl(p.u, 0)} V, ${zahl(p.i, 1)} mA`).join("; ")}.`)

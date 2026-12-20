@@ -41,7 +41,7 @@ blocks:
         formula: "q = N_{+} - N_{-}"
       - type: text
         text: |
-          $N_{+}$ ist die Zahl der „+“, $N_{-}$ die der „−“. Gemessen wird $q$ in Elementarladungen **e**: Ein Körper mit
+          $N_{+}$ ist die Zahl der „+“, $N_{-}$ die der „−“, jedes zählt $1\,e$. Gemessen wird $q$ in Elementarladungen **e**: Ein Körper mit
           drei „−“ mehr als „+“ hat $q = -3\,e$. In Coulomb (C) ist $e = 1{,}6 \cdot 10^{-19}\,\text{C}$.
 
           Beim Reiben wandern nur Elektronen. Der Ballon nimmt „−“ auf und ist danach **negativ geladen**. Dem Pulli fehlen
@@ -56,7 +56,7 @@ blocks:
               für Körper als Ganze nach ihrer Ladung $q$.
       - type: definition
         term: Elementarladung
-        explanation: Die kleinste Ladung eines Körpers. Ein Elektron trägt $-1\,e$. 1 nC (Nanocoulomb) sind $10^{-9}\,\text{C}$.
+        explanation: Die kleinste frei vorkommende Ladung. Ein Elektron trägt $-1\,e$. 1 nC (Nanocoulomb) sind $10^{-9}\,\text{C}$.
   - type: section
     id: vergleich
     title: Zwei Paare geladener Kugeln

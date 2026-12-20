@@ -137,12 +137,22 @@ const marken = computed<Marke[]>(() => {
   props.koerper.forEach((t, idx) => {
     const r = rahmen.value[idx]!;
     if (t.form === "schnipsel") {
-      const dir = idx === 0 ? 1 : -1; // der Nachbar steht rechts (links stehender Körper: dir = 1)
-      const schub = t.versch === "nah" ? dir * 13 : t.versch === "fern" ? -dir * 13 : 0;
-      const k = Math.max(t.plus, t.minus);
-      for (let i = 0; i < t.plus; i++) ergebnis.push({ x: r.x + (r.w * (i + 1)) / (k + 1), y: r.y + 16, zeichen: "+" });
-      for (let i = 0; i < t.minus; i++)
-        ergebnis.push({ x: r.x + (r.w * (i + 1)) / (k + 1) + schub, y: r.y + 34, zeichen: "−" });
+      if (t.versch === "gleich") {
+        const k = Math.max(t.plus, t.minus);
+        for (let i = 0; i < t.plus; i++)
+          ergebnis.push({ x: r.x + (r.w * (i + 1)) / (k + 1), y: r.y + 16, zeichen: "+" });
+        for (let i = 0; i < t.minus; i++)
+          ergebnis.push({ x: r.x + (r.w * (i + 1)) / (k + 1), y: r.y + 34, zeichen: "−" });
+      } else {
+        // der Nachbar steht rechts, wenn dies der erste Körper ist, sonst links; „nah“: die „−“ liegen auf der Seite des Nachbarn
+        const nachbarLinks = idx > 0;
+        const minusLinks = t.versch === "nah" ? nachbarLinks : !nachbarLinks;
+        const reihe: ("+" | "−")[] = [...Array<"+">(t.plus).fill("+"), ...Array<"−">(t.minus).fill("−")];
+        if (minusLinks) reihe.reverse();
+        reihe.forEach((zeichen, i) =>
+          ergebnis.push({ x: r.x + (r.w * (i + 1)) / (reihe.length + 1), y: r.y + 26, zeichen }),
+        );
+      }
       return;
     }
     if (t.form === "atom") {

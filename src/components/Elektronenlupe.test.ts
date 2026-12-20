@@ -17,9 +17,9 @@ test("die Lupe rendert Atomrümpfe, Elektronen, Pole und beide Richtungen", asyn
   expect(html).toContain("Minuspol");
   expect(html).toContain("Elektronen: von − nach +");
   expect(html).toContain("technische Stromrichtung: von + nach −");
-  // 3 Zeilen mit je 8 Atomrümpfen und 8 Elektronen
-  expect((html.match(/class="rumpf"/g) ?? []).length).toBe(24);
-  expect((html.match(/class="elektron"/g) ?? []).length).toBe(24);
+  // 2 Zeilen mit je 8 Atomrümpfen und 8 Elektronen
+  expect((html.match(/class="rumpf"/g) ?? []).length).toBe(16);
+  expect((html.match(/class="elektron"/g) ?? []).length).toBe(16);
 });
 
 test("bei Pluspol links zeigt der Pfeil der Elektronen nach links", async () => {
@@ -35,8 +35,8 @@ test("Wechselstrom: die Elektronen pendeln, der Pfeil ist doppelt", async () => 
 
 test("zwei Drähte im selben Stromkreis haben verschieden viele Zeilen", async () => {
   const html = await render({ name: "Zwei Drähte", dicke: 0.1, dicke2: 0.4, ruhend: true, ohneKnopf: true });
-  // 2 Zeilen + 5 Zeilen, je 8 Atomrümpfe
-  expect((html.match(/class="rumpf"/g) ?? []).length).toBe(56);
+  // 1 Zeile + 4 Zeilen, je 8 Atomrümpfe
+  expect((html.match(/class="rumpf"/g) ?? []).length).toBe(40);
   expect(html).toContain("Draht 2");
 });
 
