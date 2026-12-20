@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Kern und Hülle
+description: "Ein Atom vereinfacht als Kern mit positiver Ladung und Hülle aus Elektronen beschreiben."
+competencies: [kern-huelle-modell]
+blocks:
+  - type: section
+    id: einstieg
+    title: Warum nur Elektronen wandern
+    blocks:
+      - type: text
+        text: |
+          Auf der letzten Seite haben beim Reiben nur „−“ gewechselt, nie „+“. Warum? Nach dieser Seite kannst du ein Atom
+          so beschreiben, dass du das erklärst.
+
+          Die Bilder zeigen zwei Atome. In der Mitte sitzt der **Kern**, der Kreis. Die Zahl darin ist seine Ladung in $e$.
+          Auf dem gestrichelten Ring liegt die **Hülle**: Jedes „−“ ist ein Elektron. Vergleiche, wie viel Ladung im Kern
+          ist und wie viele Elektronen in der Hülle sind.
+      - type: vue-component
+        id: atome
+        component: Ladungsbuehne
+        props:
+          name: Zwei Atome. Das linke hat im Kern +3 e und 3 Elektronen in der Hülle. Das rechte hat im Kern +3 e, aber nur 2 Elektronen.
+          koerper:
+            - { name: Atom A, plus: 3, minus: 3, form: atom, versch: gleich }
+            - { name: Atom B, plus: 3, minus: 2, form: atom, versch: gleich }
+          zeigeLadung: true
+          ohneKnopf: true
+        nojs: |
+          Atom A hat im Kern +3 e und 3 Elektronen in der Hülle: Es ist neutral, $q = 0$. Atom B hat im Kern ebenfalls +3 e, aber
+          nur 2 Elektronen: Es ist positiv geladen, $q = +1\,e$.
+  - type: section
+    id: erklaerung
+    title: Kern und Hülle
+    blocks:
+      - type: text
+        text: |
+          Ein Atom besteht aus einem winzigen **Kern** und einer **Hülle**. Der Kern trägt positive Ladung. Die Hülle besteht
+          aus **Elektronen**, jedes mit der Ladung $-1\,e$. Das ist ein Modell: Die Elektronen kreisen nicht wie Planeten auf
+          einem Ring. Der Ring im Bild zeigt nur, dass sie außen um den Kern liegen.
+
+          Ein Atom ist **neutral**, wenn seine Hülle so viele Elektronen hat, wie die Kernladung in $e$ angibt. Der Kern liegt
+          tief im Inneren und bleibt, wo er ist. Auf der Seite davor stand ein „+“ für einen Atomrumpf: der Kern mit den inneren Elektronen, ohne die äußeren. Die äußeren Elektronen sitzen locker und können weggehen oder dazukommen. Ein
+          Atom mit Überschuss oder Mangel an Elektronen heißt **Ion**. Mit $Z$ als Kernladung in $e$ und $N$ als Zahl der
+          Elektronen gilt für die Ladung in $e$:
+      - type: formula
+        formula: "q = Z - N"
+      - type: definition
+        term: Ion
+        explanation: Ein Atom, das Elektronen abgegeben oder aufgenommen hat. Gibt es Elektronen ab, ist es positiv. Nimmt es welche auf, ist es negativ.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Wer Elektronen abgibt, wird positiv. Wer sie aufnimmt, wird negativ. Der Kern ändert sich dabei nicht. 
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: generated
+        id: ion-abgabe
+        given:
+          k: { int: [5, 20] }
+          a: { int: [2, 4] }
+        where: ["k != 2 * a"]
+        task:
+          text: "Ein neutrales Atom hat im Kern {{k}} positive Elementarladungen. Es gibt {{a}} Elektronen ab. Welche Ladung hat das Atom danach, in e? Minus bei negativer Ladung."
+        answer: { value: "a", compare: { number: { format: integer, unit: e } } }
+        mistakes:
+          - value: "0 - a"
+            message: Überlege, was nach dem Abgeben überwiegt, die Ladung des Kerns oder die der Hülle.
+          - value: "k - a"
+            message: Das ist die Zahl der Elektronen, die übrig bleiben, nicht die Ladung.
+        hint: Zähle, wie viele Elektronen jetzt in der Hülle sind, und vergleiche mit der Ladung des Kerns.
+        steps:
+          - "Vorher waren {{k}} Elektronen in der Hülle, jetzt sind es {{k}} − {{a}}. Der Kern hat +{{k}} e, die Hülle −({{k}} − {{a}}) e. Zusammen: +{{answer}} e."
+      - type: generated
+        id: ion-aufnahme
+        given:
+          k: { int: [5, 20] }
+          a: { int: [2, 4] }
+        where: ["k != 2 * a"]
+        task:
+          text: "Ein neutrales Atom hat im Kern {{k}} positive Elementarladungen. Es nimmt {{a}} Elektronen auf. Welche Ladung hat das Atom danach, in e? Minus bei negativer Ladung."
+        answer: { value: "0 - a", compare: { number: { format: integer, unit: e } } }
+        mistakes:
+          - value: "a"
+            message: Welche Ladung hat ein Elektron? Überwiegt sie jetzt in der Hülle oder im Kern?
+          - value: "k + a"
+            message: Das ist die Zahl der Elektronen in der Hülle, nicht die Ladung.
+        hint: Der Kern bleibt, die Hülle hat jetzt mehr Elektronen als der Kern Ladung hat.
+        steps:
+          - "Die Hülle hat jetzt {{k}} + {{a}} Elektronen, der Kern +{{k}} e. Zusammen: {{k}} − ({{k}} + {{a}}) = {{answer}} e."
+      - type: generated
+        id: ion-elektronen
+        given:
+          k: { int: [5, 16] }
+          q: { oneOf: [-3, -2, -1, 1, 2, 3] }
+        task:
+          text: "Ein Ion hat im Kern {{k}} positive Elementarladungen und die Gesamtladung {{q}} e. Wie viele Elektronen hat es?"
+        answer: { value: "k - q", compare: { number: { format: integer } } }
+        mistakes:
+          - value: "k + q"
+            message: Prüfe das Vorzeichen. Fehlen der Hülle Elektronen oder sind welche dazugekommen?
+        hint: "Rechne rückwärts: Ein neutrales Atom hätte so viele Elektronen, wie der Kern Ladung hat. Wie viele sind weg oder dazugekommen?"
+        steps:
+          - "Neutral wären es {{k}} Elektronen. Die Gesamtladung {{q}} e heißt: {{k}} − ({{q}}) = {{answer}} Elektronen."
+      - type: single-choice
+        id: kern-beim-reiben
+        text: "Warum wandern beim Reiben Elektronen, aber nie Kerne?"
+        options:
+          - text: Kerne sind schwerer, aber sonst könnten auch sie genauso wandern.
+            correct: false
+            info: Die Masse ist nicht der Grund. Kerne sind fest im Körper gebunden, so wie die Atome selbst.
+          - text: Weil Kerne negativ geladen sind und sich daher gegenseitig abstoßen.
+            correct: false
+            info: Kerne sind positiv, nicht negativ. Elektronen sind negativ.
+          - text: Es wandern beide, aber die Kerne wandern dabei deutlich langsamer.
+            correct: false
+            info: Beim Reiben wandern nur Elektronen. Kerne bleiben in ihrem Körper.
+          - text: Die Elektronen sitzen außen und lockerer als der Kern im Inneren.
+            correct: true
+            info: Die Kerne sitzen fest in der Mitte der Atome. Elektronen der äußeren Hülle lassen sich lösen.
+        explanation: Der Kern liegt tief im Atom und bleibt. Elektronen der äußeren Hülle können zu einem anderen Körper wechseln.

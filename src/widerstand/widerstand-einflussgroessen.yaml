@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Widerstand eines Drahtes
+description: "Wie der Widerstand eines Drahtes von Material, Länge und Dicke abhängt, mit Elektronen erklärt."
+competencies: [widerstand-einflussgroessen]
+blocks:
+  - type: section
+    id: einstieg
+    title: Länge und Dicke ändern
+    blocks:
+      - type: text
+        text: |
+          Ein Draht hemmt den Strom. Wie stark, hängt vom Draht ab. Nach dieser Seite sagst du vorher, wie sich der
+          Widerstand ändert, wenn man den Draht länger, dicker oder aus einem anderen Stoff macht.
+
+          In der Lupe ist ein Quadrat mit „+“ ein Atomrumpf (bleibt am Platz) und ein Kreis mit „−“ ein Elektron. Die Lupe ist
+          an 3 V angeschlossen. Ändere den **Querschnitt**, also die Dicke des Drahtes: Es laufen mehr Elektronen nebeneinander, ihr Tempo bleibt gleich, und die Stromstärke wächst. Ändere dann die **Länge**: Das Bild zeigt immer dasselbe Stück, nur die Werte unter dem Bild
+          ändern sich. Der Draht ist aus Konstantan, einer Mischung aus Metallen (Legierung), die den Strom schlecht leitet.
+      - type: vue-component
+        id: lupe-draht
+        component: Elektronenlupe
+        props:
+          name: Ein Stück Draht aus Konstantan, stark vergrößert. Länge und Querschnitt lassen sich ändern.
+          modus: gleich
+          spannung: 3
+          laenge: 2
+          dicke: 0.2
+          stellbar: [laenge, dicke]
+          zeigen: [werte]
+        nojs: |
+          Ein Stück Konstantan-Draht, stark vergrößert, bei 3 V. Bei 2 m Länge und 0,2 mm² Querschnitt ist der Widerstand
+          5 Ω, es fließen 0,6 A. Halbe Dicke (0,1 mm²) heißt doppelter Widerstand, 10 Ω, und die Stromstärke halbiert sich. Doppelte
+          Länge (4 m) heißt ebenfalls doppelter Widerstand. Bei dünnerem Draht gibt es weniger Zeilen nebeneinander, die Elektronen laufen im Bild gleich schnell, aber es fließt weniger Strom.
+  - type: section
+    id: erklaerung
+    title: Länge, Querschnitt und Material
+    blocks:
+      - type: text
+        text: |
+          Der Widerstand $R$ eines Drahtes hängt von drei Dingen ab:
+
+          - **Länge $l$:** doppelt so lang, doppelt so viel Widerstand. Die Elektronen müssen an doppelt so vielen Atomrümpfen vorbei,
+            auch wenn die Lupe nur ein Stück zeigt.
+          - **Querschnitt $A$:** doppelt so dick, halb so viel Widerstand. Es gibt doppelt so viele Wege nebeneinander.
+          - **Material:** Jeder Stoff hat seinen **spezifischen Widerstand** $\rho$ (gesprochen „rho“): den Widerstand eines Drahtes
+            von 1 m Länge und 1 mm² Querschnitt, in Ω · mm² / m. Kupfer leitet gut, Konstantan schlecht.
+      - type: formula
+        formula: 'R = \rho \cdot \frac{l}{A}'
+      - type: table
+        caption: Spezifischer Widerstand einiger Metalle bei Zimmertemperatur
+        header: ["Material", "ρ in Ω · mm² / m"]
+        rows:
+          - ["Kupfer", "0,017"]
+          - ["Eisen", "0,10"]
+          - ["Konstantan", "0,5"]
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Länge und Querschnitt wirken **entgegengesetzt**: Mehr Länge, mehr Widerstand. Mehr Querschnitt, weniger Widerstand.
+              Das Bild mit den Atomrümpfen erklärt das, hat aber eine Grenze: Elektronen stoßen nicht wie Kugeln an. Der Widerstand kommt daher, dass die Atomrümpfe die Elektronen ablenken (ein Bild mit Grenze).
+      - type: text
+        text: |
+          Dieselbe Sache siehst du an der **Messreihe**: Stelle Länge und Querschnitt ein und nimm Messpunkte auf. Der Widerstand
+          ist der Quotient aus Spannung und Stromstärke.
+      - type: vue-component
+        id: messreihe-draht
+        component: Messreihe
+        props:
+          name: Eine Messreihe an einem Draht mit Voltmeter, Amperemeter und U-I-Diagramm. Länge, Querschnitt und Material sind einstellbar.
+          quelle: draht
+          material: konstantan
+          laenge: 2
+          dicke: 0.2
+          stellbar: [laenge, dicke, material]
+        nojs: |
+          Eine Messreihe an einem Draht. Du stellst die Spannung ein, liest sie am Voltmeter und die Stromstärke am Amperemeter
+          ab und trägst den Messpunkt ins U-I-Diagramm ein. Länge, Querschnitt und Material des Drahtes sind einstellbar. Je
+          größer der Widerstand, desto flacher die Gerade im Diagramm.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: zweiter-draht
+        component: MessreiheAufgabe
+        props:
+          art: draht
+          frage: Der zweite Draht ist aus demselben Material wie der erste. Wie groß ist sein Widerstand?
+        examples:
+          accepted:
+            - { answer: 3, seed: 1 }
+          rejected:
+            - { answer: 6, seed: 1 }
+      - type: generated
+        id: widerstand-berechnen
+        given:
+          e: { pick: 1, from: { data: materialien } }
+          l: { int: [1, 12] }
+          a: { oneOf: [0.1, 0.2, 0.25, 0.4, 0.5] }
+        where: ["decimals(e.rho * l / a) <= 2"]
+        task:
+          text: "Ein {{e.name}}-Draht ist {{l}} m lang und hat einen Querschnitt von {{a}} mm². Wie groß ist sein Widerstand, in Ω?"
+        answer: { value: "e.rho * l / a", compare: { number: { format: decimal, decimals: 2, unit: "Ω" } } }
+        mistakes:
+          - value: "e.rho * l * a"
+            message: Der Querschnitt gehört in den Nenner. Ein dickerer Draht hat weniger Widerstand, nicht mehr.
+          - value: "l / a"
+            message: Du hast den spezifischen Widerstand ρ vergessen. Er sagt, wie gut der Stoff leitet, und steht in der Tabelle.
+        hint: Die Formel und die Tabelle mit ρ stehen im Abschnitt „Erklärung“.
+        steps:
+          - "$R = \\rho \\cdot \\frac{l}{A} = {{e.rho}} \\cdot \\frac{{{l}}}{{{a}}} = {{answer}}\\,\\Omega$."
+      - type: single-choice
+        id: material-pruefen
+        text: Du willst herausfinden, ob das Material den Widerstand eines Drahtes ändert. Was musst du bei den zwei Drähten gleich lassen?
+        options:
+          - text: Länge und Querschnitt, nur das Material unterscheidet sich.
+            correct: true
+            info: Ändert man nur eine Größe, weiß man, woher ein Unterschied kommt. Das ist die Idee einer fairen Messung.
+          - text: Nur das Material, Länge und Querschnitt dürfen sich ändern.
+            correct: false
+            info: Dann wüsste man nicht, ob Material, Länge oder Querschnitt den Unterschied macht.
+          - text: Nur die Länge, Material und Querschnitt dürfen sich ändern.
+            correct: false
+            info: Dann bleiben zwei Dinge offen, die den Unterschied machen könnten.
+          - text: Nichts, bei mehr Unterschieden sieht man besser, wie wichtig das Material ist.
+            correct: false
+            info: Wenn sich mehrere Größen ändern, kann man ihre Wirkungen nicht mehr trennen.
+        explanation: Man ändert eine Größe und hält die anderen fest, sonst bleibt unklar, woher ein Unterschied kommt.
+      - type: single-choice
+        id: dicker-draht
+        text: Ein dicker und ein dünner Draht sind gleich lang und aus demselben Metall. Welcher hat den kleineren Widerstand, und warum?
+        options:
+          - text: Der dünne, denn dort sind weniger Atomrümpfe im Weg.
+            correct: false
+            info: Entscheidend ist die Zahl der Wege nebeneinander. Im dünnen Draht gibt es weniger davon, nicht weniger Rümpfe je Weg.
+          - text: Beide gleich, denn Länge und Material sind gleich.
+            correct: false
+            info: "Der Querschnitt ändert den Widerstand: Aus der Formel steht er im Nenner."
+          - text: Der dünne, denn die Elektronen sind dort schneller und kommen eher an.
+            correct: false
+            info: Im dünnen Draht sind die Elektronen bei gleicher Stromstärke schneller, aber es gibt weniger Wege nebeneinander. Der dünne Draht hemmt den Strom stärker.
+          - text: Der dicke, denn die Elektronen haben nebeneinander mehr Wege.
+            correct: true
+            info: Im dicken Draht gibt es mehr Wege nebeneinander, der Strom verteilt sich auf mehr Elektronen.
+        explanation: "Querschnitt und Widerstand verhalten sich umgekehrt: Doppelter Querschnitt, halber Widerstand."

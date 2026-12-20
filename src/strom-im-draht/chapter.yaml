@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Strom im Draht
+summary: Du erklärst Strom als Wanderung von Elektronen und gibst beide Richtungen an.
+pages: [wiederholung, strom-als-ladungstransport]

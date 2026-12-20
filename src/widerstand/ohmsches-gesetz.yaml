@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Kennlinie und ohmsches Gesetz
+description: "Spannung und Stromstärke im Diagramm darstellen und beschreiben, wann das ohmsche Gesetz gilt."
+competencies: [ohmsches-gesetz]
+blocks:
+  - type: section
+    id: einstieg
+    title: Eine Messreihe aufnehmen
+    blocks:
+      - type: text
+        text: |
+          Du nimmst eine Messreihe auf: Spannung einstellen, an Voltmeter und Amperemeter ablesen, den Punkt ins Diagramm
+          setzen. Nach dieser Seite stellst du Spannung und Stromstärke in einem Diagramm dar, beschreibst es und sagst, wann
+          das ohmsche Gesetz gilt.
+
+          Wähle zuerst den **Draht**, nimm mindestens vier Punkte bei verschiedenen Spannungen auf und schalte die Linie
+          ein. Beschreibe ihre Form. Drücke dann „Punkte löschen“, wähle die **Glühlampe** und nimm wieder Punkte auf. Die
+          Punkte des Drahtes verschwinden beim Umschalten, die Form der Linie vergleichst du mit deiner Beschreibung.
+      - type: vue-component
+        id: messreihe-kennlinie
+        component: Messreihe
+        props:
+          name: Eine Messreihe mit Voltmeter, Amperemeter und U-I-Diagramm. Du wählst einen Draht oder eine Glühlampe.
+          quelle: draht
+          material: konstantan
+          laenge: 2
+          dicke: 0.2
+          stellbar: [quelle]
+        nojs: |
+          Eine Messreihe mit Voltmeter und Amperemeter (Zeiger und Skala) und einem U-I-Diagramm. Bei einem Draht liegen die
+          Punkte auf einer Geraden durch den Ursprung: Doppelte Spannung, doppelte Stromstärke. Bei einer Glühlampe liegen
+          sie auf einer Kurve, die flacher wird: Bei doppelter Spannung wächst die Stromstärke weniger als auf das Doppelte.
+  - type: section
+    id: erklaerung
+    title: Die Kennlinie
+    blocks:
+      - type: text
+        text: |
+          Die Linie durch die Messpunkte heißt **Kennlinie**. Bei einem Metalldraht ist sie eine **Gerade durch den Ursprung**: Die
+          Stromstärke ist proportional zur Spannung: doppelte Spannung, doppelte Stromstärke. Der Quotient aus Spannung und Stromstärke ist immer gleich, es
+          ist der Widerstand. Das ist das **ohmsche Gesetz**, es gilt für einen Metalldraht bei gleicher Temperatur. Kleine Stromstärken gibt man in Milliampere (mA) an: 1000 mA sind 1 A.
+      - type: formula
+        formula: 'R = \frac{U}{I} = \text{konstant}'
+      - type: text
+        text: |
+          Im Elektronenbild: Mit der doppelten Spannung wandern die Elektronen doppelt so schnell. Es kommen doppelt so viele
+          pro Sekunde vorbei, die Stromstärke verdoppelt sich. Der Draht stellt sich dabei nicht anders ein.
+
+          **Grenze des Gesetzes:** Es gilt für Metalldrähte bei **gleicher Temperatur**. Eine Glühlampe wird mit der Spannung heißer.
+          Die Atomrümpfe schwingen stärker und lenken die Elektronen öfter ab. Der Widerstand wächst, die Kennlinie ist **gekrümmt**.
+          Das ohmsche Gesetz $R = U / I$ als Rechnung bleibt richtig, aber $R$ ist dann nicht mehr konstant.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Ein Bauteil heißt **ohmsch**, wenn seine Kennlinie eine Gerade durch den Ursprung ist. Ein steilerer Verlauf heißt
+              kleinerer Widerstand: bei gleicher Spannung fließt mehr Strom.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: lampe-finden
+        component: MessreiheAufgabe
+        props:
+          art: kennlinie
+          frage: Drei Bauteile wurden gemessen, zwei Drähte und eine Glühlampe. Welche Messreihe gehört zur Glühlampe?
+        examples:
+          accepted:
+            - { answer: 1, seed: 1 }
+          rejected:
+            - { answer: 3, seed: 1 }
+      - type: vue-component
+        id: widerstand-aus-diagramm
+        component: MessreiheAufgabe
+        props:
+          art: widerstand
+          frage: Lies im Diagramm einen Messpunkt ab und berechne daraus den Widerstand des Drahtes.
+        examples:
+          accepted:
+            - { answer: 125, seed: 1 }
+          rejected:
+            - { answer: 0.125, seed: 1 }
+      - type: number
+        id: lampe-grenze
+        text: "Eine Lampe wird gemessen: Bei 4 V fließen 0,25 A, bei 12 V fließen 0,5 A. Um wie viel Ω ist ihr Widerstand bei 12 V größer als bei 4 V?"
+        answer: 8
+        tolerance: 0
+        unit: Ω
+        mistakes:
+          - answer: 0
+            message: "Das ohmsche Gesetz gilt nur bei gleicher Temperatur. Bei einer Lampe ändert die Wärme den Widerstand. Rechne R = U : I für jeden Messpunkt einzeln."
+          - answer: 24
+            message: Das ist der Widerstand bei 12 V allein. Gefragt ist der Unterschied zu dem bei 4 V.
+        explanation: "Bei 4 V: R = 4 V : 0,25 A = 16 Ω. Bei 12 V: R = 12 V : 0,5 A = 24 Ω. Der Widerstand wächst, weil der Glühfaden heißer wird."
+        hint: "Rechne R = U : I für beide Messpunkte getrennt."
+      - type: single-choice
+        id: ohm-immer
+        text: Ein Schüler sagt, das ohmsche Gesetz gelte für jedes Bauteil. Was erwiderst du?
+        options:
+          - text: Es gilt immer, aber erst bei sehr hoher Spannung am Bauteil selbst.
+            correct: false
+            info: Die Höhe der Spannung entscheidet nicht. Es kommt auf die Temperatur und das Bauteil an.
+          - text: Es gilt nur für Kupfer, nicht aber für Eisen oder andere Metalle.
+            correct: false
+            info: Es gilt für alle Metalldrähte bei gleicher Temperatur, nicht nur für Kupfer.
+          - text: Bei der Glühlampe nicht, denn ihr Widerstand ändert sich mit der Wärme.
+            correct: true
+            info: "Die Kennlinie der Lampe ist gekrümmt. Das Verhältnis U : I ist nicht überall gleich."
+          - text: Es gilt nur für Gleichstrom aus einer Batterie, nicht für Steckdosen.
+            correct: false
+            info: Für Metalldrähte gilt es auch bei Wechselspannung, solange die Temperatur gleich bleibt.
+        explanation: Das ohmsche Gesetz gilt für Metalldrähte bei gleicher Temperatur, nicht für jedes Bauteil.

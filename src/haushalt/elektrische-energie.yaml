@@ -1,0 +1,133 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Elektrische Energie und Kosten
+description: "Die elektrische Energie eines Geräts aus Leistung und Zeit berechnen und in Kilowattstunden angeben."
+competencies: [elektrische-energie]
+blocks:
+  - type: section
+    id: einstieg
+    title: Was kostet ein Gerät im Monat?
+    blocks:
+      - type: text
+        text: |
+          Auf der Stromrechnung steht keine Leistung, sondern eine Zahl in kWh (Kilowattstunden, die Einheit der Energie, die der Zähler zählt). Nach dieser Seite berechnest du aus Leistung und
+          Betriebszeit die Energie eines Geräts, gibst sie in Kilowattstunden an und rechnest die Kosten aus.
+
+          Stelle im Bild mit den Reglern ein, wie viele Stunden pro Tag jedes Gerät läuft. Neben jedem Regler steht die Energie
+          des Geräts in 30 Tagen. Welches Gerät braucht die meiste Energie, obwohl es nur kurz läuft, und welches wenig, obwohl es lange läuft?
+      - type: vue-component
+        id: haus-kosten
+        component: Haus
+        props:
+          name: Vier Geräte mit Leistung und einstellbarer Betriebszeit pro Tag. Darunter stehen die Energie in kWh und die Kosten für 30 Tage.
+          geraete:
+            - { name: Leselampe, watt: 60, an: false, stunden: 4 }
+            - { name: Fernseher, watt: 150, an: false, stunden: 3 }
+            - { name: Kühlschrank, watt: 120, an: false, stunden: 8 }
+            - { name: Wasserkocher, watt: 2000, an: false, stunden: 0.5 }
+          zeigen: [kosten]
+          preis: 0.35
+          tage: 30
+        nojs: |
+          Vier Geräte mit ihrer Leistung und ihrer Betriebszeit pro Tag: Leselampe 60 W, 4 h. Fernseher 150 W, 3 h.
+          Kühlschrank 120 W, 8 h (höchstens 8 h einstellbar). Wasserkocher 2000 W, 0,5 h. In 30 Tagen sind das 60 · 4 + 150 · 3 + 120 · 8 + 2000 · 0,5
+          Wattstunden pro Tag mal 30, also 79,5 kWh. Bei 0,35 € je kWh kostet das etwa 27,83 €.
+  - type: section
+    id: erklaerung
+    title: Energie ist Leistung mal Zeit
+    blocks:
+      - type: text
+        text: |
+          Ein Gerät mit der Leistung $P$ wandelt in der Zeit $t$ die elektrische Energie $E$ um. Das ist die Leistung von der
+          letzten Seite, nach der Energie umgestellt:
+      - type: formula
+        formula: 'E = P \cdot t'
+      - type: text
+        text: |
+          Im Haushalt rechnet man in **Kilowattstunden** (kWh): Ein Gerät mit 1 kW läuft 1 Stunde. Dazu nimmst du die
+          Leistung in kW ($1\,\text{kW} = 1000\,\text{W}$) und die Zeit in Stunden. Ein Wasserkocher mit 2000 W, eine halbe
+          Stunde am Tag, braucht $2\,\text{kW} \cdot 0{,}5\,\text{h} = 1\,\text{kWh}$ am Tag. Der Stromzähler zählt diese kWh,
+          und die Kosten sind die Energie mal der Preis je kWh.
+      - type: formula
+        formula: '\text{Kosten} = E \cdot \text{Preis je kWh}'
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Ein **kW** ist eine Leistung. Eine **kWh** ist eine Energie. Strom wird nicht „verbraucht“: Der Zähler misst, wie viel
+              elektrische Energie in andere Energie umgewandelt wurde, in Wärme, Licht oder Bewegung. 1 kWh sind 3,6 Millionen Joule.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: kosten-berechnen
+        component: HausAufgabe
+        props:
+          art: kosten
+          frage: Berechne die Kosten für den ganzen Zeitraum, in Euro.
+        examples:
+          accepted:
+            - { answer: 7.84, seed: 1 }
+          rejected:
+            - { answer: 7840, seed: 1 }
+      - type: generated
+        id: energie-in-kwh
+        given:
+          p: { oneOf: [60, 100, 150, 500, 800, 1200, 1500, 2000] }
+          t: { oneOf: [30, 45, 90, 120, 150, 180, 240] }
+        where: ["decimals(p * t / 60000) <= 2"]
+        task:
+          text: "Ein Gerät mit {{p}} W läuft {{t}} Minuten. Wie viel Energie braucht es, in kWh?"
+        answer: { value: "p * t / 60000", compare: { number: { format: decimal, decimals: 2, unit: kWh } } }
+        mistakes:
+          - value: "p * t / 1000"
+            message: Du hast die Minuten nicht in Stunden umgerechnet. Die Einheit kWh braucht die Zeit in Stunden.
+          - value: "p * t / 60"
+            message: Du hast die Leistung nicht in Kilowatt umgerechnet. 1000 W sind 1 kW.
+        hint: Welche Einheiten braucht die Kilowattstunde? Das steht im Abschnitt „Erklärung“.
+        steps:
+          - "$E = P \\cdot t = ({{p}} : 1000)\\,\\text{kW} \\cdot ({{t}} : 60)\\,\\text{h} = {{answer}}\\,\\text{kWh}$."
+      - type: generated
+        id: laufzeit-eine-kwh
+        given:
+          p: { oneOf: [25, 40, 50, 100, 125, 200, 250, 500, 800, 2000] }
+        task:
+          text: "Ein Gerät hat {{p}} W. Wie viele Stunden kann es mit einer Kilowattstunde laufen?"
+        answer: { value: "1000 / p", compare: { number: { format: decimal, decimals: 2, unit: h } } }
+        mistakes:
+          - value: "p / 1000"
+            message: Du hast die Rechnung auf den Kopf gestellt. Je größer die Leistung, desto kürzer läuft das Gerät mit einer kWh.
+        hint: Die Formel für die Energie steht im Abschnitt „Erklärung“. Stelle sie nach der Zeit um.
+        steps:
+          - "1 kWh sind 1000 Wh. $t = E : P = 1000\\,\\text{Wh} : {{p}}\\,\\text{W} = {{answer}}\\,\\text{h}$."
+      - type: number
+        id: wattstunden
+        text: "Ein Wasserkocher mit 2000 W läuft 3 Minuten. Wie viele Wattstunden (Wh) Energie wandelt er um?"
+        answer: 100
+        tolerance: 0
+        unit: Wh
+        mistakes:
+          - answer: 6000
+            message: Du hast die Minuten nicht in Stunden umgerechnet. Die Einheit Wattstunde braucht die Zeit in Stunden.
+          - answer: 2000
+            message: Das ist die Leistung. Gefragt ist die Energie in drei Minuten, nicht in einer Stunde.
+        explanation: "3 Minuten sind 0,05 Stunden, also 2000 W · 0,05 h = 100 Wh."
+        hint: Rechne die drei Minuten in Stunden um. Die Formel für die Energie steht im Abschnitt „Erklärung“.
+      - type: single-choice
+        id: kw-kwh
+        text: Auf der Stromrechnung steht „1520 kWh“. Was ist das?
+        options:
+          - text: Die Leistung, mit der der Haushalt in einem Jahr Strom bezog.
+            correct: false
+            info: Leistung wird in W oder kW gemessen, nicht in kWh.
+          - text: Die Stromstärke, mit der der Haushalt das Netz belastet hat.
+            correct: false
+            info: Die Stromstärke wird in A gemessen. Eine kWh ist Leistung mal Zeit.
+          - text: Die Energie, die der Haushalt in einem Jahr umgewandelt hat.
+            correct: true
+            info: Kilowattstunden sind eine Einheit der Energie, so wie Joule.
+          - text: Die Menge Strom, die im Haus verbraucht und nicht mehr da ist.
+            correct: false
+            info: Strom wird nicht verbraucht. Die Elektronen bleiben im Draht, die Energie wird umgewandelt.
+        explanation: Eine kWh ist Energie, nämlich ein Kilowatt, eine Stunde lang.

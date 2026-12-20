@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Leistung, Energie und Sicherungen
+summary: Du rechnest Leistung, Energie und Kosten eines Geräts und erklärst, wann eine Sicherung auslöst.
+pages: [wiederholung, elektrische-leistung, elektrische-energie, hausinstallation-sicherungen]

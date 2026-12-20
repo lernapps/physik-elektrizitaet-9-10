@@ -1,0 +1,159 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Elektrische Ladung
+description: "Was beim Reiben passiert: Elektronen wandern, Ladung bleibt erhalten, gleiche Ladungen stoßen sich ab."
+competencies: [elektrische-ladung]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ein Ballon wird gerieben
+    blocks:
+      - type: text
+        text: |
+          Du reibst zwei Ballons am Pulli und hältst sie nebeneinander: Sie stoßen sich ab. Nach dieser Seite sagst du,
+          was beim Reiben passiert und ob zwei Körper sich anziehen oder abstoßen.
+
+          Drücke **Reiben** und sieh hin. Jeder Körper besteht aus Atomen. Im Bild steht ein „+“ für einen Atomrumpf: Er
+          trägt positive Ladung und sitzt fest an seinem Platz. Ein „−“ ist ein Elektron mit negativer Ladung und kann
+          wandern. Welche Zeichen wandern, welche bleiben?
+      - type: vue-component
+        id: ballon-reiben
+        component: Ladungsbuehne
+        props:
+          name: Pulli und Ballon aus „+“ und „−“. Beide sind am Anfang neutral. Beim Reiben wandern drei „−“ vom Pulli zum Ballon.
+          koerper:
+            - { name: Pulli, plus: 8, minus: 8, form: eckig, versch: gleich }
+            - { name: Ballon, plus: 6, minus: 6, form: rund, versch: gleich }
+          uebertrag: { von: 0, nach: 1, anzahl: 3 }
+          zeigeLadung: true
+        nojs: |
+          Das Bild zeigt einen Pulli mit 8 „+“ und 8 „−“ und einen Ballon mit 6 „+“ und 6 „−“. Beide sind neutral. Beim
+          Reiben wandern drei „−“ (Elektronen) vom Pulli zum Ballon, eines nach dem anderen. Danach hat der Pulli 8 „+“ und
+          5 „−“, der Ballon 6 „+“ und 9 „−“. Die „+“ bleiben am Platz.
+  - type: section
+    id: erklaerung
+    title: Zwei Arten von Ladung
+    blocks:
+      - type: text
+        text: |
+          Es gibt zwei Arten von elektrischer Ladung: **positive** („+“) und **negative** („−“). Ein Körper ist
+          **neutral**, wenn er gleich viele „+“ und „−“ trägt. Wie viel Ladung ein Körper hat, sagt die Differenz:
+      - type: formula
+        formula: "q = N_{+} - N_{-}"
+      - type: text
+        text: |
+          $N_{+}$ ist die Zahl der „+“, $N_{-}$ die der „−“, jedes zählt $1\,e$. Gemessen wird $q$ in Elementarladungen **e**: Ein Körper mit
+          drei „−“ mehr als „+“ hat $q = -3\,e$. In Coulomb (C) ist $e = 1{,}6 \cdot 10^{-19}\,\text{C}$.
+
+          Beim Reiben wandern nur Elektronen. Der Ballon nimmt „−“ auf und ist danach **negativ geladen**. Dem Pulli fehlen
+          genau so viele „−“: Er ist **positiv geladen**. Ladung entsteht nicht neu, sie wird nur verschoben. Das Bild ist
+          vereinfacht: Ballon und Pulli leiten schlecht, die übertragenen Elektronen bleiben dort sitzen, wo sie landen.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Gleichnamige Ladungen stoßen sich ab (− und −, + und +). Ungleichnamige ziehen sich an (+ und −). Das gilt
+              für Körper als Ganze nach ihrer Ladung $q$.
+      - type: definition
+        term: Elementarladung
+        explanation: Die kleinste frei vorkommende Ladung. Ein Elektron trägt $-1\,e$. 1 nC (Nanocoulomb) sind $10^{-9}\,\text{C}$.
+  - type: section
+    id: vergleich
+    title: Zwei Paare geladener Kugeln
+    blocks:
+      - type: text
+        text: Die beiden Bilder zeigen je zwei geladene Kugeln. Unter dem Bild steht, wie sie sich verhalten.
+      - type: vue-component
+        id: paar-ungleich
+        component: Ladungsbuehne
+        props:
+          name: Zwei Kugeln. Die linke hat 2 „−“ zu viel, die rechte 2 „−“ zu wenig. Sie ziehen sich an.
+          koerper:
+            - { name: Kugel 1, plus: 6, minus: 8, form: rund, versch: gleich }
+            - { name: Kugel 2, plus: 6, minus: 4, form: rund, versch: gleich }
+          zeigeLadung: true
+          zeigeKraft: true
+          ohneKnopf: true
+        nojs: |
+          Kugel 1 hat 6 „+“ und 8 „−“, also $q = -2\,e$. Kugel 2 hat 6 „+“ und 4 „−“, also $q = +2\,e$. Verschiedene
+          Vorzeichen: Sie ziehen sich an.
+      - type: vue-component
+        id: paar-gleich
+        component: Ladungsbuehne
+        props:
+          name: Zwei Kugeln, beide negativ geladen. Sie stoßen sich ab.
+          koerper:
+            - { name: Kugel 1, plus: 6, minus: 8, form: rund, versch: gleich }
+            - { name: Kugel 2, plus: 6, minus: 9, form: rund, versch: gleich }
+          zeigeLadung: true
+          zeigeKraft: true
+          ohneKnopf: true
+        nojs: |
+          Kugel 1 hat 6 „+“ und 8 „−“, also $q = -2\,e$. Kugel 2 hat 6 „+“ und 9 „−“, also $q = -3\,e$. Gleiches Vorzeichen:
+          Sie stoßen sich ab.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: single-choice
+        id: zaehlung-nach-reiben
+        text: Ein Pulli hat vor dem Reiben 40 „+“ und 40 „−“. Beim Reiben gibt er 6 Elektronen an einen Ballon ab. Welche Zählung stimmt dann für den Pulli?
+        options:
+          - text: 40 „+“ und 34 „−“
+            correct: true
+            info: Nur die Elektronen wandern. Die „+“ bleiben, also hat der Pulli 6 „−“ weniger und ist positiv.
+          - text: 34 „+“ und 34 „−“
+            correct: false
+            info: Das wäre ein neutraler Pulli. Die „+“ sitzen aber fest und nehmen nicht ab.
+          - text: 46 „+“ und 40 „−“
+            correct: false
+            info: Positive Ladungen kommen nicht hinzu. Der Pulli ist positiv, weil ihm Elektronen fehlen.
+          - text: 34 „+“ und 40 „−“
+            correct: false
+            info: Dann hätte der Pulli 6 „+“ abgegeben. Nur Elektronen wandern, die „+“ bleiben am Platz.
+        explanation: Nur Elektronen wandern. Die „+“ bleiben, es fehlen 6 „−“.
+      - type: vue-component
+        id: pulli-ladung
+        component: LadungAufgabe
+        props:
+          art: reiben
+          frage: Zwei Ballons wurden am selben Pulli gerieben. Ballons und Pulli waren vorher neutral. Welche Ladung hat der Pulli jetzt?
+        examples:
+          accepted:
+            - { answer: 6, seed: 1 }
+            - { answer: 8, seed: 2 }
+          rejected:
+            - { answer: 4, seed: 1 }
+            - { answer: -6, seed: 1 }
+      - type: generated
+        id: elektronen-zahl
+        given:
+          q: { oneOf: [1.6, 3.2, 4.8, 6.4, 8, 9.6, 11.2, 12.8, 14.4, 16, 17.6, 19.2] }
+        task:
+          text: "Ein Ballon trägt nach dem Reiben die Ladung −{{q}} nC. Wie viele Elektronen hat er mehr als „+“, in Milliarden?"
+        answer: { value: "q / 1.6 * 10", compare: { number: { format: integer, unit: "Milliarden" } } }
+        mistakes:
+          - value: "q / 1.6"
+            message: Prüfe die Zehnerpotenzen. 1 nC ist 10⁻⁹ C, eine Elementarladung 1,6 · 10⁻¹⁹ C. Wie oft passt die zweite in die erste?
+          - value: "q * 1.6 * 10"
+            message: Die Ladung eines Elektrons steht im Nenner. Gefragt ist, wie viele Elementarladungen in die Gesamtladung passen, also eine Division.
+        hint: Wie viele Elektronen gehören zu der Ladung? Die Ladung eines Elektrons steht im Abschnitt „Erklärung“.
+        steps:
+          - "$N = Q / e = {{q}} \\cdot 10^{-9}\\,\\text{C} : (1{,}6 \\cdot 10^{-19}\\,\\text{C})$, das sind {{answer}} Milliarden Elektronen."
+      - type: single-choice
+        id: bens-fehler
+        text: "Ballon (−3 e) und Pulli (+3 e) waren vor dem Reiben neutral. Ben sagt: „3 e und 3 e sind zusammen 6 e. Beim Reiben ist also neue Ladung entstanden.“ Wo liegt sein Fehler?"
+        options:
+          - text: Er hat vergessen, dass auch der Pulli Ladung verliert.
+            correct: false
+            info: Er rechnet beide Körper. Sein Fehler liegt in der Rechnung.
+          - text: Er hätte Elektronen und „+“ getrennt zählen müssen.
+            correct: false
+            info: Getrennt zählen ändert die Summe nicht. Entscheidend ist, dass die Vorzeichen mitrechnen.
+          - text: Er rechnet die Beträge zusammen und lässt die Vorzeichen weg.
+            correct: true
+            info: Ladungen addiert man mit Vorzeichen. −3 e und +3 e geben zusammen 0 e, genau wie vorher.
+          - text: Es ist doch neue Ladung entstanden, nur weniger als er sagt.
+            correct: false
+            info: Beim Reiben entsteht keine Ladung. Die Gesamtladung bleibt 0 e.
+        explanation: Die Gesamtladung beider Körper bleibt beim Reiben gleich. Ladung wird nur verschoben.

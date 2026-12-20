@@ -1,0 +1,154 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Gesamtwiderstand
+description: "Den Gesamtwiderstand von Reihen- und Parallelschaltungen berechnen und mit Elektronen erklären."
+competencies: [gesamtwiderstand]
+blocks:
+  - type: section
+    id: einstieg
+    title: Zwei Drähte, ein Widerstand
+    blocks:
+      - type: text
+        text: |
+          Zwei Widerstände zusammen wirken wie ein einziger. Wie groß ist er? Nach dieser Seite berechnest du den
+          Gesamtwiderstand von Reihen- und Parallelschaltungen und siehst vorher, ob er größer oder kleiner wird.
+
+          In der Lupe ist ein Quadrat mit „+“ ein Atomrumpf und ein Kreis mit „−“ ein Elektron. Stelle einen Draht mit **2 m** Länge und **0,1 mm²** ein: Er hat 10 Ω. Dann
+          **verlängere** ihn auf 4 m. Das ist, als hinge ein zweiter, gleicher Draht hinten dran: eine **Reihenschaltung**.
+          Danach stelle wieder 2 m ein und mache den Querschnitt doppelt so groß, 0,2 mm². Das ist, als lägen zwei gleiche
+          Drähte nebeneinander: eine **Parallelschaltung**. Lies jedes Mal R ab.
+      - type: vue-component
+        id: lupe-reihe-parallel
+        component: Elektronenlupe
+        props:
+          name: Ein Stück Draht aus Konstantan, stark vergrößert. Länge und Querschnitt lassen sich ändern, unter dem Bild steht der Widerstand.
+          modus: gleich
+          spannung: 3
+          laenge: 2
+          dicke: 0.1
+          stellbar: [laenge, dicke]
+          zeigen: [werte]
+        nojs: |
+          Ein Konstantan-Draht, stark vergrößert. 2 m Länge und 0,1 mm² Querschnitt: 10 Ω. Doppelte Länge (4 m): 20 Ω, wie
+          zwei Drähte hintereinander, also in Reihe. Doppelter Querschnitt (0,2 mm²) bei 2 m: 5 Ω, wie zwei Drähte
+          nebeneinander, also parallel. Reihe: Die Widerstände addieren sich. Parallel: Der Widerstand halbiert sich.
+  - type: section
+    id: erklaerung
+    title: Reihe und parallel
+    blocks:
+      - type: text
+        text: |
+          **Reihenschaltung:** Die Elektronen müssen nacheinander durch alle Widerstände, wie durch einen längeren Draht. Die
+          Widerstände **addieren** sich.
+      - type: formula
+        formula: 'R_{\text{ges}} = R_1 + R_2'
+      - type: text
+        text: |
+          **Parallelschaltung:** Die Elektronen haben mehrere Wege nebeneinander, wie in einem dickeren Draht. Es fließt mehr
+          Strom, der Gesamtwiderstand ist **kleiner** als jeder einzelne. Es addieren sich die Kehrwerte, also 1 durch R:
+      - type: formula
+        formula: '\frac{1}{R_{\text{ges}}} = \frac{1}{R_1} + \frac{1}{R_2} \quad\text{oder}\quad R_{\text{ges}} = \frac{R_1 \cdot R_2}{R_1 + R_2}'
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Reihe: $R_{\text{ges}}$ ist **größer** als der größte Einzelwiderstand. Parallel: $R_{\text{ges}}$ ist **kleiner**
+              als der kleinste. Beides lässt sich vor dem Rechnen prüfen. In einer **gemischten Schaltung** fasst du erst die
+              parallelen Widerstände zu einem zusammen und addierst ihn dann zu denen in Reihe. Das Wasserbild passt: Eine zweite Röhre
+              nebeneinander lässt mehr Wasser durch.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: generated
+        id: parallel-gesamt
+        given:
+          a: { oneOf: [10, 15, 20, 30, 40, 60, 120] }
+          b: { oneOf: [10, 15, 20, 30, 40, 60, 120] }
+        where: ["a != b", "decimals(a * b / (a + b)) <= 0"]
+        task:
+          text: "Zwei Widerstände mit {{a}} Ω und {{b}} Ω sind parallel geschaltet. Wie groß ist der Gesamtwiderstand, in Ω?"
+        answer: { value: "a * b / (a + b)", compare: { number: { format: integer, unit: "Ω" } } }
+        mistakes:
+          - value: "a + b"
+            message: Du hast die Widerstände addiert. Das gilt nur in der Reihenschaltung. Parallel ist der Gesamtwiderstand kleiner als jeder einzelne.
+          - value: "(a + b) / 2"
+            message: Du hast den Mittelwert genommen. Der Gesamtwiderstand parallel ist kleiner als der kleinste Einzelwiderstand.
+        hint: Die Formel für parallele Widerstände steht im Abschnitt „Erklärung“.
+        steps:
+          - "$R_{\\text{ges}} = \\frac{{{a}} \\cdot {{b}}}{{{a}} + {{b}}} = {{answer}}\\,\\Omega$."
+      - type: generated
+        id: reihe-parallel
+        given:
+          a: { oneOf: [10, 20, 30, 40, 50] }
+          b: { oneOf: [20, 30, 60, 120] }
+          c: { oneOf: [20, 30, 60, 120] }
+        where: ["b != c", "decimals(b * c / (b + c)) <= 0"]
+        task:
+          text: "Ein Widerstand mit {{a}} Ω liegt in Reihe mit einer Parallelschaltung aus {{b}} Ω und {{c}} Ω. Wie groß ist der Gesamtwiderstand, in Ω?"
+        answer: { value: "a + b * c / (b + c)", compare: { number: { format: integer, unit: "Ω" } } }
+        mistakes:
+          - value: "a + b + c"
+            message: Du hast alle drei Widerstände addiert. Die zwei parallelen ersetzt zuerst ein einziger Widerstand, der kleiner ist als jeder von ihnen.
+          - value: "a + (b + c) / 2"
+            message: Du hast den Mittelwert der parallelen Widerstände genommen. Parallel ist der Gesamtwiderstand kleiner als der kleinste.
+        hint: Fasse zuerst die zwei parallelen Widerstände zu einem zusammen. Dieser liegt dann in Reihe mit dem ersten.
+        steps:
+          - "Parallel: $\\frac{{{b}} \\cdot {{c}}}{{{b}} + {{c}}}$ Ω. In Reihe mit {{a}} Ω ergibt sich $R_{\\text{ges}} = {{answer}}\\,\\Omega$."
+      - type: generated
+        id: zweiter-widerstand
+        given:
+          e: { pick: 1, from: { data: parallelfaelle } }
+        task:
+          text: "An {{e.u}} V sind zwei Widerstände parallel angeschlossen. Einer hat {{e.r1}} Ω. In der gemeinsamen Leitung fließen {{e.i}} A. Wie groß ist der zweite Widerstand, in Ω?"
+        answer: { value: "e.r2", compare: { number: { format: integer, unit: "Ω" } } }
+        mistakes:
+          - value: "e.u / e.i - e.r1"
+            message: Du hast gerechnet wie in der Reihenschaltung, wo sich die Widerstände addieren. Parallel addieren sich die Stromstärken in den Zweigen.
+          - value: "e.u / e.i"
+            message: Das ist der Gesamtwiderstand beider Zweige zusammen, nicht der des zweiten.
+        hint: Berechne erst den Gesamtwiderstand aus U und I. Welchen Strom nimmt der erste Zweig auf? Der Rest fließt durch den zweiten.
+        steps:
+          - "Der erste Zweig nimmt {{e.u}} V : {{e.r1}} Ω auf, den Rest der {{e.i}} A nimmt der zweite. Daraus folgt für den zweiten Widerstand {{answer}} Ω."
+      - type: single-choice
+        id: parallel-kleiner
+        text: Zu einem Widerstand von 100 Ω wird ein zweiter von 1 Ω parallel geschaltet. Was gilt für den Gesamtwiderstand?
+        options:
+          - text: Er ist kleiner als 1 Ω, denn der Strom hat jetzt zwei Wege.
+            correct: true
+            info: Parallel ist der Gesamtwiderstand immer kleiner als der kleinste Einzelwiderstand.
+          - text: Er liegt zwischen 1 Ω und 100 Ω, wie ein Mittelwert.
+            correct: false
+            info: Das gilt nicht. Zwei Wege nebeneinander leiten besser als der bessere allein.
+          - text: Er ist 101 Ω, denn Widerstände zählen zusammen.
+            correct: false
+            info: Das wäre die Reihenschaltung. Parallel addiert man die Kehrwerte, nicht die Widerstände.
+          - text: Er ist 100 Ω, denn der kleine Widerstand ändert fast nichts.
+            correct: false
+            info: Der kleine Widerstand ändert viel. Fast der ganze Strom fließt durch ihn.
+        explanation: Parallel gilt $R_{\text{ges}} < R_{\text{kleinster}}$. Hier etwa 0,99 Ω.
+      - type: single-choice
+        id: reihe-groesser
+        text: Eine Lichterkette hat viele gleiche Lampen in Reihe. Was passiert mit dem Gesamtwiderstand, wenn eine Lampe mehr dazukommt?
+        options:
+          - text: Er wird kleiner, denn mehr Lampen bedeuten mehr Wege für den Strom.
+            correct: false
+            info: Mehr Wege hintereinander sind nicht mehr Wege nebeneinander. Das wäre die Parallelschaltung.
+          - text: Er bleibt gleich, denn alle Lampen der Kette sind gleich gebaut.
+            correct: false
+            info: Jede zusätzliche Lampe hemmt den Strom zusätzlich.
+          - text: Er wird größer, denn die Elektronen müssen durch noch eine Lampe.
+            correct: true
+            info: In der Reihenschaltung addieren sich die Widerstände, der Gesamtwiderstand wächst.
+          - text: Er hängt nur von der Batterie ab und nicht von den Lampen darin.
+            correct: false
+            info: Der Widerstand gehört zu den Bauteilen. Die Batterie bestimmt die Spannung, nicht den Widerstand.
+        explanation: "Reihe: Widerstände addieren sich, der Gesamtwiderstand wächst mit jeder Lampe."
+  - type: section
+    id: rueckblick
+    title: Rückblick auf das Kapitel Widerstand und Schaltungen
+    blocks:
+      - type: text
+        text: |
+          Du kannst jetzt erklären, wovon der Widerstand eines Drahtes abhängt, eine Messreihe auswerten und den Gesamtwiderstand von
+          Schaltungen berechnen. Als Nächstes geht es um das Haus: Leistung, Energie und Sicherungen.

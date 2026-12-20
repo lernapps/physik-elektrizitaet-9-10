@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+format: 2
+strand: physik/elektrizitaetslehre
+title: Elektrizität 9-10
+intro: |
+  Was fließt im Draht, wenn die Lampe leuchtet? Und warum löst die Sicherung aus, wenn du zu viele Geräte anschließt?
+  Hier gehst du Schritt für Schritt vom Aufladen eines Ballons zum Haushaltsstrom. In der **Elektronen-Lupe** siehst du,
+  was im Draht passiert, du nimmst Messreihen auf, rechnest Gesamtwiderstand, Leistung und Kosten und schaltest ein Haus
+  mit Sicherung. Du sagst vorher, was passiert, und siehst nach, ob es stimmt. Für die Klassen 9 und 10. Du kennst aus
+  Klasse 5 bis 8 den Stromkreis, Stromstärke und Spannung; was du davon brauchst, wiederholst du kurz.
+languages: [de]
+chapters: [ladung, strom-im-draht, widerstand, haushalt]
+sources:
+  - title: Elektrische Ladung (Wikipedia)
+    url: https://de.wikipedia.org/wiki/Elektrische_Ladung
+  - title: Elektrischer Strom (Wikipedia)
+    url: https://de.wikipedia.org/wiki/Elektrischer_Strom
+  - title: Elektrischer Widerstand (Wikipedia)
+    url: https://de.wikipedia.org/wiki/Elektrischer_Widerstand
+  - title: Ohmsches Gesetz (Wikipedia)
+    url: https://de.wikipedia.org/wiki/Ohmsches_Gesetz
+  - title: Elektrische Leistung (Wikipedia)
+    url: https://de.wikipedia.org/wiki/Elektrische_Leistung
+  - title: Kilowattstunde (Wikipedia)
+    url: https://de.wikipedia.org/wiki/Kilowattstunde
+  - title: Leitungsschutzschalter (Wikipedia)
+    url: https://de.wikipedia.org/wiki/Leitungsschutzschalter
+tutor:
+  rules: |
+    - Erkläre Strom mit Elektronen und Atomrümpfen. Das Wasserbild aus Teil A darf als Vergleich dienen. Sag, dass jedes Bild Grenzen hat. Elektronen stoßen im Metall nicht wie Kugeln an Atomrümpfe.
+    - Nenne bei jeder Richtung beide: Die Elektronen wandern von − nach +, die technische Stromrichtung zeigt von + nach −.
+    - Das ohmsche Gesetz gilt für Metalldrähte bei gleicher Temperatur. Bei der Glühlampe ist die Kennlinie gekrümmt.
+    - Eine Sicherung schützt die Leitung vor Überhitzung, nicht den Menschen. Über die Steckdose sprichst du nur als Warnung: nie damit experimentieren.
+    - 230 V sind ein Effektivwert der Wechselspannung.
+    - Rechenwege auf Papier, das Ergebnis in die App. Achte auf Einheiten: Ampere, Milliampere, Ohm, Watt, Kilowattstunde.
+    - Nenne nie das Ergebnis einer Übung. Zeige den Fehler und den Weg.
