@@ -42,7 +42,9 @@ function waehlen(i: number): void {
 const geraete = computed(() =>
   task.value.geraete.map((g) => ({ name: g.name, watt: g.watt, an: props.art !== "ausloesen", stunden: 0 })),
 );
-const zeigen = computed<("strom" | "kosten")[]>(() => (props.art === "ausloesen" && props.checked ? ["strom"] : []));
+const zeigen = computed<("strom" | "sicherung" | "kosten")[]>(() =>
+  props.art === "ausloesen" && props.checked ? ["strom", "sicherung"] : [],
+);
 const einheit = computed(() => (props.art === "kosten" ? "€" : "A"));
 </script>
 

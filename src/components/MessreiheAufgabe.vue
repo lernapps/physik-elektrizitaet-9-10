@@ -56,8 +56,8 @@ const draehte = computed(() => {
       <rect class="draht" x="12" :y="26 + (24 - draehte.h1) / 2" :width="draehte.b1" :height="draehte.h1" />
       <text class="beschr" x="12" y="84">Draht 2: {{ zahl(draehte.l2, 1) }} m, {{ zahl(draehte.a2, 2) }} mm², ? Ω</text>
       <rect class="draht" x="12" :y="92 + (24 - draehte.h2) / 2" :width="draehte.b2" :height="draehte.h2" />
-      <text class="beschr" x="12" y="140">Beide Drähte sind aus Konstantan. Breite im Bild: Länge,</text>
-      <text class="beschr" x="12" y="154">Höhe im Bild: Querschnitt.</text>
+      <text class="beschr" x="12" y="140">Beide Drähte sind aus Konstantan.</text>
+      <text class="beschr" x="12" y="154">Breite im Bild: Länge. Höhe: Querschnitt.</text>
     </svg>
     <template v-else>
       <Messreihe

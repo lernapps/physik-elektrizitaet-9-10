@@ -1,7 +1,7 @@
 // Die Logik von MessreiheAufgabe.vue: Messreihen auswerten. Rein und deterministisch: gleicher Seed, gleiche Aufgabe.
 // Die Zahlen einer Aufgabe stehen in der Zeichnung (Diagramm mit Achsen, Skizze der Drähte), nicht im Aufgabentext. Die
 // Antwort ist eine Zahl in Ω oder der Platz einer Option.
-import { lampeStrom, rund, skalenEnde, wahl, zahl, zufall } from "./Strom.ts";
+import { lampeStrom, mische, rund, skalenEnde, wahl, zahl, zufall } from "./Strom.ts";
 import type { Punkt } from "./Strom.ts";
 
 export type Art = "widerstand" | "draht" | "kennlinie";
@@ -112,15 +112,15 @@ function draht(seed: number): Task {
 // ---------------------------------------------------------------------------------------------------------------
 // Kennlinie: welche Messreihe gehört zur Glühlampe?
 
-const OPTIONEN_KENNLINIE = ["Reihe A", "Reihe B", "Reihe C", "Keine, bei allen Bauteilen gilt das ohmsche Gesetz"];
+const OPTIONEN_KENNLINIE = ["Reihe A", "Reihe B", "Reihe C", "Keine der drei Reihen"];
 
 function kennlinie(seed: number): Task {
   const next = zufall(seed);
-  const platz = Math.floor(next() * 3);
-  const rA = wahl(next, [30, 40, 50]);
-  const rB = wahl(next, [60, 80, 100]);
+  // in einem von fünf Fällen sind alle drei Reihen Drähte: dann gehört keine zur Lampe
+  const ohneLampe = next() < 0.2;
+  const platz = ohneLampe ? -1 : Math.floor(next() * 3);
+  const draehte = mische(next, [30, 40, 50, 60, 80, 100]);
   const spannungen = [2, 4, 6, 8, 10, 12];
-  const draehte = next() < 0.5 ? [rA, rB] : [rB, rA];
   const reihen: Reihe[] = [];
   let k = 0;
   for (let i = 0; i < 3; i++) {
@@ -132,17 +132,17 @@ function kennlinie(seed: number): Task {
       reihen.push({ titel, punkte: spannungen.map((u) => ({ u, i: rund((u * 1000) / r, 1) })) });
     }
   }
-  // die steilere der beiden geraden Reihen
+  // die steilste der geraden Reihen
   const gerade = [0, 1, 2].filter((i) => i !== platz);
   const hoch = (i: number): number => (reihen[i]?.punkte[5] as Punkt).i;
-  const steil = hoch(gerade[0] as number) > hoch(gerade[1] as number) ? (gerade[0] as number) : (gerade[1] as number);
+  const steil = gerade.reduce((a, b) => (hoch(b) > hoch(a) ? b : a), gerade[0] as number);
   return {
     ...leer(),
     art: "kennlinie",
     reihen,
     imax: 500,
     optionen: OPTIONEN_KENNLINIE,
-    richtig: platz,
+    richtig: ohneLampe ? 3 : platz,
     einheit: "",
     daten: { lampe: platz, keine: 3, steil },
   };

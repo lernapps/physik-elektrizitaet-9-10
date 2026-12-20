@@ -12,7 +12,7 @@ blocks:
           Zwei Widerstände zusammen wirken wie ein einziger. Wie groß ist er? Nach dieser Seite berechnest du den
           Gesamtwiderstand von Reihen- und Parallelschaltungen und siehst vorher, ob er größer oder kleiner wird.
 
-          Stelle in der Lupe einen Draht mit **2 m** Länge und **0,1 mm²** ein: Er hat 10 Ω. Dann
+          In der Lupe ist ein Quadrat mit „+“ ein Atomrumpf und ein Kreis mit „−“ ein Elektron. Stelle einen Draht mit **2 m** Länge und **0,1 mm²** ein: Er hat 10 Ω. Dann
           **verlängere** ihn auf 4 m. Das ist, als hinge ein zweiter, gleicher Draht hinten dran: eine **Reihenschaltung**.
           Danach stelle wieder 2 m ein und mache den Querschnitt doppelt so groß, 0,2 mm². Das ist, als lägen zwei gleiche
           Drähte nebeneinander: eine **Parallelschaltung**. Lies jedes Mal R ab.
@@ -44,7 +44,7 @@ blocks:
       - type: text
         text: |
           **Parallelschaltung:** Die Elektronen haben mehrere Wege nebeneinander, wie in einem dickeren Draht. Es fließt mehr
-          Strom, der Gesamtwiderstand ist **kleiner** als jeder einzelne. Es addieren sich die Kehrwerte, die Leitwerte:
+          Strom, der Gesamtwiderstand ist **kleiner** als jeder einzelne. Es addieren sich die Kehrwerte, also 1 durch R:
       - type: formula
         formula: '\frac{1}{R_{\text{ges}}} = \frac{1}{R_1} + \frac{1}{R_2} \quad\text{oder}\quad R_{\text{ges}} = \frac{R_1 \cdot R_2}{R_1 + R_2}'
       - type: note
@@ -79,35 +79,36 @@ blocks:
       - type: generated
         id: reihe-parallel
         given:
-          a: { oneOf: [10, 20, 30, 40, 50, 60] }
-          b: { oneOf: [20, 40, 60, 80, 100, 120] }
+          a: { oneOf: [10, 20, 30, 40, 50] }
+          b: { oneOf: [20, 30, 60, 120] }
+          c: { oneOf: [20, 30, 60, 120] }
+        where: ["b != c", "decimals(b * c / (b + c)) <= 0"]
         task:
-          text: "Ein Widerstand mit {{a}} Ω liegt in Reihe mit zwei parallelen Widerständen zu je {{b}} Ω. Wie groß ist der Gesamtwiderstand, in Ω?"
-        answer: { value: "a + b / 2", compare: { number: { format: integer, unit: "Ω" } } }
+          text: "Ein Widerstand mit {{a}} Ω liegt in Reihe mit einer Parallelschaltung aus {{b}} Ω und {{c}} Ω. Wie groß ist der Gesamtwiderstand, in Ω?"
+        answer: { value: "a + b * c / (b + c)", compare: { number: { format: integer, unit: "Ω" } } }
         mistakes:
-          - value: "a + b + b"
+          - value: "a + b + c"
             message: Du hast alle drei Widerstände addiert. Die zwei parallelen ersetzt zuerst ein einziger Widerstand, der kleiner ist als jeder von ihnen.
-          - value: "a + b"
-            message: Du hast nur einen der zwei parallelen Widerstände gezählt. Zwei gleiche parallele Widerstände ergeben die Hälfte eines einzelnen.
+          - value: "a + (b + c) / 2"
+            message: Du hast den Mittelwert der parallelen Widerstände genommen. Parallel ist der Gesamtwiderstand kleiner als der kleinste.
         hint: Fasse zuerst die zwei parallelen Widerstände zu einem zusammen. Dieser liegt dann in Reihe mit dem ersten.
         steps:
-          - "Zwei gleiche Widerstände parallel: {{b}} Ω : 2. In Reihe mit {{a}} Ω: $R_{\\text{ges}} = {{a}} + {{b}} : 2 = {{answer}}\\,\\Omega$."
+          - "Parallel: $\\frac{{{b}} \\cdot {{c}}}{{{b}} + {{c}}}$ Ω. In Reihe mit {{a}} Ω ergibt sich $R_{\\text{ges}} = {{answer}}\\,\\Omega$."
       - type: generated
-        id: strom-parallel
+        id: zweiter-widerstand
         given:
-          u: { oneOf: [6, 12, 24] }
-          a: { oneOf: [20, 30, 60] }
-          b: { oneOf: [20, 30, 60] }
-        where: ["decimals(u * (a + b) / (a * b)) <= 2"]
+          e: { pick: 1, from: { data: parallelfaelle } }
         task:
-          text: "An {{u}} V sind zwei Widerstände mit {{a}} Ω und {{b}} Ω parallel angeschlossen. Wie groß ist die Stromstärke in der gemeinsamen Zuleitung, in A?"
-        answer: { value: "u * (a + b) / (a * b)", compare: { number: { format: decimal, decimals: 2, unit: "A" } } }
+          text: "An {{e.u}} V sind zwei Widerstände parallel angeschlossen. Einer hat {{e.r1}} Ω. In der gemeinsamen Zuleitung fließen {{e.i}} A. Wie groß ist der zweite Widerstand, in Ω?"
+        answer: { value: "e.r2", compare: { number: { format: integer, unit: "Ω" } } }
         mistakes:
-          - value: "u / (a + b)"
-            message: Du hast die Widerstände addiert. Parallel ist der Gesamtwiderstand kleiner als jeder einzelne.
-        hint: "Berechne erst den Gesamtwiderstand der Parallelschaltung, dann I = U : R."
+          - value: "e.u / e.i - e.r1"
+            message: Du hast gerechnet wie in der Reihenschaltung, wo sich die Widerstände addieren. Parallel addieren sich die Stromstärken in den Zweigen.
+          - value: "e.u / e.i"
+            message: Das ist der Gesamtwiderstand beider Zweige zusammen, nicht der des zweiten.
+        hint: Berechne erst den Gesamtwiderstand aus U und I. Welchen Strom nimmt der erste Zweig auf? Der Rest fließt durch den zweiten.
         steps:
-          - "$R_{\\text{ges}} = \\frac{{{a}} \\cdot {{b}}}{{{a}} + {{b}}}\\,\\Omega$, dann $I = U / R_{\\text{ges}} = {{answer}}\\,\\text{A}$."
+          - "Der erste Zweig nimmt {{e.u}} V : {{e.r1}} Ω auf, den Rest der {{e.i}} A nimmt der zweite. Daraus folgt für den zweiten Widerstand {{answer}} Ω."
       - type: single-choice
         id: parallel-kleiner
         text: Zu einem Widerstand von 100 Ω wird ein zweiter von 1 Ω parallel geschaltet. Was gilt für den Gesamtwiderstand?
@@ -123,7 +124,7 @@ blocks:
             info: Das wäre die Reihenschaltung. Parallel werden Leitwerte addiert, nicht Widerstände.
           - text: Er ist 100 Ω, denn der kleine Widerstand ändert fast nichts.
             correct: false
-            info: Der kleine Widerstand ändert viel. Fast der ganze Strom fließt durch ihn, der Gesamtwiderstand ist knapp unter 1 Ω.
+            info: Der kleine Widerstand ändert viel. Fast der ganze Strom fließt durch ihn.
         explanation: Parallel gilt $R_{\text{ges}} < R_{\text{kleinster}}$. Hier etwa 0,99 Ω.
       - type: single-choice
         id: reihe-groesser

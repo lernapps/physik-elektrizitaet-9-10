@@ -56,7 +56,12 @@ test("Energie in kWh und Kosten: 2 kW eine halbe Stunde sind 1 kWh", () => {
 });
 
 test("das Haus rendert Amperemeter mit Marke bei 16 A, Sicherung und Geräte mit Typenschild", async () => {
-  const html = await render({ name: "Haus", geraete: [toaster, kocher], stellbar: true, zeigen: ["strom"] });
+  const html = await render({
+    name: "Haus",
+    geraete: [toaster, kocher],
+    stellbar: true,
+    zeigen: ["strom", "sicherung"],
+  });
   expect(html).toContain("<svg");
   expect(html).toContain("16 A");
   expect(html).toContain("Sicherung 16 A");

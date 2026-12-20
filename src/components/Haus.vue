@@ -35,8 +35,8 @@ const props = defineProps<{
   geraete: Teil[];
   /** Lernende schalten die Geräte selbst. */
   stellbar?: boolean;
-  /** „strom“: Amperemeter, Leitung und Sicherung. „kosten“: Energie und Kosten. */
-  zeigen?: ("strom" | "kosten")[];
+  /** „strom“: Amperemeter. „sicherung“: Marke bei 16 A, Leitung und Sicherung. „kosten“: Energie und Kosten. */
+  zeigen?: ("strom" | "sicherung" | "kosten")[];
   /** Preis in € je kWh. */
   preis?: number;
   /** Tage für die Kosten. */
@@ -58,7 +58,7 @@ watch(
     zustand.value = START;
   },
 );
-const zeigt = (z: "strom" | "kosten"): boolean => props.zeigen?.includes(z) ?? false;
+const zeigt = (z: "strom" | "sicherung" | "kosten"): boolean => props.zeigen?.includes(z) ?? false;
 
 // Rechnung
 const laufend = computed(() => props.geraete.filter((_, i) => an.value[i] === true).map((g) => g.watt));
@@ -125,7 +125,7 @@ const R = 80;
 const striche = Array.from({ length: ENDE + 1 }, (_, k) => {
   const grad = zeigerWinkel(k, ENDE);
   const gross = k % 5 === 0;
-  return { a: ort(grad, R), b: ort(grad, gross ? R - 11 : R - 6), t: ort(grad, R - 24), gross, text: String(k) };
+  return { a: ort(grad, R), b: ort(grad, gross ? R - 11 : R - 6), t: ort(grad, R + 12), gross, text: String(k) };
 });
 const grenzeGrad = zeigerWinkel(SICHERUNG, ENDE);
 const hitze = computed(() => Math.min(1, zustand.value.ueberlast / UEBERLAST_MS));
@@ -143,29 +143,32 @@ const monatsKosten = computed(() => kosten(kwh.value, preis.value));
         <line class="skala" :class="{ gross: s.gross }" :x1="s.a.x" :y1="s.a.y" :x2="s.b.x" :y2="s.b.y" />
         <text v-if="s.gross" class="zahl" :x="s.t.x" :y="s.t.y + 4" text-anchor="middle">{{ s.text }}</text>
       </g>
-      <line
-        class="grenze"
-        :x1="ort(grenzeGrad, R + 6).x"
-        :y1="ort(grenzeGrad, R + 6).y"
-        :x2="ort(grenzeGrad, R - 16).x"
-        :y2="ort(grenzeGrad, R - 16).y"
-      />
-      <text class="zahl fett" :x="ort(grenzeGrad, R + 8).x + 2" :y="ort(grenzeGrad, R + 8).y - 4">16 A</text>
+      <g v-if="zeigt('sicherung')">
+        <line
+          class="grenze"
+          :x1="ort(grenzeGrad, R + 4).x"
+          :y1="ort(grenzeGrad, R + 4).y"
+          :x2="ort(grenzeGrad, R - 16).x"
+          :y2="ort(grenzeGrad, R - 16).y"
+        />
+        <text class="zahl fett" :x="ort(grenzeGrad, R + 22).x + 4" :y="ort(grenzeGrad, R + 22).y + 4">16 A</text>
+      </g>
       <text class="zahl" x="90" y="140" text-anchor="middle">Amperemeter in A</text>
       <line class="zeiger" x1="90" y1="112" :x2="ort(nadel, R - 8).x" :y2="ort(nadel, R - 8).y" />
       <circle class="achse" cx="90" cy="112" r="4" />
-      <!-- Leitung und Sicherung -->
-      <text class="zahl fett" x="200" y="30">Leitung</text>
-      <rect class="rahmen" x="200" y="36" width="110" height="16" rx="3" />
-      <rect class="hitze" x="200" y="36" :width="110 * hitze" height="16" rx="3" />
-      <text class="zahl" x="200" y="68">Hitze der Leitung</text>
-      <text class="zahl fett" x="200" y="96">Sicherung 16 A</text>
-      <line class="schalter" x1="200" y1="112" x2="228" y2="112" />
-      <line v-if="!zustand.ausgeloest" class="schalter" x1="228" y1="112" x2="260" y2="112" />
-      <line v-else class="schalter" x1="228" y1="112" x2="250" y2="94" />
-      <circle class="achse" cx="228" cy="112" r="3" />
-      <line class="schalter" x1="260" y1="112" x2="310" y2="112" />
-      <text class="zahl fett" x="200" y="140">{{ zustand.ausgeloest ? "Ausgelöst: Strom aus" : "Strom fließt" }}</text>
+      <g v-if="zeigt('sicherung')">
+        <text class="zahl fett" x="200" y="30">Leitung</text>
+        <rect class="rahmen" x="200" y="36" width="110" height="16" rx="3" />
+        <rect class="hitze" x="200" y="36" :width="110 * hitze" height="16" rx="3" />
+        <text class="zahl" x="200" y="68">Hitze der Leitung</text>
+        <text class="zahl fett" x="200" y="88">Sicherung 16 A</text>
+        <line class="schalter" x1="200" y1="112" x2="228" y2="112" />
+        <line v-if="!zustand.ausgeloest" class="schalter" x1="228" y1="112" x2="260" y2="112" />
+        <line v-else class="schalter" x1="228" y1="112" x2="250" y2="100" />
+        <circle class="achse" cx="228" cy="112" r="3" />
+        <line class="schalter" x1="260" y1="112" x2="310" y2="112" />
+        <text class="zahl fett" x="200" y="140">{{ zustand.ausgeloest ? "Strom aus" : "Strom fließt" }}</text>
+      </g>
     </svg>
     <ul class="geraete" aria-label="Geräte">
       <li v-for="(g, i) in geraete" :key="g.name">
@@ -176,20 +179,33 @@ const monatsKosten = computed(() => kosten(kwh.value, preis.value));
           :disabled="zustand.ausgeloest"
           @click="umschalten(i)"
         >
-          {{ g.name }}, {{ zahl(g.watt, 0) }} W
+          {{ g.name }}, {{ zahl(g.watt, 0) }} W, {{ an[i] ? "an" : "aus" }}
         </button>
         <span v-else class="typenschild" :class="{ aus: !an[i] }">{{ g.name }}, {{ zahl(g.watt, 0) }} W</span>
         <label v-if="zeigt('kosten')" class="stunden">
-          <span>{{ zahl(stunden[i] ?? 0, 1) }} h pro Tag</span>
-          <input v-model.number="stunden[i]" type="range" min="0" max="8" step="0.5" />
+          <span>
+            {{ zahl(stunden[i] ?? 0, 1) }} h pro Tag, in {{ tage }} Tagen
+            {{ zahl(energieKwh(g.watt, stunden[i] ?? 0) * tage, 1) }} kWh
+          </span>
+          <input
+            v-model.number="stunden[i]"
+            type="range"
+            min="0"
+            max="8"
+            step="0.5"
+            :aria-label="`Stunden pro Tag: ${g.name}`"
+          />
         </label>
       </li>
     </ul>
-    <div v-if="zeigt('strom') && stellbar && !ohneKnopf" class="knoepfe">
-      <button type="button" :disabled="!zustand.ausgeloest" @click="wieder">Sicherung wieder einschalten</button>
+    <div v-if="zeigt('sicherung') && stellbar && !ohneKnopf" class="knoepfe">
+      <button type="button" :disabled="!zustand.ausgeloest" @click="wieder">
+        Sicherung einschalten, alle Geräte aus
+      </button>
     </div>
     <p v-if="zeigt('kosten')" class="kosten">
-      In {{ tage }} Tagen: {{ zahl(kwh, 1) }} kWh, bei {{ zahl(preis, 2) }} € je kWh: {{ zahl(monatsKosten, 2) }} €.
+      Zusammen in {{ tage }} Tagen: {{ zahl(kwh, 1) }} kWh. Bei {{ zahl(preis, 2) }} € je kWh sind das
+      {{ zahl(monatsKosten, 2) }} €.
     </p>
     <p v-if="zeigt('strom')" class="leise">Alle Geräte hängen parallel an {{ NETZ }} V.</p>
   </div>
@@ -262,9 +278,10 @@ svg {
 }
 .typenschild {
   display: block;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--page-border);
-  border-radius: 0.25rem;
+  padding: 0.25rem 0;
+}
+.typenschild::before {
+  content: "• ";
 }
 .stunden {
   display: grid;

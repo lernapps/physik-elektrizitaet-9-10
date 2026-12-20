@@ -1,0 +1,8 @@
+# Spezifischer Widerstand ρ in Ω · mm² / m bei Zimmertemperatur (gerundet). Dieselben Werte stehen in der Tabelle der Seite
+# widerstand/widerstand-einflussgroessen und in Strom.ts (RHO).
+- name: Kupfer
+  rho: 0.017
+- name: Eisen
+  rho: 0.1
+- name: Konstantan
+  rho: 0.5

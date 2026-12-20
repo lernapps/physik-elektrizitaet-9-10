@@ -9,11 +9,11 @@ blocks:
     blocks:
       - type: text
         text: |
-          Auf der Stromrechnung steht keine Leistung, sondern eine Zahl in kWh. Nach dieser Seite berechnest du aus Leistung und
+          Auf der Stromrechnung steht keine Leistung, sondern eine Zahl in kWh (Kilowattstunden, die Einheit der Energie, die der Zähler zählt). Nach dieser Seite berechnest du aus Leistung und
           Betriebszeit die Energie eines Geräts, gibst sie in Kilowattstunden an und rechnest die Kosten aus.
 
-          Stelle im Bild mit den Reglern ein, wie viele Stunden pro Tag jedes Gerät läuft. Beobachte, was sich unter der
-          Liste ändert: welches Gerät die meiste Energie braucht, obwohl es nur kurz läuft, und welches wenig, obwohl es lange läuft.
+          Stelle im Bild mit den Reglern ein, wie viele Stunden pro Tag jedes Gerät läuft. Neben jedem Regler steht die Energie
+          des Geräts in 30 Tagen. Welches Gerät braucht die meiste Energie, obwohl es nur kurz läuft, und welches wenig, obwohl es lange läuft?
       - type: vue-component
         id: haus-kosten
         component: Haus

@@ -40,7 +40,7 @@ test("draht: R wächst mit der Länge und sinkt mit dem Querschnitt, ganze Ohm, 
   expect(faktoren.size).toBeGreaterThanOrEqual(5);
 });
 
-test("kennlinie: genau eine Reihe ist die Lampe, die anderen sind Geraden durch den Ursprung, jede Lage kommt vor", () => {
+test("kennlinie: höchstens eine Reihe ist die Lampe, die anderen sind Geraden durch den Ursprung, jede Lage und der Fall ohne Lampe kommen vor", () => {
   const lagen = new Set<number>();
   for (const seed of seeds) {
     const t = gen("kennlinie", seed);
@@ -48,12 +48,13 @@ test("kennlinie: genau eine Reihe ist die Lampe, die anderen sind Geraden durch 
     t.reihen.forEach((r, i) => {
       const steigungen = r.punkte.map((p) => p.i / p.u);
       const gerade = Math.max(...steigungen) - Math.min(...steigungen) < 0.5;
-      expect(gerade).toBe(i !== t.richtig);
+      expect(gerade).toBe(i !== (t.richtig === 3 ? -1 : t.richtig));
     });
     expect(t.optionen).toHaveLength(4);
     expect(naiv(t)).toBe(3);
+    expect(t.optionen[3]).toBe("Keine der drei Reihen");
   }
-  expect(lagen.size).toBe(3);
+  expect(lagen.size).toBe(4);
 });
 
 test("die Rückmeldung sagt, was nicht stimmt, ohne den Wert: mA, Kehrwert, Länge, Querschnitt, Form", () => {

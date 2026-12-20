@@ -86,12 +86,12 @@ const striche = (g: { x: number; ende: number }) =>
     const gross = k % 4 === 0;
     const a = ort(g, grad, R);
     const b = ort(g, grad, gross ? R - 10 : R - 5);
-    const t = ort(g, grad, R - 21);
+    const t = ort(g, grad, R + 12);
     return { a, b, t, gross, text: gross ? zahl((g.ende * k) / teile(g), 2) : "" };
   });
 
 // Diagramm
-const oben = computed(() => (statisch.value ? 8 : 142));
+const oben = computed(() => (statisch.value ? (props.titel ? 30 : 8) : 150));
 const dh = computed(() => (statisch.value ? 150 : 128));
 const hoehe = computed(() => oben.value + dh.value + 44 + (statisch.value ? 0 : 0));
 const X0 = 50;
@@ -123,7 +123,7 @@ const nameLampe = computed(() => (quelle.value === "lampe" ? "Glühlampe" : `${M
             <line class="skala" :x1="s.a.x" :y1="s.a.y" :x2="s.b.x" :y2="s.b.y" :class="{ gross: s.gross }" />
             <text v-if="s.gross" class="zahl" :x="s.t.x" :y="s.t.y + 4" text-anchor="middle">{{ s.text }}</text>
           </g>
-          <text class="geraet" :x="g.x + 75" y="124" text-anchor="middle">{{ g.titel }} in {{ g.einheit }}</text>
+          <text class="geraet" :x="g.x + 75" y="132" text-anchor="middle">{{ g.titel }} in {{ g.einheit }}</text>
           <line
             class="zeiger"
             :x1="g.x + 75"
@@ -134,7 +134,7 @@ const nameLampe = computed(() => (quelle.value === "lampe" ? "Glühlampe" : `${M
           <circle class="achse" :cx="g.x + 75" cy="102" r="4" />
         </g>
       </g>
-      <text v-if="titel" class="titel" :x="X0" :y="oben - 0" dy="-0">{{ titel }}</text>
+      <text v-if="titel" class="titel" :x="X0" :y="16">{{ titel }}</text>
       <!-- Achsen -->
       <line class="achse-linie" :x1="X0" :y1="oben + dh" :x2="X0 + DB" :y2="oben + dh" />
       <line class="achse-linie" :x1="X0" :y1="oben" :x2="X0" :y2="oben + dh" />

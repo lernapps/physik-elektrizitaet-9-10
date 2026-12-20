@@ -12,10 +12,10 @@ blocks:
           Ein Draht hemmt den Strom. Wie stark, hängt vom Draht ab. Nach dieser Seite sagst du vorher, wie sich der
           Widerstand ändert, wenn man den Draht länger, dicker oder aus einem anderen Stoff macht.
 
-          Ändere in der Lupe den **Querschnitt**, also die Dicke des Drahtes. Der obere Draht ist 1 m lang. Achte auf die
-          Zahl der Zeilen mit Atomrümpfen und auf das Tempo der Elektronen. Dann ändere die **Länge**: Das Bild zeigt immer
-          dasselbe Stück, aber ein längerer Draht hat mehr Atomrümpfe auf dem Weg. Die Werte unter dem Bild rechnen mit
-          Konstantan.
+          In der Lupe ist ein Quadrat mit „+“ ein Atomrumpf (bleibt am Platz) und ein Kreis mit „−“ ein Elektron. Die Lupe ist
+          an 3 V angeschlossen. Ändere den **Querschnitt**, also die Dicke des Drahtes: Achte auf die Zahl der Zeilen und auf das
+          Tempo der Elektronen. Ändere dann die **Länge**: Das Bild zeigt immer dasselbe Stück, nur die Werte unter dem Bild
+          ändern sich. Der Draht ist aus Konstantan, einer Legierung, die den Strom schlecht leitet.
       - type: vue-component
         id: lupe-draht
         component: Elektronenlupe
@@ -40,9 +40,11 @@ blocks:
         text: |
           Der Widerstand $R$ eines Drahtes hängt von drei Dingen ab:
 
-          - **Länge $l$:** doppelt so lang, doppelt so viel Widerstand. Die Elektronen müssen an doppelt so vielen Atomrümpfen vorbei.
+          - **Länge $l$:** doppelt so lang, doppelt so viel Widerstand. Die Elektronen müssen an doppelt so vielen Atomrümpfen vorbei,
+            auch wenn die Lupe nur ein Stück zeigt.
           - **Querschnitt $A$:** doppelt so dick, halb so viel Widerstand. Es gibt doppelt so viele Wege nebeneinander.
-          - **Material:** Jeder Stoff hat seinen **spezifischen Widerstand** $\rho$. Kupfer leitet gut, Konstantan schlecht.
+          - **Material:** Jeder Stoff hat seinen **spezifischen Widerstand** $\rho$ (gesprochen „rho“): den Widerstand eines Drahtes
+            von 1 m Länge und 1 mm² Querschnitt, in Ω · mm² / m. Kupfer leitet gut, Konstantan schlecht.
       - type: formula
         formula: 'R = \rho \cdot \frac{l}{A}'
       - type: table
@@ -96,20 +98,21 @@ blocks:
       - type: generated
         id: widerstand-berechnen
         given:
+          e: { pick: 1, from: { data: materialien } }
           l: { int: [1, 12] }
           a: { oneOf: [0.1, 0.2, 0.25, 0.4, 0.5] }
-        where: ["decimals(0.5 * l / a) <= 1"]
+        where: ["decimals(e.rho * l / a) <= 2"]
         task:
-          text: "Ein Konstantan-Draht ist {{l}} m lang und hat einen Querschnitt von {{a}} mm². Für Konstantan ist ρ = 0,5 Ω · mm² / m. Wie groß ist sein Widerstand, in Ω?"
-        answer: { value: "0.5 * l / a", compare: { number: { format: decimal, decimals: 1, unit: "Ω" } } }
+          text: "Ein {{e.name}}-Draht ist {{l}} m lang und hat einen Querschnitt von {{a}} mm². Wie groß ist sein Widerstand, in Ω?"
+        answer: { value: "e.rho * l / a", compare: { number: { format: decimal, decimals: 2, unit: "Ω" } } }
         mistakes:
-          - value: "0.5 * l * a"
+          - value: "e.rho * l * a"
             message: Der Querschnitt gehört in den Nenner. Ein dickerer Draht hat weniger Widerstand, nicht mehr.
           - value: "l / a"
-            message: Du hast den spezifischen Widerstand ρ vergessen. Er sagt, wie gut der Stoff leitet.
-        hint: "Setze in R = ρ · l / A ein. Der Querschnitt steht unten."
+            message: Du hast den spezifischen Widerstand ρ vergessen. Er sagt, wie gut der Stoff leitet, und steht in der Tabelle.
+        hint: "Suche ρ des Materials in der Tabelle und setze in R = ρ · l / A ein. Der Querschnitt steht unten."
         steps:
-          - "$R = \\rho \\cdot \\frac{l}{A} = 0{,}5 \\cdot \\frac{{{l}}}{{{a}}} = {{answer}}\\,\\Omega$."
+          - "$R = \\rho \\cdot \\frac{l}{A} = {{e.rho}} \\cdot \\frac{{{l}}}{{{a}}} = {{answer}}\\,\\Omega$."
       - type: single-choice
         id: material-pruefen
         text: Du willst herausfinden, ob das Material den Widerstand eines Drahtes ändert. Was musst du bei den zwei Drähten gleich lassen?

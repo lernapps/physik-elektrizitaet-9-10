@@ -13,8 +13,9 @@ blocks:
           setzen. Nach dieser Seite stellst du Spannung und Stromstärke in einem Diagramm dar, beschreibst es und sagst, wann
           das ohmsche Gesetz gilt.
 
-          Stelle zuerst den **Draht** auf ein Bauteil ein, nimm mindestens vier Punkte bei verschiedenen Spannungen auf und
-          schalte die Linie ein. Danach wähle die **Glühlampe** und nimm wieder Punkte auf. Vergleiche die Linien.
+          Wähle zuerst den **Draht**, nimm mindestens vier Punkte bei verschiedenen Spannungen auf und schalte die Linie
+          ein. Beschreibe ihre Form. Drücke dann „Punkte löschen“, wähle die **Glühlampe** und nimm wieder Punkte auf. Die
+          Punkte des Drahtes verschwinden beim Umschalten, die Form der Linie vergleichst du mit deiner Beschreibung.
       - type: vue-component
         id: messreihe-kennlinie
         component: Messreihe

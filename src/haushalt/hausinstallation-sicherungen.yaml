@@ -12,8 +12,9 @@ blocks:
           Du steckst Wasserkocher, Toaster und Staubsauger in dieselbe Steckdosenleiste, und plötzlich ist es dunkel. Nach
           dieser Seite erklärst du, warum, und sagst vorher, wann eine Sicherung auslöst.
 
-          Schalte im Bild die Geräte nacheinander ein. Beobachte das Amperemeter, die Hitze der Leitung und die Sicherung. Merke dir,
-          welches Gerät die Sicherung zum Auslösen bringt. Mit dem Knopf unten schaltest du sie wieder ein.
+          Schalte im Bild die Geräte nacheinander ein. Beobachte das Amperemeter, die Hitze der Leitung und die Sicherung. Finde
+          eine Auswahl von Geräten, die die Sicherung auslösen lässt, und eine, die sie knapp nicht auslöst. Der Knopf unten
+          schaltet die Sicherung wieder ein und alle Geräte aus.
       - type: vue-component
         id: haus-sicherung
         component: Haus
@@ -27,7 +28,7 @@ blocks:
             - { name: Heizlüfter, watt: 2000, an: false, stunden: 0 }
             - { name: Leselampe, watt: 60, an: false, stunden: 0 }
           stellbar: true
-          zeigen: [strom]
+          zeigen: [strom, sicherung]
         nojs: |
           Sechs Geräte hängen parallel an einer Leitung mit einer 16-A-Sicherung an 230 V: Fernseher (150 W), Toaster (800 W),
           Staubsauger (1600 W), Wasserkocher (2000 W), Heizlüfter (2000 W) und Leselampe (60 W). Zusammen dürfen sie nicht mehr

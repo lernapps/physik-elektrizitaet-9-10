@@ -9,12 +9,11 @@ blocks:
     blocks:
       - type: text
         text: |
-          Auf jedem Gerät steht ein Typenschild mit einer Wattzahl. Nach dieser Seite rechnest du aus Spannung und Stromstärke
+          Auf jedem Gerät steht eine Wattzahl. Nach dieser Seite rechnest du aus Spannung und Stromstärke
           die Leistung und sagst, wie viel Strom ein Gerät aus der Steckdose zieht.
 
           Schalte im Bild die Geräte einzeln ein und aus und lies am Amperemeter ab, wie die Stromstärke wächst. Vergleiche mit
-          der Wattzahl auf dem Typenschild. Rechts siehst du die Leitung mit ihrer Sicherung: Mit ihr beschäftigst du dich erst
-          auf der letzten Seite dieses Kapitels.
+          der Wattzahl, die neben jedem Gerät steht (auf dem Typenschild des Geräts).
       - type: vue-component
         id: haus-leistung
         component: Haus
@@ -90,7 +89,7 @@ blocks:
         given:
           p: { int: [46, 2300], step: 46 }
         task:
-          text: "Auf dem Typenschild eines Geräts steht {{p}} W. Es hängt an 230 V. Wie groß ist die Stromstärke, in A?"
+          text: "Auf einem Gerät steht {{p}} W. Es hängt an 230 V. Wie groß ist die Stromstärke, in A?"
         answer: { value: "p / 230", compare: { number: { format: decimal, decimals: 1, unit: A } } }
         mistakes:
           - value: "p * 230"
