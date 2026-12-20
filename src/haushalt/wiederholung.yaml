@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
-title: Das brauchst du hier
+title: "Das brauchst du hier: Leistung"
 description: "Kurz wiederholt: Leistung als Energie pro Zeit."
 recap: [physik/leistung]
 blocks:
@@ -13,14 +13,14 @@ blocks:
   - type: self-test
     question: Ein Gerät wandelt in 10 s eine Energie von 500 J um. Welche Leistung hat es?
     options:
-      - text: 50 W
-        correct: true
-        info: "P = E : t = 500 J : 10 s = 50 W."
       - text: 5000 W
         correct: false
         info: Das ist E mal t. Leistung ist Energie geteilt durch Zeit.
       - text: 490 W
         correct: false
         info: Energie und Zeit kann man nicht abziehen. Man teilt sie.
+      - text: 50 W
+        correct: true
+        info: "P = E : t = 500 J : 10 s = 50 W."
     right: Das reicht für die nächsten Seiten.
-    wrong: Lies im Thema Energie nach, im Baustein „Leistung“ der Lernlandkarte. Dann geht es hier weiter.
+    wrong: Lies im Thema Energie nach, zum Beispiel unter „Leistung“ auf der Lernlandkarte von lernapps.net. Dann geht es hier weiter.

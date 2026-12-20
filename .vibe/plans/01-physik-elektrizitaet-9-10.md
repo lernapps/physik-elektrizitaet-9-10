@@ -4,7 +4,7 @@
 archetype: explainer
 phase: code
 prePushFailures: 0
-failedChecks: { checks-pass: 4 }
+failedChecks: { checks-pass: 5 }
 ---
 
 # Plan: physik-elektrizitaet-9-10, first version

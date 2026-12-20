@@ -85,7 +85,8 @@ watch(
 );
 onMounted(() => {
   ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (ruhig || props.fertig) ms.value = Infinity;
+  // bei reduzierter Bewegung steht der Anfang still; „Reiben“ zeigt den Endzustand sofort
+  if (props.fertig) ms.value = Infinity;
 });
 onBeforeUnmount(stoppen);
 

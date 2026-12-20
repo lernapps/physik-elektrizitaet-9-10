@@ -98,15 +98,15 @@ blocks:
         id: schnipsel-springt-weg
         text: Der Schnipsel springt zum Ballon, bleibt kurz hängen und wird dann abgestoßen. Warum?
         options:
-          - text: Er hat vom Ballon Elektronen bekommen und ist nun negativ wie dieser.
-            correct: true
-            info: Bei der Berührung gehen Elektronen vom Ballon auf den Schnipsel über. Dann sind beide negativ und stoßen sich ab.
           - text: Er hat bei der Berührung Ladung verloren und ist nicht mehr neutral.
             correct: false
             info: Der Schnipsel war neutral. Er hat Elektronen bekommen, nicht verloren.
           - text: Der Ballon hat nach einiger Zeit wieder alle Elektronen zurückgezogen.
             correct: false
             info: Elektronen werden nicht zurückgezogen. Sie wandern bei der Berührung auf den Schnipsel.
+          - text: Er hat vom Ballon Elektronen bekommen und ist nun negativ wie dieser.
+            correct: true
+            info: Bei der Berührung gehen Elektronen vom Ballon auf den Schnipsel über. Dann sind beide negativ und stoßen sich ab.
           - text: Die Anziehung wird mit der Zeit schwächer, bis nichts mehr halten kann.
             correct: false
             info: Dann würde der Schnipsel einfach herunterfallen. Er wird aber weggestoßen, weil gleichnamige Ladungen sich abstoßen.
@@ -137,3 +137,12 @@ blocks:
             correct: false
             info: Aufgeladen wurde sie vorher durch die Bewegung in der Wolke. Der Blitz entlädt sie.
         explanation: Ein Blitz ist ein Ladungsausgleich über eine große Strecke, wie der Funke an der Türklinke im Kleinen.
+  - type: section
+    id: rueckblick
+    title: Rückblick auf das Kapitel Ladung
+    blocks:
+      - type: text
+        text: |
+          Du kannst jetzt sagen, was beim Reiben passiert (Elektronen wandern), wie ein Atom aufgebaut ist (Kern und Hülle) und
+          warum ein geladener Körper Neutrales anzieht (Elektronen verschieben sich). Als Nächstes wandern die Elektronen durch
+          einen Draht: Das ist der elektrische Strom.

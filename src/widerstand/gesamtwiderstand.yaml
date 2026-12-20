@@ -53,7 +53,8 @@ blocks:
           - type: text
             text: |
               Reihe: $R_{\text{ges}}$ ist **größer** als der größte Einzelwiderstand. Parallel: $R_{\text{ges}}$ ist **kleiner**
-              als der kleinste. Beides lässt sich vor dem Rechnen prüfen. Das Wasserbild passt: Eine zweite Röhre
+              als der kleinste. Beides lässt sich vor dem Rechnen prüfen. In einer **gemischten Schaltung** fasst du erst die
+              parallelen Widerstände zu einem zusammen und addierst ihn dann zu denen in Reihe. Das Wasserbild passt: Eine zweite Röhre
               nebeneinander lässt mehr Wasser durch.
   - type: section
     id: uebung
@@ -73,7 +74,7 @@ blocks:
             message: Du hast die Widerstände addiert. Das gilt nur in der Reihenschaltung. Parallel ist der Gesamtwiderstand kleiner als jeder einzelne.
           - value: "(a + b) / 2"
             message: Du hast den Mittelwert genommen. Der Gesamtwiderstand parallel ist kleiner als der kleinste Einzelwiderstand.
-        hint: "Rechne $R = \\frac{R_1 \\cdot R_2}{R_1 + R_2}$. Das Ergebnis muss kleiner sein als beide Widerstände."
+        hint: Die Formel für parallele Widerstände steht im Abschnitt „Erklärung“.
         steps:
           - "$R_{\\text{ges}} = \\frac{{{a}} \\cdot {{b}}}{{{a}} + {{b}}} = {{answer}}\\,\\Omega$."
       - type: generated
@@ -99,7 +100,7 @@ blocks:
         given:
           e: { pick: 1, from: { data: parallelfaelle } }
         task:
-          text: "An {{e.u}} V sind zwei Widerstände parallel angeschlossen. Einer hat {{e.r1}} Ω. In der gemeinsamen Zuleitung fließen {{e.i}} A. Wie groß ist der zweite Widerstand, in Ω?"
+          text: "An {{e.u}} V sind zwei Widerstände parallel angeschlossen. Einer hat {{e.r1}} Ω. In der gemeinsamen Leitung fließen {{e.i}} A. Wie groß ist der zweite Widerstand, in Ω?"
         answer: { value: "e.r2", compare: { number: { format: integer, unit: "Ω" } } }
         mistakes:
           - value: "e.u / e.i - e.r1"
@@ -121,7 +122,7 @@ blocks:
             info: Das gilt nicht. Zwei Wege nebeneinander leiten besser als der bessere allein.
           - text: Er ist 101 Ω, denn Widerstände zählen zusammen.
             correct: false
-            info: Das wäre die Reihenschaltung. Parallel werden Leitwerte addiert, nicht Widerstände.
+            info: Das wäre die Reihenschaltung. Parallel addiert man die Kehrwerte, nicht die Widerstände.
           - text: Er ist 100 Ω, denn der kleine Widerstand ändert fast nichts.
             correct: false
             info: Der kleine Widerstand ändert viel. Fast der ganze Strom fließt durch ihn.
@@ -130,16 +131,24 @@ blocks:
         id: reihe-groesser
         text: Eine Lichterkette hat viele gleiche Lampen in Reihe. Was passiert mit dem Gesamtwiderstand, wenn eine Lampe mehr dazukommt?
         options:
-          - text: Er wird größer, denn die Elektronen müssen durch noch eine Lampe.
-            correct: true
-            info: In der Reihenschaltung addieren sich die Widerstände, der Gesamtwiderstand wächst.
           - text: Er wird kleiner, denn mehr Lampen bedeuten mehr Wege für den Strom.
             correct: false
             info: Mehr Wege hintereinander sind nicht mehr Wege nebeneinander. Das wäre die Parallelschaltung.
           - text: Er bleibt gleich, denn alle Lampen der Kette sind gleich gebaut.
             correct: false
             info: Jede zusätzliche Lampe hemmt den Strom zusätzlich.
+          - text: Er wird größer, denn die Elektronen müssen durch noch eine Lampe.
+            correct: true
+            info: In der Reihenschaltung addieren sich die Widerstände, der Gesamtwiderstand wächst.
           - text: Er hängt nur von der Batterie ab und nicht von den Lampen darin.
             correct: false
             info: Der Widerstand gehört zu den Bauteilen. Die Batterie bestimmt die Spannung, nicht den Widerstand.
         explanation: "Reihe: Widerstände addieren sich, der Gesamtwiderstand wächst mit jeder Lampe."
+  - type: section
+    id: rueckblick
+    title: Rückblick auf das Kapitel Widerstand und Schaltungen
+    blocks:
+      - type: text
+        text: |
+          Du kannst jetzt erklären, wovon der Widerstand eines Drahtes abhängt, eine Messreihe auswerten und den Gesamtwiderstand von
+          Schaltungen berechnen. Als Nächstes geht es um das Haus: Leistung, Energie und Sicherungen.

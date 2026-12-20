@@ -152,7 +152,8 @@ export function lupeOrt(
   const t = ms / 1000;
   let x = e.x0;
   if (modus === "gleich") x = (((e.x0 + richtung * tempo * t) % LUPE.breite) + LUPE.breite) % LUPE.breite;
-  if (modus === "wechsel") x = e.x0 + LUPE.ausschlag * Math.sin((2 * Math.PI * t) / LUPE.schwingung);
+  if (modus === "wechsel")
+    x = Math.min(LUPE.breite - 6, Math.max(6, e.x0 + LUPE.ausschlag * Math.sin((2 * Math.PI * t) / LUPE.schwingung)));
   // Das Zickzack zwischen den Atomrümpfen: eine Welle je Gitterabstand
   const y = 4 * Math.sin((2 * Math.PI * x) / LUPE.abstand + e.phase);
   return { x, y };

@@ -38,7 +38,7 @@ blocks:
         text: |
           Die Linie durch die Messpunkte heißt **Kennlinie**. Bei einem Metalldraht ist sie eine **Gerade durch den Ursprung**: Die
           Stromstärke ist proportional zur Spannung: doppelte Spannung, doppelte Stromstärke. Der Quotient aus Spannung und Stromstärke ist immer gleich, es
-          ist der Widerstand. Das ist das **ohmsche Gesetz**:
+          ist der Widerstand. Das ist das **ohmsche Gesetz**. Kleine Stromstärken gibt man in Milliampere (mA) an: 1000 mA sind 1 A.
       - type: formula
         formula: 'R = \frac{U}{I} = \text{konstant}'
       - type: text
@@ -99,15 +99,15 @@ blocks:
         id: ohm-immer
         text: Ein Schüler sagt, das ohmsche Gesetz gelte für jedes Bauteil. Was erwiderst du?
         options:
-          - text: Bei der Glühlampe nicht, denn ihr Widerstand ändert sich mit der Wärme.
-            correct: true
-            info: "Die Kennlinie der Lampe ist gekrümmt. Das Verhältnis U : I ist nicht überall gleich."
           - text: Es gilt immer, aber erst bei sehr hoher Spannung am Bauteil selbst.
             correct: false
             info: Die Höhe der Spannung entscheidet nicht. Es kommt auf die Temperatur und das Bauteil an.
           - text: Es gilt nur für Kupfer, nicht aber für Eisen oder andere Metalle.
             correct: false
             info: Es gilt für alle Metalldrähte bei gleicher Temperatur, nicht nur für Kupfer.
+          - text: Bei der Glühlampe nicht, denn ihr Widerstand ändert sich mit der Wärme.
+            correct: true
+            info: "Die Kennlinie der Lampe ist gekrümmt. Das Verhältnis U : I ist nicht überall gleich."
           - text: Es gilt nur für Gleichstrom aus einer Batterie, nicht für Steckdosen.
             correct: false
             info: Für Metalldrähte gilt es auch bei Wechselspannung, solange die Temperatur gleich bleibt.

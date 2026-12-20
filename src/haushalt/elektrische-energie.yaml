@@ -68,9 +68,9 @@ blocks:
           frage: Berechne die Kosten für den ganzen Zeitraum, in Euro.
         examples:
           accepted:
-            - { answer: 3.92, seed: 1 }
+            - { answer: 7.84, seed: 1 }
           rejected:
-            - { answer: 3920, seed: 1 }
+            - { answer: 7840, seed: 1 }
       - type: generated
         id: energie-in-kwh
         given:
@@ -85,7 +85,7 @@ blocks:
             message: Du hast die Minuten nicht in Stunden umgerechnet. Die Einheit kWh braucht die Zeit in Stunden.
           - value: "p * t / 60"
             message: Du hast die Leistung nicht in Kilowatt umgerechnet. 1000 W sind 1 kW.
-        hint: Rechne die Leistung in kW und die Zeit in Stunden um, dann malnehmen.
+        hint: Welche Einheiten braucht die Kilowattstunde? Das steht im Abschnitt „Erklärung“.
         steps:
           - "$E = P \\cdot t = ({{p}} : 1000)\\,\\text{kW} \\cdot ({{t}} : 60)\\,\\text{h} = {{answer}}\\,\\text{kWh}$."
       - type: generated
@@ -98,22 +98,35 @@ blocks:
         mistakes:
           - value: "p / 1000"
             message: Du hast die Rechnung auf den Kopf gestellt. Je größer die Leistung, desto kürzer läuft das Gerät mit einer kWh.
-        hint: "Aus E = P · t folgt t = E : P. Rechne in W und Wh oder in kW und kWh."
+        hint: Die Formel für die Energie steht im Abschnitt „Erklärung“. Stelle sie nach der Zeit um.
         steps:
           - "1 kWh sind 1000 Wh. $t = E : P = 1000\\,\\text{Wh} : {{p}}\\,\\text{W} = {{answer}}\\,\\text{h}$."
+      - type: number
+        id: wattstunden
+        text: "Ein Wasserkocher mit 2000 W läuft 3 Minuten. Wie viele Wattstunden (Wh) Energie wandelt er um?"
+        answer: 100
+        tolerance: 0
+        unit: Wh
+        mistakes:
+          - answer: 6000
+            message: Du hast die Minuten nicht in Stunden umgerechnet. Die Einheit Wattstunde braucht die Zeit in Stunden.
+          - answer: 2000
+            message: Das ist die Leistung. Gefragt ist die Energie in drei Minuten, nicht in einer Stunde.
+        explanation: "3 Minuten sind 0,05 Stunden, also 2000 W · 0,05 h = 100 Wh."
+        hint: Rechne die drei Minuten in Stunden um. Die Formel für die Energie steht im Abschnitt „Erklärung“.
       - type: single-choice
         id: kw-kwh
         text: Auf der Stromrechnung steht „1520 kWh“. Was ist das?
         options:
-          - text: Die Energie, die der Haushalt in einem Jahr umgewandelt hat.
-            correct: true
-            info: Kilowattstunden sind eine Einheit der Energie, so wie Joule.
           - text: Die Leistung, mit der der Haushalt in einem Jahr Strom bezog.
             correct: false
             info: Leistung wird in W oder kW gemessen, nicht in kWh.
           - text: Die Stromstärke, mit der der Haushalt das Netz belastet hat.
             correct: false
             info: Die Stromstärke wird in A gemessen. Eine kWh ist Leistung mal Zeit.
+          - text: Die Energie, die der Haushalt in einem Jahr umgewandelt hat.
+            correct: true
+            info: Kilowattstunden sind eine Einheit der Energie, so wie Joule.
           - text: Die Menge Strom, die im Haus verbraucht und nicht mehr da ist.
             correct: false
             info: Strom wird nicht verbraucht. Elektronen laufen im Kreis weiter, die Energie wird umgewandelt.

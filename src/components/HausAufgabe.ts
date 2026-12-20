@@ -110,12 +110,11 @@ function strom(seed: number): Task {
   };
 }
 
-const WATT = [100, 150, 200, 500, 800, 1200, 1800, 2000];
-
 function kostenAufgabe(seed: number): Task {
   const next = zufall(seed);
   for (let versuch = 0; versuch < 200; versuch++) {
-    const watt = wahl(next, WATT);
+    const geraet = wahl(next, GERAETE);
+    const watt = geraet.watt;
     const stunden = wahl(next, [0.5, 1, 2, 3, 4]);
     const tage = wahl(next, [7, 14, 30]);
     const preis = wahl(next, [0.25, 0.3, 0.35, 0.4]);
@@ -123,7 +122,7 @@ function kostenAufgabe(seed: number): Task {
     const euro = kosten(kwh, preis);
     // ganze Cent, sonst rechnet man nicht sauber
     if (Math.abs(euro * 100 - Math.round(euro * 100)) > 1e-9) continue;
-    const name = wahl(next, GERAETE).name;
+    const name = geraet.name;
     return {
       ...leer(),
       art: "kosten",

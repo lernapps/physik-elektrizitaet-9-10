@@ -9,7 +9,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          Auf jedem Gerät steht eine Wattzahl. Nach dieser Seite rechnest du aus Spannung und Stromstärke
+          Auf jedem Gerät steht eine Wattzahl. Die Steckdose liefert Wechselspannung mit 230 V (ein Effektivwert, mehr dazu im Merke-Kasten). Die Leitung ist das Kabel in der Wand, das die Steckdose speist. Nach dieser Seite rechnest du aus Spannung und Stromstärke
           die Leistung und sagst, wie viel Strom ein Gerät aus der Steckdose zieht.
 
           Schalte im Bild die Geräte einzeln ein und aus und lies am Amperemeter ab, wie die Stromstärke wächst. Vergleiche mit
@@ -81,7 +81,7 @@ blocks:
             message: Du hast geteilt. Das wäre ein Widerstand. Die Leistung ist Spannung mal Stromstärke.
           - value: "u + i"
             message: Spannung und Stromstärke zählt man nicht zusammen. Die Leistung ist ihr Produkt.
-        hint: P = U · I. Setze beide Werte ein.
+        hint: Die Formel für die Leistung steht im Abschnitt „Erklärung“.
         steps:
           - "$P = U \\cdot I = {{u}}\\,\\text{V} \\cdot {{i}}\\,\\text{A} = {{answer}}\\,\\text{W}$."
       - type: generated
@@ -96,7 +96,7 @@ blocks:
             message: "Du hast malgenommen. P = U · I, also ist I = P : U. Die Leistung teilst du durch die Spannung."
           - value: "p / 1000"
             message: Du hast durch 1000 geteilt. Das ergibt Kilowatt. Die Stromstärke ist Leistung geteilt durch die Spannung der Steckdose.
-        hint: Stelle P = U · I nach I um.
+        hint: Die Formel für die Leistung steht im Abschnitt „Erklärung“. Stelle sie um.
         steps:
           - "$I = P : U = {{p}}\\,\\text{W} : 230\\,\\text{V} = {{answer}}\\,\\text{A}$."
       - type: single-choice
@@ -120,9 +120,6 @@ blocks:
         id: staerker-mehr-strom
         text: Zwei Geräte hängen an 230 V. Gerät A hat 100 W, Gerät B hat 1000 W. Welche Aussage über den Strom stimmt?
         options:
-          - text: Durch B fließt zehnmal so viel Strom wie durch A, denn die Spannung ist gleich.
-            correct: true
-            info: "Bei gleicher Spannung verhalten sich die Stromstärken wie die Leistungen, I = P : U."
           - text: Durch beide fließt gleich viel Strom, denn die Steckdose liefert immer dasselbe.
             correct: false
             info: Die Steckdose liefert dieselbe Spannung, aber die Geräte ziehen verschieden viel Strom.
@@ -132,4 +129,7 @@ blocks:
           - text: Durch B fließt zehnmal so viel Spannung, denn die Leistung ist größer.
             correct: false
             info: Die Spannung ist an beiden Geräten dieselbe. Es ist die Stromstärke, die sich unterscheidet.
+          - text: Durch B fließt zehnmal so viel Strom wie durch A, denn die Spannung ist gleich.
+            correct: true
+            info: "Bei gleicher Spannung verhalten sich die Stromstärken wie die Leistungen, I = P : U."
         explanation: "I = P : U. Bei gleicher Spannung ist die Stromstärke proportional zur Leistung."

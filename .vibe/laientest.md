@@ -40,6 +40,56 @@ Offene Funde mit Begründung (bewusst gelassen):
 | `zaehlung-nach-reiben`, `ion-abgabe`, `ion-aufnahme`, `ion-elektronen` | Der Baustein `kern-huelle-modell` ist das Zuordnen von Kern (+) und Hülle (−) selbst. Der Laie braucht „Elektron ist negativ“, und das ist der Inhalt der Seite. Die Aufgaben prüfen das Vorzeichen bei Abgabe und Aufnahme, Rückwärtsrechnen und die Zählung; die naiven Löser („Abgabe heißt Minus“) liegen auf allen Seeds falsch |
 | `strom-parallel`-Variante `lampe-sofort`, `wechselstrom-energie` | Vorhersage mit Begründung; die falschen Optionen sind echte Fehlvorstellungen (Elektronen so schnell wie das Licht) |
 
-## Runde 2: Kapitel Widerstand und Schaltungen, Leistung, Energie und Sicherungen
+## Runde 2: Kapitel Widerstand und Schaltungen, Leistung, Energie und Sicherungen (Laientest)
 
-(folgt nach dem Laientest dieser Kapitel)
+| Fund | Behebung |
+|---|---|
+| `widerstand-berechnen`: durch Kürzen der Einheiten lösbar, ρ stand in der Aufgabe | ρ steht nur in der Tabelle der Seite (`src/data/materialien.yaml`), das Material wird gezogen |
+| `reihe-parallel`: immer zwei gleiche parallele Widerstände („halb“ raten) | Zwei verschiedene parallele Widerstände |
+| `strom-parallel`: aus Wiederholung lösbar | Ersetzt durch `zweiter-widerstand` (Rückwärtsrechnen aus U und I, Daten in `src/data/parallelfaelle.yaml`) |
+| `lampe-finden`: die gekrümmte Reihe war immer der Außenseiter | In einem von fünf Fällen sind alle drei Reihen Drähte: „Keine der drei Reihen“ |
+| Zeiger deckten die Skalenzahl, Beschriftung „V“ und „in V“ lagen unter dem Zeiger | Zahlen außerhalb des Bogens, Gerätename unter dem Gerät |
+| Reihen-Titel im Diagramm ragten aus dem Rahmen; Text „Strom aus“ und „Beide Drähte …“ abgeschnitten | Titel mit eigener Zeile, kürzere Texte |
+| Lupe ohne Legende auf Seite 7 und 10; Text „mehr Atomrümpfe auf dem Weg“ stimmte nicht mit dem Bild überein | Legende im Text; Text sagt, dass das Bild immer dasselbe Stück zeigt |
+| ρ, Konstantan, Leitwert, Effektivwert, kWh unerklärt vor der ersten Verwendung | ρ und Legierung vor der Formel, „Kehrwert“ statt „Leitwert“, Effektivwert im Einstieg der Leistungsseite, kWh im Einstieg der Energieseite |
+| Leistungsseite zeigte Leitung und Sicherung (später Stoff) | Eigene Option `sicherung` des Haus-Bildes: nur auf der Sicherungsseite |
+| Energieseite: „unter der Liste ändert sich etwas“, aber nur eine Summe stand da | Energie je Gerät neben jedem Regler |
+| „Merke dir, welches Gerät die Sicherung auslöst“ führte in die Irre | Aufgabe „Finde eine Auswahl, die auslöst, und eine, die knapp nicht auslöst“ |
+| Kosten-Aufgabe: „Computer 1800 W“ und „Computer 200 W“ | Leistung und Name kommen aus demselben Gerät (`GERAETE` in `Strom.ts`) |
+
+## Runde 3: ganze App (Laientest über alle 14 Seiten)
+
+| Fund | Behebung |
+|---|---|
+| Die richtige Option stand in allen 17 Fragen an erster Stelle (die Laufzeit mischt nicht) | Richtige Option an wechselnden Plätzen (Skript, danach Test `test/optionen.test.ts` für die Länge) |
+| Tipps (`hint`) nannten die Formel; mit Tipp waren die Seiten 10, 12 und 13 ohne die Seite lösbar | Tipps verweisen auf den Abschnitt „Erklärung“ statt die Formel zu nennen |
+| Seite 5: Tempo im dünnen Draht nirgends erklärt | Satz in der Erklärung (gleich viele Elektronen je Sekunde, im dünneren Draht schneller) |
+| Seite 1: e und C stehen erst im Kasten am Ende | e = 1,6 · 10⁻¹⁹ C im Text vor dem Merke-Kasten |
+| Seite 2: „Kern“ gegen „Atomrumpf“ der Seiten 1 und 3 | Gleichsetzung im Erklärtext |
+| Verweise „Teil A“ / „lernapps/elektrizitaet“ ohne Link, drei Verweisstile; alle drei Wiederholungsseiten gleich benannt | Ein Verweisstil mit Link auf die App Elektrizität; eigene Titel je Wiederholungsseite |
+| Seite 8: mA nirgends erklärt | Satz „1000 mA sind 1 A“ vor der Übung |
+| Seite 10: gemischte Schaltung nicht erklärt; „Leitwert“ im Feedback; „Zuleitung“ | Satz im Merke-Kasten, „Kehrwerte“, „Leitung“ |
+| Seite 14: Leitung, Zuleitung, Leiter, Draht im selben Absatz | „Leitung“ und „Drähte der Leitung“ |
+| Letzte Seiten ohne Abschluss | Abschnitt „Rückblick“ am Ende jedes Kapitels |
+| Ladungsbühne bei reduzierter Bewegung: Endzustand, Knopf „Noch einmal reiben“ von Anfang an | Anfang bleibt stehen, „Reiben“ zeigt den Endzustand sofort |
+| Elektron ragt bei Wechselstrom über den Rand | Ort auf den Rahmen begrenzt |
+
+Echtzeit und Bewegung (Prüfer gemessen): Pendeln der Lupe 2,08 s (Soll 2 s), Sicherung löst nach 2,02 s Überlast aus,
+Reiben 1,8 s; unter `prefers-reduced-motion` steht ein Standbild mit „Weiter“ und „Eine Sekunde weiter“. Tests:
+`Strom.test.ts` (Echtzeit), `Haus.test.ts` (2000 ms).
+
+## Offene Funde mit Begründung (bewusst gelassen)
+
+| Aufgaben | Grund |
+|---|---|
+| `zaehlung-nach-reiben`, `pulli-ladung`, `bens-fehler`, `ion-abgabe`, `ion-aufnahme`, `ion-elektronen` | Der Baustein `kern-huelle-modell` ist das Zuordnen von Kern (+) und Hülle (−) selbst, `elektrische-ladung` die Ladungserhaltung beim Reiben. Der Laie braucht „Elektron ist negativ“, und das ist der Inhalt der Seite 1. Die Aufgaben prüfen Vorzeichen bei Abgabe und Aufnahme, Rückwärtsrechnen und Erhaltung; die naiven Löser („Abgabe heißt Minus“) liegen auf allen Seeds falsch |
+| `zweiter-draht`, `dicker-draht`, `material-pruefen`, `tempo-im-duennen-draht`, `parallel-kleiner`, `reihe-groesser` | Sie sind mit dem Wasserbild aus Teil A (Voraussetzung der Karte) und der Variablenkontrolle lösbar; die Seite liefert das Elektronenbild dazu. Die Optionen sind echte Fehlvorstellungen; die Rückmeldungen nennen das Kriterium, nicht den Wert |
+| `widerstand-aus-diagramm`, `lampe-grenze`, `loest-aus`, `hoechste-leistung`, `restleistung`, `leistung-berechnen` | Setzen R = U : I aus der Wiederholung beziehungsweise P = U · I der Vorseite voraus; das gehört zu den Bausteinen (Anwenden). Ohne die Formel der Seite sind sie nicht lösbar (die Tipps nennen die Formel nicht mehr) |
+| `wechselstrom-energie`, `lampe-sofort`, `effektivwert`, `schutz-mensch`, `kurzschluss` | Fehlvorstellungen mit Begründung; die falschen Optionen sind Alltagsvorstellungen („Strom wird verbraucht“, „Elektronen sind so schnell wie Licht“) |
+| Wiederholungsseiten: Selbsttest ohne die Seite lösbar, Formel steht im Text | Eine Wiederholungsseite wiederholt Bekanntes (Regel `recap`): kein neuer Inhalt, die Selbstprüfung ist freiwillig |
+| Indizes der Formel auf Seite 10 mit 9,4 px | Setzt die Laufzeit des Explainers (MathML), nicht die App |
+| Elektronenkreise decken in der Lupe teilweise das „+“ ab | Gewollt: Elektronen bewegen sich zwischen den Rümpfen; die Zählung stützt sich nicht darauf |
+| Ein Kurzschluss fehlt im Bild der Sicherungsseite | Nur im Text (Baustein verlangt „erklären“, nicht darstellen) |
+| Schwierigkeit steigt nicht gleichmäßig (Kapitel 3 am schwersten) | Die Reihenfolge folgt `requires` der Karte |
+| Seitenvielfalt (Hinweis `explainer-page-variety`) | Fünf Seiten mit gleichem Aufgabenmuster; Hinweis, kein Fehler |
+

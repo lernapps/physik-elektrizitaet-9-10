@@ -15,7 +15,7 @@ blocks:
           In der Lupe ist ein Quadrat mit „+“ ein Atomrumpf (bleibt am Platz) und ein Kreis mit „−“ ein Elektron. Die Lupe ist
           an 3 V angeschlossen. Ändere den **Querschnitt**, also die Dicke des Drahtes: Achte auf die Zahl der Zeilen und auf das
           Tempo der Elektronen. Ändere dann die **Länge**: Das Bild zeigt immer dasselbe Stück, nur die Werte unter dem Bild
-          ändern sich. Der Draht ist aus Konstantan, einer Legierung, die den Strom schlecht leitet.
+          ändern sich. Der Draht ist aus Konstantan, einer Mischung aus Metallen (Legierung), die den Strom schlecht leitet.
       - type: vue-component
         id: lupe-draht
         component: Elektronenlupe
@@ -110,7 +110,7 @@ blocks:
             message: Der Querschnitt gehört in den Nenner. Ein dickerer Draht hat weniger Widerstand, nicht mehr.
           - value: "l / a"
             message: Du hast den spezifischen Widerstand ρ vergessen. Er sagt, wie gut der Stoff leitet, und steht in der Tabelle.
-        hint: "Suche ρ des Materials in der Tabelle und setze in R = ρ · l / A ein. Der Querschnitt steht unten."
+        hint: Die Formel und die Tabelle mit ρ stehen im Abschnitt „Erklärung“.
         steps:
           - "$R = \\rho \\cdot \\frac{l}{A} = {{e.rho}} \\cdot \\frac{{{l}}}{{{a}}} = {{answer}}\\,\\Omega$."
       - type: single-choice
@@ -134,9 +134,6 @@ blocks:
         id: dicker-draht
         text: Ein dicker und ein dünner Draht sind gleich lang und aus demselben Metall. Welcher hat den kleineren Widerstand, und warum?
         options:
-          - text: Der dicke, denn die Elektronen haben nebeneinander mehr Wege.
-            correct: true
-            info: Im dicken Draht gibt es mehr Wege nebeneinander, der Strom verteilt sich auf mehr Elektronen.
           - text: Der dünne, denn dort sind weniger Atomrümpfe im Weg.
             correct: false
             info: Entscheidend ist die Zahl der Wege nebeneinander. Im dünnen Draht gibt es weniger davon, nicht weniger Rümpfe je Weg.
@@ -146,4 +143,7 @@ blocks:
           - text: Der dünne, denn die Elektronen sind dort schneller und kommen eher an.
             correct: false
             info: Im dünnen Draht sind die Elektronen bei gleicher Stromstärke schneller, aber es gibt weniger Wege nebeneinander. Der dünne Draht hemmt den Strom stärker.
+          - text: Der dicke, denn die Elektronen haben nebeneinander mehr Wege.
+            correct: true
+            info: Im dicken Draht gibt es mehr Wege nebeneinander, der Strom verteilt sich auf mehr Elektronen.
         explanation: "Querschnitt und Widerstand verhalten sich umgekehrt: Doppelter Querschnitt, halber Widerstand."

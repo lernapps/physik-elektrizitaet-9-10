@@ -42,7 +42,7 @@ blocks:
       - type: text
         text: |
           $N_{+}$ ist die Zahl der „+“, $N_{-}$ die der „−“. Gemessen wird $q$ in Elementarladungen **e**: Ein Körper mit
-          drei „−“ mehr als „+“ hat $q = -3\,e$.
+          drei „−“ mehr als „+“ hat $q = -3\,e$. In Coulomb (C) ist $e = 1{,}6 \cdot 10^{-19}\,\text{C}$.
 
           Beim Reiben wandern nur Elektronen. Der Ballon nimmt „−“ auf und ist danach **negativ geladen**. Dem Pulli fehlen
           genau so viele „−“: Er ist **positiv geladen**. Ladung entsteht nicht neu, sie wird nur verschoben. Das Bild ist
@@ -56,7 +56,7 @@ blocks:
               für Körper als Ganze nach ihrer Ladung $q$.
       - type: definition
         term: Elementarladung
-        explanation: Die kleinste Ladung eines Körpers. Ein Elektron trägt $-1\,e$. In Coulomb (C) ist $e = 1{,}6 \cdot 10^{-19}\,\text{C}$, und 1 nC (Nanocoulomb) sind $10^{-9}\,\text{C}$.
+        explanation: Die kleinste Ladung eines Körpers. Ein Elektron trägt $-1\,e$. 1 nC (Nanocoulomb) sind $10^{-9}\,\text{C}$.
   - type: section
     id: vergleich
     title: Zwei Paare geladener Kugeln
@@ -137,22 +137,22 @@ blocks:
             message: Prüfe die Zehnerpotenzen. 1 nC ist 10⁻⁹ C, eine Elementarladung 1,6 · 10⁻¹⁹ C. Wie oft passt die zweite in die erste?
           - value: "q * 1.6 * 10"
             message: Die Ladung eines Elektrons steht im Nenner. Gefragt ist, wie viele Elementarladungen in die Gesamtladung passen, also eine Division.
-        hint: "Teile die Gesamtladung durch die Ladung eines Elektrons. 1 nC sind 10⁻⁹ C. Wie viel sind 10⁻⁹ geteilt durch 10⁻¹⁹?"
+        hint: Wie viele Elektronen gehören zu der Ladung? Die Ladung eines Elektrons steht im Abschnitt „Erklärung“.
         steps:
           - "$N = Q / e = {{q}} \\cdot 10^{-9}\\,\\text{C} : (1{,}6 \\cdot 10^{-19}\\,\\text{C})$, das sind {{answer}} Milliarden Elektronen."
       - type: single-choice
         id: bens-fehler
         text: "Ballon (−3 e) und Pulli (+3 e) waren vor dem Reiben neutral. Ben sagt: „3 e und 3 e sind zusammen 6 e. Beim Reiben ist also neue Ladung entstanden.“ Wo liegt sein Fehler?"
         options:
-          - text: Er rechnet die Beträge zusammen und lässt die Vorzeichen weg.
-            correct: true
-            info: Ladungen addiert man mit Vorzeichen. −3 e und +3 e geben zusammen 0 e, genau wie vorher.
           - text: Er hat vergessen, dass auch der Pulli Ladung verliert.
             correct: false
             info: Er rechnet beide Körper. Sein Fehler liegt in der Rechnung.
           - text: Er hätte Elektronen und „+“ getrennt zählen müssen.
             correct: false
             info: Getrennt zählen ändert die Summe nicht. Entscheidend ist, dass die Vorzeichen mitrechnen.
+          - text: Er rechnet die Beträge zusammen und lässt die Vorzeichen weg.
+            correct: true
+            info: Ladungen addiert man mit Vorzeichen. −3 e und +3 e geben zusammen 0 e, genau wie vorher.
           - text: Es ist doch neue Ladung entstanden, nur weniger als er sagt.
             correct: false
             info: Beim Reiben entsteht keine Ladung. Die Gesamtladung bleibt 0 e.

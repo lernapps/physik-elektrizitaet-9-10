@@ -39,7 +39,7 @@ blocks:
           einem Ring. Der Ring im Bild zeigt nur, dass sie außen um den Kern liegen.
 
           Ein Atom ist **neutral**, wenn seine Hülle so viele Elektronen hat, wie die Kernladung in $e$ angibt. Der Kern liegt
-          tief im Inneren und bleibt, wo er ist. Die äußeren Elektronen sitzen locker und können weggehen oder dazukommen. Ein
+          tief im Inneren und bleibt, wo er ist. Auf der Seite davor stand ein „+“ für einen Atomrumpf: der Kern mit den inneren Elektronen, ohne die äußeren. Die äußeren Elektronen sitzen locker und können weggehen oder dazukommen. Ein
           Atom mit Überschuss oder Mangel an Elektronen heißt **Ion**. Mit $Z$ als Kernladung in $e$ und $N$ als Zahl der
           Elektronen gilt für die Ladung in $e$:
       - type: formula
@@ -110,9 +110,6 @@ blocks:
         id: kern-beim-reiben
         text: "Warum wandern beim Reiben Elektronen, aber nie Kerne?"
         options:
-          - text: Die Elektronen sitzen außen und lockerer als der Kern im Inneren.
-            correct: true
-            info: Die Kerne sitzen fest in der Mitte der Atome. Elektronen der äußeren Hülle lassen sich lösen.
           - text: Kerne sind schwerer, aber sonst könnten auch sie genauso wandern.
             correct: false
             info: Die Masse ist nicht der Grund. Kerne sind fest im Körper gebunden, so wie die Atome selbst.
@@ -122,4 +119,7 @@ blocks:
           - text: Es wandern beide, aber die Kerne wandern dabei deutlich langsamer.
             correct: false
             info: Beim Reiben wandern nur Elektronen. Kerne bleiben in ihrem Körper.
+          - text: Die Elektronen sitzen außen und lockerer als der Kern im Inneren.
+            correct: true
+            info: Die Kerne sitzen fest in der Mitte der Atome. Elektronen der äußeren Hülle lassen sich lösen.
         explanation: Der Kern liegt tief im Atom und bleibt. Elektronen der äußeren Hülle können zu einem anderen Körper wechseln.

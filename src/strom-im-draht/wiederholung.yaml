@@ -1,11 +1,11 @@
 # yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
-title: Das brauchst du hier
+title: "Das brauchst du hier: Strom und Spannung"
 description: "Kurz wiederholt: Stromstärke, Spannung und Gleich- und Wechselstrom aus der Mittelstufe."
 recap: [physik/stromstaerke, physik/spannung, physik/gleich-wechselstrom]
 blocks:
   - type: text
     text: |
-      Diese drei Dinge kennst du aus den Klassen 5 bis 8. Prüfe kurz, ob sie noch sitzen:
+      Diese drei Dinge kennst du aus den Klassen 5 bis 8 (die App „Elektrizität“, Teil A: [lernapps.net/elektrizitaet](http://lernapps.net/elektrizitaet/)). Prüfe kurz, ob sie noch sitzen:
 
       - **Stromstärke:** Ich kann die Stromstärke als Maß dafür erklären, wie viel Strom fließt, und sie in Ampere angeben.
       - **Spannung:** Ich kann die Spannung als Antrieb des Stroms erklären und sie in Volt angeben.
@@ -13,14 +13,14 @@ blocks:
   - type: self-test
     question: Eine Batterie liefert Gleichstrom, die Steckdose Wechselstrom. Was ist der Unterschied?
     options:
-      - text: Bei Gleichstrom bleibt die Richtung des Stroms gleich, bei Wechselstrom wechselt sie ständig.
-        correct: true
-        info: Genau. Die Batterie hat einen festen Pluspol und Minuspol, bei der Steckdose wechseln die Pole im Takt.
       - text: Gleichstrom ist stärker als Wechselstrom.
         correct: false
         info: Die Stärke hat damit nichts zu tun. Der Unterschied liegt in der Richtung.
       - text: Wechselstrom gibt es nur in Kraftwerken, Gleichstrom nur in Batterien.
         correct: false
         info: Wechselstrom kommt aus jeder Steckdose, nicht nur im Kraftwerk.
+      - text: Bei Gleichstrom bleibt die Richtung des Stroms gleich, bei Wechselstrom wechselt sie ständig.
+        correct: true
+        info: Genau. Die Batterie hat einen festen Pluspol und Minuspol, bei der Steckdose wechseln die Pole im Takt.
     right: Das reicht für die nächsten Seiten.
-    wrong: Lies in Teil A nach, auf lernapps/elektrizitaet. Dann geht es hier weiter.
+    wrong: Lies in der App „Elektrizität“ (Teil A) nach. Dann geht es hier weiter.
