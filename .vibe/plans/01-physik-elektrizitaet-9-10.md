@@ -180,13 +180,14 @@ page, which a link. -->
 <!-- tasks: pattern (1 added): the one page or screen that is the pattern for the others -->
 - [x] Load skill `lernapps-learner-check` and do its learner check on the pattern page. Fix what it finds.
 - [x] Do the subject check of skill `lernapps-learner-check` on the pattern page. Fix what it finds.
-- [ ] **Checkpoint:** the pattern page. Show the creator the page and ask whether the others may follow it. Stop
+- [x] **Checkpoint:** the pattern page. Show the creator the page and ask whether the others may follow it. Stop
       and wait. A change: change the pattern first.
-- [ ] Kapitel Ladung fertig: kern-huelle-modell und elektrostatische-phaenomene mit generated-Blöcken und naiven Lösern
-- [ ] Elektronenlupe, LupeAufgabe mit Test; Kapitel Strom im Draht: Wiederholung und strom-als-ladungstransport
-- [ ] Messreihe, MessreiheAufgabe mit Test; Kapitel Widerstand und Schaltungen: drei Wiederholungsseiten, widerstand-einflussgroessen, ohmsches-gesetz, gesamtwiderstand
-- [ ] Haus, HausAufgabe mit Test; Kapitel Leistung, Energie, Sicherungen: Wiederholung, elektrische-leistung, elektrische-energie, hausinstallation-sicherungen
-- [ ] Rückblicke, Intro, Quellen, Tutorregeln, Tests bei 360 px mit 5 Seeds, Echtzeit-Test, Größe der Komponenten
+      Creator: Du arbeitest selbständig. (Auftrag des Owners)
+- [x] Kapitel Ladung fertig: kern-huelle-modell und elektrostatische-phaenomene mit generated-Blöcken und naiven Lösern
+- [x] Elektronenlupe, LupeAufgabe mit Test; Kapitel Strom im Draht: Wiederholung und strom-als-ladungstransport
+- [x] Messreihe, MessreiheAufgabe mit Test; Kapitel Widerstand und Schaltungen: drei Wiederholungsseiten, widerstand-einflussgroessen, ohmsches-gesetz, gesamtwiderstand
+- [x] Haus, HausAufgabe mit Test; Kapitel Leistung, Energie, Sicherungen: Wiederholung, elektrische-leistung, elektrische-energie, hausinstallation-sicherungen
+- [x] Rückblicke, Intro, Quellen, Tutorregeln, Tests bei 360 px mit 5 Seeds, Echtzeit-Test, Größe der Komponenten
 <!-- tasks: pages (5 added): the other pages or screens, after the pattern -->
 - [ ] Update the content guide so that it describes the app as built (`app-content-matches`).
 - [ ] Run `npx --no -- lernapps check` until it passes.

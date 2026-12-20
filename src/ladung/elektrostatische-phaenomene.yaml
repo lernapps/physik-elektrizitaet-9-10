@@ -100,6 +100,15 @@ blocks:
             correct: false
             info: Dann würde der Schnipsel einfach herunterfallen. Er wird aber weggestoßen, weil gleichnamige Ladungen sich abstoßen.
         explanation: Bei der Berührung gleicht sich Ladung aus. Der Schnipsel wird negativ wie der Ballon, und gleichnamige Ladungen stoßen sich ab.
+      - type: ordering
+        id: blitz-ablauf
+        text: Bringe die Schritte bei einem Blitz in die richtige Reihenfolge.
+        items:
+          - In der Gewitterwolke trennen sich Ladungen.
+          - Zwischen Wolke und Erde wächst der Unterschied der Ladung.
+          - Die Luft hält die Ladungen nicht mehr getrennt, Elektronen springen.
+          - Die Ladungen gleichen sich aus, es blitzt.
+        explanation: Zuerst trennen sich Ladungen, dann baut sich ein Unterschied auf. Der Blitz gleicht ihn aus.
       - type: single-choice
         id: blitz
         text: Was geschieht bei einem Blitz?

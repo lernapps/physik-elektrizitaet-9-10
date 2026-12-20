@@ -56,8 +56,9 @@ export function pruefeAufgabe<T extends { richtig: A }, P, A>(
           expect(grund).toBeTruthy();
           // die Lösung steht nicht im Text, weder mit Komma noch mit Punkt (Zahlen ab zwei Stellen)
           if (typeof lsg === "number" && Math.abs(lsg) >= 10) {
-            expect(grund).not.toContain(String(lsg).replace(".", ","));
-            expect(grund).not.toContain(String(lsg));
+            // als eigene Zahl: „1000“ enthält nicht die Lösung „10“
+            for (const form of [String(lsg).replace(".", ","), String(lsg)])
+              expect(grund).not.toMatch(new RegExp(`(?<![\\d,.])${form.replace(/[.]/g, "\\.")}(?![\\d])`));
           }
         }
         for (const platz of m.template(props(art), "de").match(/\{(\w+)\}/g) ?? [])

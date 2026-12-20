@@ -119,6 +119,15 @@ blocks:
         hint: Stromstärke ist Ladung pro Zeit. Welche Zeit in Sekunden sind {{m}} Minuten?
         steps:
           - "{{m}} Minuten sind {{m}} · 60 s. Die Ladung ist $Q = I \\cdot t = {{I}}\\,\\text{A} \\cdot ({{m}} \\cdot 60)\\,\\text{s} = {{answer}}\\,\\text{C}$."
+      - type: ordering
+        id: einschalten-ablauf
+        text: Du schließt den Schalter einer Taschenlampe. Bringe die Schritte in die richtige Reihenfolge.
+        items:
+          - Der Stromkreis ist geschlossen.
+          - Alle Elektronen im Draht setzen sich gleichzeitig in Bewegung.
+          - Die Elektronen geben im Glühfaden Energie ab.
+          - Der Glühfaden glüht, die Lampe leuchtet.
+        explanation: Der Kreis wird geschlossen, dann wandern überall die Elektronen los. In der Lampe geben sie Energie ab, der Faden leuchtet.
       - type: single-choice
         id: lampe-sofort
         text: Die Elektronen sind im Draht sehr langsam. Warum leuchtet die Lampe nach dem Einschalten trotzdem sofort?

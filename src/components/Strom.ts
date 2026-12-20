@@ -186,3 +186,62 @@ export interface Punkt {
   u: number;
   i: number;
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// Haus: Steckdosen mit 230 V, Sicherung 16 A
+
+/** Die Netzspannung in V (Effektivwert) und der Nennstrom der Sicherung in A. */
+export const NETZ = 230;
+export const SICHERUNG = 16;
+/** Die Leistung in W, bei der 16 A fließen: 16 A · 230 V. */
+export const GRENZE_W = NETZ * SICHERUNG;
+/** Wie lange die Überlast in ms dauern muss, bis die Sicherung auslöst. Vereinfachung: eine feste Zeit. */
+export const UEBERLAST_MS = 2000;
+
+export interface Geraet {
+  name: string;
+  /** Leistung auf dem Typenschild in W. */
+  watt: number;
+}
+
+/** Die Geräte des Hauses mit ihrer Leistung auf dem Typenschild. */
+export const GERAETE: readonly Geraet[] = [
+  { name: "Leselampe", watt: 60 },
+  { name: "Fernseher", watt: 150 },
+  { name: "Computer", watt: 300 },
+  { name: "Kühlschrank", watt: 120 },
+  { name: "Mikrowelle", watt: 1200 },
+  { name: "Toaster", watt: 800 },
+  { name: "Staubsauger", watt: 1600 },
+  { name: "Haartrockner", watt: 1800 },
+  { name: "Bügeleisen", watt: 2200 },
+  { name: "Wasserkocher", watt: 2000 },
+  { name: "Heizlüfter", watt: 2000 },
+  { name: "Waschmaschine", watt: 2300 },
+];
+
+/** Die Stromstärke in A, die ein Gerät aus der Steckdose zieht: I = P : U. */
+export const geraetStrom = (watt: number): number => watt / NETZ;
+/** Die Gesamtstromstärke in A aller laufenden Geräte (alle parallel an 230 V). */
+export const gesamtStrom = (watts: readonly number[]): number => watts.reduce((s, w) => s + w, 0) / NETZ;
+/** Löst die Sicherung bei dieser Gesamtleistung auf? */
+export const loestAus = (watts: readonly number[]): boolean => gesamtStrom(watts) > SICHERUNG;
+
+/** Der Zustand der Leitung: wie lange schon Überlast herrscht, und ob die Sicherung ausgelöst hat. */
+export interface HausZustand {
+  ueberlast: number;
+  ausgeloest: boolean;
+}
+export const START: HausZustand = { ueberlast: 0, ausgeloest: false };
+
+/** Ein Zeitschritt von `dt` ms: bei mehr als 16 A wächst die Überlast in Echtzeit, sonst kühlt die Leitung ab. */
+export function hausSchritt(z: HausZustand, strom: number, dt: number): HausZustand {
+  if (z.ausgeloest) return z;
+  const ueber = strom > SICHERUNG ? z.ueberlast + dt : Math.max(0, z.ueberlast - 2 * dt);
+  return { ueberlast: Math.min(ueber, UEBERLAST_MS), ausgeloest: ueber >= UEBERLAST_MS };
+}
+
+/** Die Energie in kWh: Leistung in W, Zeit in h. */
+export const energieKwh = (watt: number, stunden: number): number => (watt / 1000) * stunden;
+/** Die Kosten in € bei einem Preis in € je kWh. */
+export const kosten = (kwh: number, preis: number): number => kwh * preis;

@@ -53,7 +53,7 @@ blocks:
           - type: text
             text: |
               Gleichnamige Ladungen stoßen sich ab (− und −, + und +). Ungleichnamige ziehen sich an (+ und −). Das gilt
-              für Körper als Ganze nach ihrer Ladung $q$, nicht für einzelne Zeichen.
+              für Körper als Ganze nach ihrer Ladung $q$.
       - type: definition
         term: Elementarladung
         explanation: Die kleinste Ladung, die ein Körper tragen kann. Ein Elektron trägt eine negative Elementarladung, $-1\,e$.
@@ -111,7 +111,7 @@ blocks:
           - text: 34 „+“ und 40 „−“
             correct: false
             info: Dann hätte der Pulli 6 „+“ abgegeben. Nur Elektronen wandern, die „+“ bleiben am Platz.
-        explanation: Beim Reiben wandern nur Elektronen. Wer 6 Elektronen abgibt, hat danach 6 „−“ weniger und die „+“ unverändert.
+        explanation: Nur Elektronen wandern. Die „+“ bleiben, es fehlen 6 „−“.
       - type: vue-component
         id: pulli-ladung
         component: LadungAufgabe
@@ -175,4 +175,4 @@ blocks:
           - text: Man kann das nicht sagen, ohne A und C selbst zu prüfen.
             correct: false
             info: Es gibt nur zwei Arten von Ladung. Aus den beiden Beobachtungen folgen die Vorzeichen von B und C.
-        explanation: Gleichnamige Ladungen stoßen sich ab, ungleichnamige ziehen sich an. Aus den zwei Beobachtungen folgen die Vorzeichen von B und C.
+        explanation: Aus den zwei Beobachtungen folgen die Vorzeichen von B und C.

@@ -1,0 +1,142 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Sicherungen im Haus
+description: "Erklären, wie Sicherungen und Kurzschlussschutz die Leitung in der Hausinstallation vor Überlastung schützen."
+competencies: [hausinstallation-sicherungen]
+blocks:
+  - type: section
+    id: einstieg
+    title: Wann löst die Sicherung aus?
+    blocks:
+      - type: text
+        text: |
+          Du steckst Wasserkocher, Toaster und Staubsauger in dieselbe Steckdosenleiste, und plötzlich ist es dunkel. Nach
+          dieser Seite erklärst du, warum, und sagst vorher, wann eine Sicherung auslöst.
+
+          Schalte im Bild die Geräte nacheinander ein. Beobachte das Amperemeter, die Hitze der Leitung und die Sicherung. Merke dir,
+          welches Gerät die Sicherung zum Auslösen bringt. Mit dem Knopf unten schaltest du sie wieder ein.
+      - type: vue-component
+        id: haus-sicherung
+        component: Haus
+        props:
+          name: Sechs Geräte an einer Leitung mit 16-A-Sicherung. Ein Amperemeter zeigt die Stromstärke, ein Balken die Hitze der Leitung.
+          geraete:
+            - { name: Fernseher, watt: 150, an: false, stunden: 0 }
+            - { name: Toaster, watt: 800, an: false, stunden: 0 }
+            - { name: Staubsauger, watt: 1600, an: false, stunden: 0 }
+            - { name: Wasserkocher, watt: 2000, an: false, stunden: 0 }
+            - { name: Heizlüfter, watt: 2000, an: false, stunden: 0 }
+            - { name: Leselampe, watt: 60, an: false, stunden: 0 }
+          stellbar: true
+          zeigen: [strom]
+        nojs: |
+          Sechs Geräte hängen parallel an einer Leitung mit einer 16-A-Sicherung an 230 V: Fernseher (150 W), Toaster (800 W),
+          Staubsauger (1600 W), Wasserkocher (2000 W), Heizlüfter (2000 W) und Leselampe (60 W). Zusammen dürfen sie nicht mehr
+          als 3680 W haben, also 16 A. Wasserkocher, Heizlüfter und Staubsauger gleichzeitig (5600 W, 24,3 A) bringen die
+          Sicherung nach zwei Sekunden zum Auslösen, und die Hitze der Leitung steigt bis zuletzt. Dann ist der Strom aus.
+  - type: section
+    id: erklaerung
+    title: Die Leitung schützen
+    blocks:
+      - type: text
+        text: |
+          Alle Geräte hängen **parallel** an derselben Leitung. Die Stromstärken addieren sich in der Leitung. Jede Leitung
+          hält nur eine bestimmte Stromstärke aus: Die Elektronen werden an den Atomrümpfen abgelenkt, und dabei erwärmt sich der
+          Draht (Wärmewirkung des Stroms). Bei zu viel Strom wird er so heiß, dass die Isolierung schmilzt und ein Brand entsteht.
+
+          Die **Sicherung** trennt die Leitung, bevor das passiert. Eine Sicherung von 16 A löst aus, wenn länger mehr als 16 A
+          fließen. Bei 230 V entspricht das $16\,\text{A} \cdot 230\,\text{V} = 3680\,\text{W}$. Im Bild löst sie nach zwei Sekunden
+          Überlast aus. In Wirklichkeit dauert es bei kleiner Überlast länger.
+      - type: text
+        text: |
+          **Kurzschluss:** Verbindet man die beiden Leiter ohne Gerät dazwischen, ist der Widerstand fast null. Nach
+          $I = U / R$ fließt ein sehr großer Strom. Die Sicherung löst dann sofort aus.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Eine Sicherung schützt die **Leitung** vor Überhitzung. Sie schützt **nicht den Menschen**: Schon viel weniger als 16 A
+              können lebensgefährlich sein. Davor schützen andere Einrichtungen, etwa der FI-Schutzschalter. Nach dem Auslösen: erst
+              Geräte ausschalten, dann die Sicherung einschalten.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: loest-aus
+        component: HausAufgabe
+        props:
+          art: ausloesen
+          frage: Alle Geräte der Liste laufen gleichzeitig an einer Steckdosenleiste. Die Leitung ist mit 16 A abgesichert. Löst die Sicherung aus?
+        examples:
+          accepted:
+            - { answer: 0, seed: 1 }
+          rejected:
+            - { answer: 1, seed: 1 }
+      - type: generated
+        id: hoechste-leistung
+        given:
+          i: { oneOf: [10, 13, 16, 20, 25, 32] }
+        task:
+          text: "Eine Leitung ist mit {{i}} A abgesichert. Wie viel Leistung dürfen die Geräte an ihr bei 230 V zusammen höchstens haben, in W?"
+        answer: { value: "i * 230", compare: { number: { format: integer, unit: W } } }
+        mistakes:
+          - value: "i"
+            message: Du hast nur die Stromstärke genommen. Die Leistung ist Spannung mal Stromstärke, P = U · I.
+          - value: "i * 100"
+            message: Mit der Netzspannung von 230 V rechnest du, nicht mit 100 V.
+        hint: P = U · I mit der Netzspannung.
+        steps:
+          - "$P = U \\cdot I = 230\\,\\text{V} \\cdot {{i}}\\,\\text{A} = {{answer}}\\,\\text{W}$."
+      - type: generated
+        id: restleistung
+        given:
+          p: { oneOf: [1000, 1200, 1500, 1800, 2000, 2300, 2500, 3000] }
+        task:
+          text: "An einer Leitung mit 16-A-Sicherung laufen schon Geräte mit zusammen {{p}} W an 230 V. Wie viel Leistung darf ein weiteres Gerät höchstens haben, ohne dass die Sicherung auslöst, in W?"
+        answer: { value: "3680 - p", compare: { number: { format: integer, unit: W } } }
+        mistakes:
+          - value: "16 - p"
+            message: Du hast Ampere und Watt vermischt. Rechne die 16 A zuerst in eine Leistung um, P = U · I.
+        hint: "Wie viel Leistung ist bei 16 A und 230 V insgesamt erlaubt? Davon geht ab, was schon läuft."
+        steps:
+          - "Erlaubt sind $230\\,\\text{V} \\cdot 16\\,\\text{A} = 3680\\,\\text{W}$. Davon laufen schon {{p}} W, also bleiben {{answer}} W."
+      - type: single-choice
+        id: schutz-mensch
+        text: Jemand fasst mit nassen Händen an eine blanke Leitung. Die 16-A-Sicherung löst nicht aus. Warum nicht?
+        options:
+          - text: Durch den Menschen fließen weniger als 16 A, und die Sicherung schützt nur die Leitung.
+            correct: true
+            info: Auch weniger als 16 A kann tödlich sein. Der Schutz des Menschen ist eine andere Einrichtung als die Sicherung.
+          - text: Die Sicherung ist defekt und hätte auslösen müssen.
+            correct: false
+            info: Sie arbeitet richtig. Sie ist für den Schutz der Leitung gebaut, nicht für den des Menschen.
+          - text: Die Sicherung löst bei einem Stromschlag nur nach einer Minute aus.
+            correct: false
+            info: Es kommt nicht auf die Zeit an. Der Strom durch den Menschen bleibt unter dem Auslösewert der Sicherung.
+          - text: Bei Menschen fließt kein Strom, denn der Körper ist ein Nichtleiter.
+            correct: false
+            info: Der Körper leitet, besonders mit nassen Händen. Deshalb sind Stromschläge gefährlich.
+        explanation: Eine Sicherung schützt die Leitung vor Überhitzung. Menschen schützen andere Einrichtungen wie der FI-Schutzschalter.
+      - type: single-choice
+        id: kurzschluss
+        text: Bei einem Kurzschluss löst die Sicherung sofort aus. Wie kommt das?
+        options:
+          - text: Der Widerstand ist fast null, also fließt nach I = U durch R ein sehr großer Strom.
+            correct: true
+            info: Der Strom steigt weit über 16 A, und die Leitung würde in kurzer Zeit heiß.
+          - text: Die Spannung steigt bei einem Kurzschluss stark an.
+            correct: false
+            info: Die Spannung bleibt bei 230 V. Es ist der Widerstand, der fast verschwindet.
+          - text: Der Widerstand ist sehr groß, also fließt gar kein Strom mehr.
+            correct: false
+            info: Das wäre eine Unterbrechung. Beim Kurzschluss fehlt der Widerstand, nicht die Verbindung.
+          - text: Der Kurzschluss erzeugt neue Elektronen, die den Strom erhöhen.
+            correct: false
+            info: Es entstehen keine neuen Elektronen. Die vorhandenen laufen mit großer Stromstärke.
+        explanation: Fast kein Widerstand bedeutet fast ungebremster Strom. Die Sicherung trennt die Leitung sofort.
+      - type: true-false
+        id: sicherung-menschenschutz
+        text: Eine 16-A-Sicherung schützt einen Menschen vor einem lebensgefährlichen Stromschlag.
+        answer: false
+        explanation: Sie schützt die Leitung vor Überhitzung. Auch viel weniger als 16 A durch den Körper kann tödlich sein.
