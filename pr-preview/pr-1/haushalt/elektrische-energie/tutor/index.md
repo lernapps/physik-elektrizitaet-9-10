@@ -59,7 +59,7 @@ Betriebszeit die Energie eines Geräts, gibst sie in Kilowattstunden an und rech
 Stelle im Bild mit den Reglern ein, wie viele Stunden pro Tag jedes Gerät läuft. Neben jedem Regler steht die Energie
 des Geräts in 30 Tagen. Welches Gerät braucht die meiste Energie, obwohl es nur kurz läuft, und welches wenig, obwohl es lange läuft?
 
-Interaktiv: Vier Geräte mit ihrer Leistung und ihrer Betriebszeit pro Tag: Leselampe 60 W, 4 h. Fernseher 150 W, 3 h. Kühlschrank 120 W, 8 h (höchstens 8 h einstellbar). Wasserkocher 2000 W, 0,5 h. In 30 Tagen sind das 60 · 4 + 150 · 3 + 120 · 8 + 2000 · 0,5 Wattstunden pro Tag mal 30, also etwa 82,5 kWh. Bei 0,35 € je kWh kostet das etwa 28,88 €.
+Interaktiv: Vier Geräte mit ihrer Leistung und ihrer Betriebszeit pro Tag: Leselampe 60 W, 4 h. Fernseher 150 W, 3 h. Kühlschrank 120 W, 8 h (höchstens 8 h einstellbar). Wasserkocher 2000 W, 0,5 h. In 30 Tagen sind das 60 · 4 + 150 · 3 + 120 · 8 + 2000 · 0,5 Wattstunden pro Tag mal 30, also 79,5 kWh. Bei 0,35 € je kWh kostet das etwa 27,83 €.
 
 ### Energie ist Leistung mal Zeit
 
@@ -290,7 +290,7 @@ Nr. | p | Lösung | F1
   - ✗ Die Leistung, mit der der Haushalt in einem Jahr Strom bezog. – Leistung wird in W oder kW gemessen, nicht in kWh.
   - ✗ Die Stromstärke, mit der der Haushalt das Netz belastet hat. – Die Stromstärke wird in A gemessen. Eine kWh ist Leistung mal Zeit.
   - ✓ Die Energie, die der Haushalt in einem Jahr umgewandelt hat. – Kilowattstunden sind eine Einheit der Energie, so wie Joule.
-  - ✗ Die Menge Strom, die im Haus verbraucht und nicht mehr da ist. – Strom wird nicht verbraucht. Elektronen laufen im Kreis weiter, die Energie wird umgewandelt.
+  - ✗ Die Menge Strom, die im Haus verbraucht und nicht mehr da ist. – Strom wird nicht verbraucht. Die Elektronen bleiben im Draht, die Energie wird umgewandelt.
 - Lösung: Die Energie, die der Haushalt in einem Jahr umgewandelt hat.
 - Erklärung: Eine kWh ist Energie, nämlich ein Kilowatt, eine Stunde lang.
 - Link: [../?via=tutor#kw-kwh](../?via=tutor#kw-kwh)

@@ -67,7 +67,7 @@ Interaktiv: Eine Messreihe mit Voltmeter und Amperemeter (Zeiger und Skala) und 
 
 Die Linie durch die Messpunkte heißt **Kennlinie**. Bei einem Metalldraht ist sie eine **Gerade durch den Ursprung**: Die
 Stromstärke ist proportional zur Spannung: doppelte Spannung, doppelte Stromstärke. Der Quotient aus Spannung und Stromstärke ist immer gleich, es
-ist der Widerstand. Das ist das **ohmsche Gesetz**. Kleine Stromstärken gibt man in Milliampere (mA) an: 1000 mA sind 1 A.
+ist der Widerstand. Das ist das **ohmsche Gesetz**, es gilt für einen Metalldraht bei gleicher Temperatur. Kleine Stromstärken gibt man in Milliampere (mA) an: 1000 mA sind 1 A.
 
 $R = \frac{U}{I} = \text{konstant}$
 

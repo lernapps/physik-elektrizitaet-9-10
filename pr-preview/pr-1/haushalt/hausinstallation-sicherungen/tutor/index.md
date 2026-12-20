@@ -65,14 +65,12 @@ Interaktiv: Sechs Geräte hängen parallel an einer Leitung mit einer 16-A-Siche
 ### Die Leitung schützen
 
 Alle Geräte hängen **parallel** an derselben Leitung. Die Stromstärken addieren sich in der Leitung. Jede Leitung
-hält nur eine bestimmte Stromstärke aus: Die Elektronen werden an den Atomrümpfen abgelenkt, und dabei erwärmt sich die
-Leitung (Wärmewirkung des Stroms). Bei zu viel Strom wird er so heiß, dass die Isolierung schmilzt und ein Brand entsteht.
+hält nur eine bestimmte Stromstärke aus: Im Bild lenken die Atomrümpfe die Elektronen ab, und dabei erwärmt sich die Leitung (Wärmewirkung des Stroms). Bei zu viel Strom wird er so heiß, dass die Isolierung schmilzt und ein Brand entsteht.
 
 Die **Sicherung** trennt die Leitung, bevor das passiert. Eine Sicherung von 16 A löst aus, wenn länger mehr als 16 A
-fließen. Bei 230 V entspricht das $16\,\text{A} \cdot 230\,\text{V} = 3680\,\text{W}$. Im Bild löst sie nach zwei Sekunden
-Überlast aus. In Wirklichkeit dauert es bei kleiner Überlast länger.
+fließen. Bei 230 V entspricht das $16\,\text{A} \cdot 230\,\text{V} = 3680\,\text{W}$. Im Bild löst sie nach zwei Sekunden Überlast aus. In Wirklichkeit löst sie bei kleiner Überlast erst nach Sekunden bis Minuten aus, bei einem Kurzschluss sofort.
 
-**Kurzschluss:** Verbindet man die beiden Drähte der Leitung ohne Gerät dazwischen, ist der Widerstand fast null. Nach
+**Kurzschluss:** Verbindet man die beiden Drähte der Leitung ohne Gerät dazwischen, ist der Widerstand sehr klein. Nach
 $I = U / R$ fließt ein sehr großer Strom. Die Sicherung löst dann sofort aus.
 
 **Merke: Merke**
@@ -85,15 +83,13 @@ Geräte ausschalten, dann die Sicherung einschalten.
 
 - Aufgabe `loest-aus` (unten)
 
-- Aufgabe `hoechste-leistung` (unten)
+- Aufgabe `kueche-leitung` (unten)
 
 - Aufgabe `restleistung` (unten)
 
 - Aufgabe `schutz-mensch` (unten)
 
 - Aufgabe `kurzschluss` (unten)
-
-- Aufgabe `sicherung-menschenschutz` (unten)
 
 ### Rückblick auf das ganze Thema
 
@@ -188,28 +184,18 @@ Nr. | angaben | Lösung | F1 | F2
 67 | Es laufen gleichzeitig: Waschmaschine (2300 W), Heizlüfter (2000 W), Leselampe (60 W). Netz 230 V. | Ja, die Stromstärke liegt über 16 A | Ja, die Summe der Watt ist größer als 16 | Nein, jedes Gerät einzeln braucht unter 16 A
 ```
 
-### Aufgabe hoechste-leistung
+### Aufgabe kueche-leitung
 
-- Aufgabe: „Eine Leitung ist mit {i} A abgesichert. Wie viel Leistung dürfen die Geräte an ihr bei 230 V zusammen höchstens haben, in W?“
-- Antwortformat: eine Zahl eintippen (W)
-- Tipp der App: „Die Formel für die Leistung steht auf der Seite davor.“
-- Lösungsweg:
-  - $P = U \cdot I = 230\,\text{V} \cdot {i}\,\text{A} = {answer}\,\text{W}$.
-- Typische Fehler und was die App sagt:
-  - F1: „Du hast nur die Stromstärke genommen. Die Leistung ist Spannung mal Stromstärke, P = U · I.“
-  - F2: „Mit der Netzspannung von 230 V rechnest du, nicht mit 100 V.“
-- Link zu Nummer n: `../?hoechste-leistung=n&via=tutor#hoechste-leistung`
-- Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
-
-```
-Nr. | i | Lösung | F1 | F2
-1 | 10 | 2300 W | 10 | 1000
-2 | 13 | 2990 W | 13 | 1300
-3 | 16 | 3680 W | 16 | 1600
-4 | 25 | 5750 W | 25 | 2500
-5 | 32 | 7360 W | 32 | 3200
-6 | 20 | 4600 W | 20 | 2000
-```
+- Aufgabe: In einer Küche laufen Toaster (800 W) und Mikrowelle (1200 W) an einer Leitung mit 16-A-Sicherung. Der Wasserkocher (2000 W) soll dazu. Was ist sinnvoll?
+- Antwortformat: eine Antwort wählen
+- Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
+  - ✓ Den Wasserkocher an einen anderen Stromkreis anschließen. – Zusammen wären es 4000 W, mehr als die 3680 W, die die Leitung verträgt. Ein zweiter Stromkreis hat eine eigene Leitung.
+  - ✗ Eine Sicherung mit 25 A einsetzen, dann löst nichts mehr aus. – Die Leitung ist nur für 16 A gebaut. Eine größere Sicherung löst nicht aus, aber die Leitung kann überhitzen.
+  - ✗ Eine Steckdosenleiste mit mehr Steckplätzen benutzen. – Mehr Steckplätze ändern nichts an der Leitung. Sie bekommt dieselbe Stromstärke zu tragen.
+  - ✗ Den Wasserkocher nur kurz einschalten, dann hält die Sicherung. – Auch kurze Überlast erwärmt die Leitung. Die Sicherung löst nach einer kurzen Zeit aus.
+- Lösung: Den Wasserkocher an einen anderen Stromkreis anschließen.
+- Erklärung: Die Leistung aller Geräte an einer Leitung darf zusammen höchstens 3680 W betragen. Mehr verteilt man auf zwei Stromkreise.
+- Link: [../?via=tutor#kueche-leitung](../?via=tutor#kueche-leitung)
 
 ### Aufgabe restleistung
 
@@ -260,11 +246,3 @@ Nr. | p | Lösung | F1
 - Lösung: Der Widerstand ist fast null, also fließt ein sehr großer Strom.
 - Erklärung: Fast kein Widerstand bedeutet fast ungebremster Strom. Die Sicherung trennt die Leitung sofort.
 - Link: [../?via=tutor#kurzschluss](../?via=tutor#kurzschluss)
-
-### Aufgabe sicherung-menschenschutz
-
-- Aufgabe: Eine 16-A-Sicherung schützt einen Menschen vor einem lebensgefährlichen Stromschlag.
-- Antwortformat: „Stimmt“ oder „Stimmt nicht“ wählen
-- Lösung: Die Aussage stimmt nicht.
-- Erklärung: Sie schützt die Leitung vor Überhitzung. Auch viel weniger als 16 A durch den Körper kann tödlich sein.
-- Link: [../?via=tutor#sicherung-menschenschutz](../?via=tutor#sicherung-menschenschutz)

@@ -79,8 +79,7 @@ $q = Z - N$
 
 **Merke: Merke**
 
-Wer Elektronen abgibt, wird positiv. Wer sie aufnimmt, wird negativ. Der Kern ändert sich dabei nicht. Auf der
-Seite davor steht ein „+“ für einen Atomrumpf: ein Atom ohne die Elektronen, die wandern können.
+Wer Elektronen abgibt, wird positiv. Wer sie aufnimmt, wird negativ. Der Kern ändert sich dabei nicht.
 
 ### Übung
 
@@ -163,7 +162,7 @@ Nr. | k | a | Lösung | F1 | F2
 - Lösungsweg:
   - Die Hülle hat jetzt {k} + {a} Elektronen, der Kern +{k} e. Zusammen: {k} − ({k} + {a}) = {answer} e.
 - Typische Fehler und was die App sagt:
-  - F1: „Prüfe das Vorzeichen. Welche Ladung hat ein Elektron, und was überwiegt jetzt?“
+  - F1: „Welche Ladung hat ein Elektron? Überwiegt sie jetzt in der Hülle oder im Kern?“
   - F2: „Das ist die Zahl der Elektronen in der Hülle, nicht die Ladung.“
 - Link zu Nummer n: `../?ion-aufnahme=n&via=tutor#ion-aufnahme`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.

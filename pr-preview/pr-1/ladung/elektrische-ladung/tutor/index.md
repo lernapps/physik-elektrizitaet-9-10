@@ -69,7 +69,7 @@ Es gibt zwei Arten von elektrischer Ladung: **positive** („+“) und **negativ
 
 $q = N_{+} - N_{-}$
 
-$N_{+}$ ist die Zahl der „+“, $N_{-}$ die der „−“. Gemessen wird $q$ in Elementarladungen **e**: Ein Körper mit
+$N_{+}$ ist die Zahl der „+“, $N_{-}$ die der „−“, jedes zählt $1\,e$. Gemessen wird $q$ in Elementarladungen **e**: Ein Körper mit
 drei „−“ mehr als „+“ hat $q = -3\,e$. In Coulomb (C) ist $e = 1{,}6 \cdot 10^{-19}\,\text{C}$.
 
 Beim Reiben wandern nur Elektronen. Der Ballon nimmt „−“ auf und ist danach **negativ geladen**. Dem Pulli fehlen
@@ -81,7 +81,7 @@ vereinfacht: Ballon und Pulli leiten schlecht, die übertragenen Elektronen blei
 Gleichnamige Ladungen stoßen sich ab (− und −, + und +). Ungleichnamige ziehen sich an (+ und −). Das gilt
 für Körper als Ganze nach ihrer Ladung $q$.
 
-- **Elementarladung**: Die kleinste Ladung eines Körpers. Ein Elektron trägt $-1\,e$. 1 nC (Nanocoulomb) sind $10^{-9}\,\text{C}$.
+- **Elementarladung**: Die kleinste frei vorkommende Ladung. Ein Elektron trägt $-1\,e$. 1 nC (Nanocoulomb) sind $10^{-9}\,\text{C}$.
 
 ### Zwei Paare geladener Kugeln
 

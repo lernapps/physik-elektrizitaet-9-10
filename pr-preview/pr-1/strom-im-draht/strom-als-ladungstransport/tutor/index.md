@@ -61,7 +61,7 @@ seine frei beweglichen Elektronen. Er bleibt am Platz. Ein Kreis mit „−“ i
 und sieh zu, was die Elektronen tun. Der gestrichelte Strich zählt, wie viele an ihm vorbeikommen. Schalte danach auf
 **Wechselstrom** um und vergleiche.
 
-Interaktiv: Ein Stück Draht, stark vergrößert. Die Atomrümpfe („+“ in Quadraten) bleiben am Platz. Die Elektronen („−“ in Kreisen) wandern bei Gleichstrom zum Pluspol, also nach rechts, und stoßen dabei an die Atomrümpfe. Bei Wechselstrom pendeln sie hin und her und kommen nicht voran. Mehr Spannung heißt: Sie wandern schneller. Unter dem Bild stehen die beiden Richtungen: Elektronen von − nach +, technische Stromrichtung von + nach −.
+Interaktiv: Ein Stück Draht, stark vergrößert. Die Atomrümpfe („+“ in Quadraten) bleiben am Platz. Die Elektronen („−“ in Kreisen) wandern bei Gleichstrom zum Pluspol, also nach rechts, und werden dabei im Bild von den Atomrümpfen abgelenkt. Bei Wechselstrom pendeln sie hin und her und kommen nicht voran. Mehr Spannung heißt: Sie wandern schneller. Unter dem Bild stehen die beiden Richtungen: Elektronen von − nach +, technische Stromrichtung von + nach −.
 
 ### Elektronen wandern, Rümpfe bleiben
 
@@ -74,7 +74,7 @@ $I = \frac{Q}{t}$
 
 Die Ladung $Q$ messen wir in Coulomb (C), $1\,\text{C} = 1\,\text{A} \cdot 1\,\text{s}$. Die Elektronen sind
 dabei **langsam**, oft nur Bruchteile eines Millimeters pro Sekunde. Die Lampe leuchtet trotzdem sofort. Der Draht
-ist voll von Elektronen. Schaltest du ein, setzen sich alle gleichzeitig in Bewegung. Bei gleicher Stromstärke gehen in jeder Sekunde an jeder Stelle gleich viele Elektronen vorbei. In einem dünneren Draht müssen sie dafür schneller sein.
+ist voll von Elektronen. Schaltest du ein, setzen sich alle fast gleichzeitig in Bewegung. Bei gleicher Stromstärke gehen in jeder Sekunde an jeder Stelle gleich viele Elektronen vorbei. In einem dünneren Draht müssen sie dafür schneller sein.
 
 **Merke: Merke**
 
@@ -82,8 +82,7 @@ ist voll von Elektronen. Schaltest du ein, setzen sich alle gleichzeitig in Bewe
 man festgelegt, bevor man die Elektronen kannte: Sie zeigt von + nach −, also entgegengesetzt.
 
 **Wechselstrom:** Die Steckdose wechselt die Pole im Takt. Die Elektronen pendeln dann nur um ihren Platz herum.
-Sie übertragen trotzdem Energie, so wie du durch Hin- und Herschieben eines Seils Energie überträgst, ohne dass
-sich das Seil von der Stelle bewegt. Im Bild dauert ein Pendeln zwei Sekunden.
+Sie übertragen trotzdem Energie, weil sie unter Spannung hin und her laufen und dabei abgelenkt werden. Im Bild dauert ein Pendeln zwei Sekunden, an der Steckdose ein Fünfzigstel davon.
 
 **Grenze des Bildes:** Elektronen sind keine kleinen Kugeln, die an Atomrümpfe stoßen. Das Bild erklärt aber gut,
 warum ein Draht den Strom hemmt: Die Elektronen kommen nicht ungehindert durch, sie werden immer wieder abgelenkt.

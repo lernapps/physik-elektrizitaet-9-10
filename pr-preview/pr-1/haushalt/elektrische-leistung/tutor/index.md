@@ -75,7 +75,7 @@ den ein Gerät zieht: $I = P : U$. Ein Toaster mit 800 W an 230 V zieht $800 : 2
 **Merke: Merke**
 
 **230 V sind ein Effektivwert.** Die Steckdose liefert Wechselspannung, die ständig zwischen einem positiven und einem
-negativen Höchstwert schwingt. Der Effektivwert ist die Gleichspannung, die im Gerät dieselbe Leistung ergäbe. Der
+negativen Höchstwert schwingt. Der Effektivwert ist die Gleichspannung, die an einem Heizdraht dieselbe Leistung ergäbe. Der
 Höchstwert der Spannung ist mit etwa 325 V größer.
 
 ### Übung
@@ -300,7 +300,7 @@ Nr. | p | Lösung | F1 | F2
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
   - ✓ Der Effektivwert, also die Gleichspannung mit gleicher Leistung. – Der Höchstwert der Wechselspannung ist größer, etwa 325 V. Für die Leistung zählt der Effektivwert.
-  - ✗ Der höchste Wert, den die Spannung bei jeder Schwingung erreicht. – Der Höchstwert liegt bei etwa 325 V. 230 V ist der Effektivwert.
+  - ✗ Der höchste Wert, den die Spannung bei jeder Schwingung erreicht. – Der Höchstwert liegt bei etwa 325 V, nicht bei 230 V.
   - ✗ Der Mittelwert über eine Schwingung, positiv und negativ gemeinsam. – Der Mittelwert der Spannung ist null, weil sie positiv und negativ gleich oft ist. Der Effektivwert ist etwas anderes.
   - ✗ Die Spannung, die gerade anliegt, sie bleibt immer gleich. – Bei Wechselspannung ändert sich der Wert ständig. 230 V ist ein Kennwert dafür.
 - Lösung: Der Effektivwert, also die Gleichspannung mit gleicher Leistung.

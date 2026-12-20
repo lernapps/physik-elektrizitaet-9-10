@@ -57,11 +57,10 @@ Ein Draht hemmt den Strom. Wie stark, hängt vom Draht ab. Nach dieser Seite sag
 Widerstand ändert, wenn man den Draht länger, dicker oder aus einem anderen Stoff macht.
 
 In der Lupe ist ein Quadrat mit „+“ ein Atomrumpf (bleibt am Platz) und ein Kreis mit „−“ ein Elektron. Die Lupe ist
-an 3 V angeschlossen. Ändere den **Querschnitt**, also die Dicke des Drahtes: Achte auf die Zahl der Zeilen und auf das
-Tempo der Elektronen. Ändere dann die **Länge**: Das Bild zeigt immer dasselbe Stück, nur die Werte unter dem Bild
+an 3 V angeschlossen. Ändere den **Querschnitt**, also die Dicke des Drahtes: Es laufen mehr Elektronen nebeneinander, ihr Tempo bleibt gleich, und die Stromstärke wächst. Ändere dann die **Länge**: Das Bild zeigt immer dasselbe Stück, nur die Werte unter dem Bild
 ändern sich. Der Draht ist aus Konstantan, einer Mischung aus Metallen (Legierung), die den Strom schlecht leitet.
 
-Interaktiv: Ein Stück Konstantan-Draht, stark vergrößert, bei 3 V. Bei 2 m Länge und 0,2 mm² Querschnitt ist der Widerstand 5 Ω, es fließen 0,6 A. Halbe Dicke (0,1 mm²) heißt doppelter Widerstand, 10 Ω, und die Stromstärke halbiert sich. Doppelte Länge (4 m) heißt ebenfalls doppelter Widerstand. Im dünneren Draht gibt es weniger Zeilen von Atomrümpfen, die Elektronen laufen schneller.
+Interaktiv: Ein Stück Konstantan-Draht, stark vergrößert, bei 3 V. Bei 2 m Länge und 0,2 mm² Querschnitt ist der Widerstand 5 Ω, es fließen 0,6 A. Halbe Dicke (0,1 mm²) heißt doppelter Widerstand, 10 Ω, und die Stromstärke halbiert sich. Doppelte Länge (4 m) heißt ebenfalls doppelter Widerstand. Bei dünnerem Draht gibt es weniger Zeilen nebeneinander, die Elektronen laufen im Bild gleich schnell, aber es fließt weniger Strom.
 
 ### Länge, Querschnitt und Material
 
@@ -84,8 +83,7 @@ Spezifischer Widerstand einiger Metalle bei Zimmertemperatur:
 **Merke: Merke**
 
 Länge und Querschnitt wirken **entgegengesetzt**: Mehr Länge, mehr Widerstand. Mehr Querschnitt, weniger Widerstand.
-Das Bild mit den Atomrümpfen erklärt das, hat aber eine Grenze: Elektronen stoßen nicht wie Kugeln an. Der Widerstand
-kommt aus ihrer Wechselwirkung mit den Atomrümpfen.
+Das Bild mit den Atomrümpfen erklärt das, hat aber eine Grenze: Elektronen stoßen nicht wie Kugeln an. Der Widerstand kommt daher, dass die Atomrümpfe die Elektronen ablenken (ein Bild mit Grenze).
 
 Dieselbe Sache siehst du an der **Messreihe**: Stelle Länge und Querschnitt ein und nimm Messpunkte auf. Der Widerstand
 ist der Quotient aus Spannung und Stromstärke.
@@ -120,73 +118,73 @@ Interaktiv: Eine Messreihe an einem Draht. Du stellst die Spannung ein, liest si
 
 ```
 Nr. | angaben | Lösung | F3 | F4
-1 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 12 Ω. Draht 2: 0,5 m lang, 0,4 mm² Querschnitt. | 3 Ω | 6 Ω | 12 Ω
-2 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 12 Ω. Draht 2: 2 m lang, 0,4 mm² Querschnitt. | 6 Ω | 12 Ω | 24 Ω
-3 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 12 Ω. Draht 2: 3 m lang, 0,4 mm² Querschnitt. | 18 Ω | 36 Ω | 72 Ω
-4 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 2 m lang, 0,4 mm² Querschnitt. | 8 Ω | 16 Ω | 32 Ω
-5 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 20 Ω. Draht 2: 2 m lang, 0,1 mm² Querschnitt. | 80 Ω | 40 Ω | 20 Ω
-6 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 12 Ω. Draht 2: 4 m lang, 0,1 mm² Querschnitt. | 48 Ω | 24 Ω | 12 Ω
-7 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 2 m lang, 0,1 mm² Querschnitt. | 8 Ω | 4 Ω | 2 Ω
-8 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 1 m lang, 0,1 mm² Querschnitt. | 4 Ω | 2 Ω | 1 Ω
-9 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 1 m lang, 0,1 mm² Querschnitt. | 16 Ω | 8 Ω | 4 Ω
-10 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 1 m lang, 0,4 mm² Querschnitt. | 2 Ω | 4 Ω | 8 Ω
-11 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 2 m lang, 0,1 mm² Querschnitt. | 16 Ω | 8 Ω | 4 Ω
-12 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 4 m lang, 0,1 mm² Querschnitt. | 32 Ω | 16 Ω | 8 Ω
-13 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 0,5 m lang, 0,4 mm² Querschnitt. | 4 Ω | 8 Ω | 16 Ω
-14 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 1 m lang, 0,1 mm² Querschnitt. | 8 Ω | 4 Ω | 2 Ω
-15 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 20 Ω. Draht 2: 4 m lang, 0,4 mm² Querschnitt. | 20 Ω | 40 Ω | 80 Ω
-16 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 6 m lang, 0,1 mm² Querschnitt. | 96 Ω | 48 Ω | 24 Ω
-17 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 12 Ω. Draht 2: 2 m lang, 0,1 mm² Querschnitt. | 48 Ω | 24 Ω | 12 Ω
-18 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 20 Ω. Draht 2: 1 m lang, 0,1 mm² Querschnitt. | 20 Ω | 10 Ω | 5 Ω
-19 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 1 m lang, 0,1 mm² Querschnitt. | 16 Ω | 8 Ω | 4 Ω
-20 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 12 Ω. Draht 2: 6 m lang, 0,4 mm² Querschnitt. | 18 Ω | 36 Ω | 72 Ω
-21 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 4 m lang, 0,1 mm² Querschnitt. | 16 Ω | 8 Ω | 4 Ω
-22 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 1 m lang, 0,4 mm² Querschnitt. | 4 Ω | 8 Ω | 16 Ω
-23 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 12 Ω. Draht 2: 1 m lang, 0,1 mm² Querschnitt. | 24 Ω | 12 Ω | 6 Ω
-24 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 20 Ω. Draht 2: 6 m lang, 0,4 mm² Querschnitt. | 30 Ω | 60 Ω | 120 Ω
-25 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 0,5 m lang, 0,4 mm² Querschnitt. | 2 Ω | 4 Ω | 8 Ω
-26 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 6 m lang, 0,4 mm² Querschnitt. | 12 Ω | 24 Ω | 48 Ω
-27 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 2 m lang, 0,1 mm² Querschnitt. | 32 Ω | 16 Ω | 8 Ω
-28 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 3 m lang, 0,1 mm² Querschnitt. | 96 Ω | 48 Ω | 24 Ω
-29 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 6 m lang, 0,1 mm² Querschnitt. | 48 Ω | 24 Ω | 12 Ω
-30 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 20 Ω. Draht 2: 2 m lang, 0,1 mm² Querschnitt. | 40 Ω | 20 Ω | 10 Ω
-31 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 20 Ω. Draht 2: 3 m lang, 0,1 mm² Querschnitt. | 120 Ω | 60 Ω | 30 Ω
-32 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 1 m lang, 0,1 mm² Querschnitt. | 8 Ω | 4 Ω | 2 Ω
-33 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 3 m lang, 0,1 mm² Querschnitt. | 48 Ω | 24 Ω | 12 Ω
-34 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 4 m lang, 0,4 mm² Querschnitt. | 8 Ω | 16 Ω | 32 Ω
-35 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 12 Ω. Draht 2: 6 m lang, 0,1 mm² Querschnitt. | 72 Ω | 36 Ω | 18 Ω
-36 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 0,5 m lang, 0,1 mm² Querschnitt. | 4 Ω | 2 Ω | 1 Ω
-37 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 6 m lang, 0,4 mm² Querschnitt. | 6 Ω | 12 Ω | 24 Ω
-38 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 12 Ω. Draht 2: 3 m lang, 0,1 mm² Querschnitt. | 72 Ω | 36 Ω | 18 Ω
-39 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 1 m lang, 0,4 mm² Querschnitt. | 1 Ω | 2 Ω | 4 Ω
-40 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 0,5 m lang, 0,4 mm² Querschnitt. | 1 Ω | 2 Ω | 4 Ω
-41 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 4 m lang, 0,4 mm² Querschnitt. | 16 Ω | 32 Ω | 64 Ω
-42 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 2 m lang, 0,1 mm² Querschnitt. | 16 Ω | 8 Ω | 4 Ω
-43 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 2 m lang, 0,1 mm² Querschnitt. | 32 Ω | 16 Ω | 8 Ω
-44 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 12 Ω. Draht 2: 1 m lang, 0,4 mm² Querschnitt. | 3 Ω | 6 Ω | 12 Ω
-45 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 2 m lang, 0,4 mm² Querschnitt. | 8 Ω | 16 Ω | 32 Ω
-46 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 1 m lang, 0,4 mm² Querschnitt. | 8 Ω | 16 Ω | 32 Ω
-47 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 6 m lang, 0,1 mm² Querschnitt. | 24 Ω | 12 Ω | 6 Ω
-48 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 12 Ω. Draht 2: 0,5 m lang, 0,1 mm² Querschnitt. | 12 Ω | 6 Ω | 3 Ω
-49 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 3 m lang, 0,4 mm² Querschnitt. | 24 Ω | 48 Ω | 96 Ω
-50 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 20 Ω. Draht 2: 0,5 m lang, 0,4 mm² Querschnitt. | 5 Ω | 10 Ω | 20 Ω
-51 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 20 Ω. Draht 2: 1 m lang, 0,4 mm² Querschnitt. | 5 Ω | 10 Ω | 20 Ω
-52 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 1 m lang, 0,4 mm² Querschnitt. | 4 Ω | 8 Ω | 16 Ω
-53 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 3 m lang, 0,1 mm² Querschnitt. | 24 Ω | 12 Ω | 6 Ω
-54 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 1 m lang, 0,4 mm² Querschnitt. | 2 Ω | 4 Ω | 8 Ω
-55 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 0,5 m lang, 0,1 mm² Querschnitt. | 16 Ω | 8 Ω | 4 Ω
-56 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 20 Ω. Draht 2: 1 m lang, 0,4 mm² Querschnitt. | 10 Ω | 20 Ω | 40 Ω
-57 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 20 Ω. Draht 2: 2 m lang, 0,4 mm² Querschnitt. | 10 Ω | 20 Ω | 40 Ω
-58 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 20 Ω. Draht 2: 0,5 m lang, 0,1 mm² Querschnitt. | 20 Ω | 10 Ω | 5 Ω
-59 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 6 m lang, 0,4 mm² Querschnitt. | 24 Ω | 48 Ω | 96 Ω
-60 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 20 Ω. Draht 2: 2 m lang, 0,4 mm² Querschnitt. | 20 Ω | 40 Ω | 80 Ω
-61 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 1 m lang, 0,1 mm² Querschnitt. | 32 Ω | 16 Ω | 8 Ω
-62 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 12 Ω. Draht 2: 2 m lang, 0,4 mm² Querschnitt. | 12 Ω | 24 Ω | 48 Ω
-63 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 2 m lang, 0,4 mm² Querschnitt. | 4 Ω | 8 Ω | 16 Ω
-64 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 20 Ω. Draht 2: 6 m lang, 0,1 mm² Querschnitt. | 120 Ω | 60 Ω | 30 Ω
-65 | Beide Drähte sind aus Konstantan. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 0,5 m lang, 0,1 mm² Querschnitt. | 8 Ω | 4 Ω | 2 Ω
-66 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 2 m lang, 0,4 mm² Querschnitt. | 2 Ω | 4 Ω | 8 Ω
-67 | Beide Drähte sind aus Konstantan. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 4 m lang, 0,1 mm² Querschnitt. | 64 Ω | 32 Ω | 16 Ω
+1 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 12 Ω. Draht 2: 0,5 m lang, 0,4 mm² Querschnitt. | 3 Ω | 6 Ω | 12 Ω
+2 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 12 Ω. Draht 2: 2 m lang, 0,4 mm² Querschnitt. | 6 Ω | 12 Ω | 24 Ω
+3 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 12 Ω. Draht 2: 3 m lang, 0,4 mm² Querschnitt. | 18 Ω | 36 Ω | 72 Ω
+4 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 2 m lang, 0,4 mm² Querschnitt. | 8 Ω | 16 Ω | 32 Ω
+5 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 20 Ω. Draht 2: 2 m lang, 0,1 mm² Querschnitt. | 80 Ω | 40 Ω | 20 Ω
+6 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 12 Ω. Draht 2: 4 m lang, 0,1 mm² Querschnitt. | 48 Ω | 24 Ω | 12 Ω
+7 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 2 m lang, 0,1 mm² Querschnitt. | 8 Ω | 4 Ω | 2 Ω
+8 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 1 m lang, 0,1 mm² Querschnitt. | 4 Ω | 2 Ω | 1 Ω
+9 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 1 m lang, 0,1 mm² Querschnitt. | 16 Ω | 8 Ω | 4 Ω
+10 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 1 m lang, 0,4 mm² Querschnitt. | 2 Ω | 4 Ω | 8 Ω
+11 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 2 m lang, 0,1 mm² Querschnitt. | 16 Ω | 8 Ω | 4 Ω
+12 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 4 m lang, 0,1 mm² Querschnitt. | 32 Ω | 16 Ω | 8 Ω
+13 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 0,5 m lang, 0,4 mm² Querschnitt. | 4 Ω | 8 Ω | 16 Ω
+14 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 1 m lang, 0,1 mm² Querschnitt. | 8 Ω | 4 Ω | 2 Ω
+15 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 20 Ω. Draht 2: 4 m lang, 0,4 mm² Querschnitt. | 20 Ω | 40 Ω | 80 Ω
+16 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 6 m lang, 0,1 mm² Querschnitt. | 96 Ω | 48 Ω | 24 Ω
+17 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 12 Ω. Draht 2: 2 m lang, 0,1 mm² Querschnitt. | 48 Ω | 24 Ω | 12 Ω
+18 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 20 Ω. Draht 2: 1 m lang, 0,1 mm² Querschnitt. | 20 Ω | 10 Ω | 5 Ω
+19 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 1 m lang, 0,1 mm² Querschnitt. | 16 Ω | 8 Ω | 4 Ω
+20 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 12 Ω. Draht 2: 6 m lang, 0,4 mm² Querschnitt. | 18 Ω | 36 Ω | 72 Ω
+21 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 4 m lang, 0,1 mm² Querschnitt. | 16 Ω | 8 Ω | 4 Ω
+22 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 1 m lang, 0,4 mm² Querschnitt. | 4 Ω | 8 Ω | 16 Ω
+23 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 12 Ω. Draht 2: 1 m lang, 0,1 mm² Querschnitt. | 24 Ω | 12 Ω | 6 Ω
+24 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 20 Ω. Draht 2: 6 m lang, 0,4 mm² Querschnitt. | 30 Ω | 60 Ω | 120 Ω
+25 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 0,5 m lang, 0,4 mm² Querschnitt. | 2 Ω | 4 Ω | 8 Ω
+26 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 6 m lang, 0,4 mm² Querschnitt. | 12 Ω | 24 Ω | 48 Ω
+27 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 2 m lang, 0,1 mm² Querschnitt. | 32 Ω | 16 Ω | 8 Ω
+28 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 3 m lang, 0,1 mm² Querschnitt. | 96 Ω | 48 Ω | 24 Ω
+29 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 6 m lang, 0,1 mm² Querschnitt. | 48 Ω | 24 Ω | 12 Ω
+30 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 20 Ω. Draht 2: 2 m lang, 0,1 mm² Querschnitt. | 40 Ω | 20 Ω | 10 Ω
+31 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 20 Ω. Draht 2: 3 m lang, 0,1 mm² Querschnitt. | 120 Ω | 60 Ω | 30 Ω
+32 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 1 m lang, 0,1 mm² Querschnitt. | 8 Ω | 4 Ω | 2 Ω
+33 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 3 m lang, 0,1 mm² Querschnitt. | 48 Ω | 24 Ω | 12 Ω
+34 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 4 m lang, 0,4 mm² Querschnitt. | 8 Ω | 16 Ω | 32 Ω
+35 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 12 Ω. Draht 2: 6 m lang, 0,1 mm² Querschnitt. | 72 Ω | 36 Ω | 18 Ω
+36 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 0,5 m lang, 0,1 mm² Querschnitt. | 4 Ω | 2 Ω | 1 Ω
+37 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 6 m lang, 0,4 mm² Querschnitt. | 6 Ω | 12 Ω | 24 Ω
+38 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 12 Ω. Draht 2: 3 m lang, 0,1 mm² Querschnitt. | 72 Ω | 36 Ω | 18 Ω
+39 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 1 m lang, 0,4 mm² Querschnitt. | 1 Ω | 2 Ω | 4 Ω
+40 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 0,5 m lang, 0,4 mm² Querschnitt. | 1 Ω | 2 Ω | 4 Ω
+41 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 4 m lang, 0,4 mm² Querschnitt. | 16 Ω | 32 Ω | 64 Ω
+42 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 2 m lang, 0,1 mm² Querschnitt. | 16 Ω | 8 Ω | 4 Ω
+43 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 2 m lang, 0,1 mm² Querschnitt. | 32 Ω | 16 Ω | 8 Ω
+44 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 12 Ω. Draht 2: 1 m lang, 0,4 mm² Querschnitt. | 3 Ω | 6 Ω | 12 Ω
+45 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 2 m lang, 0,4 mm² Querschnitt. | 8 Ω | 16 Ω | 32 Ω
+46 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 1 m lang, 0,4 mm² Querschnitt. | 8 Ω | 16 Ω | 32 Ω
+47 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 6 m lang, 0,1 mm² Querschnitt. | 24 Ω | 12 Ω | 6 Ω
+48 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 12 Ω. Draht 2: 0,5 m lang, 0,1 mm² Querschnitt. | 12 Ω | 6 Ω | 3 Ω
+49 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 3 m lang, 0,4 mm² Querschnitt. | 24 Ω | 48 Ω | 96 Ω
+50 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 20 Ω. Draht 2: 0,5 m lang, 0,4 mm² Querschnitt. | 5 Ω | 10 Ω | 20 Ω
+51 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 20 Ω. Draht 2: 1 m lang, 0,4 mm² Querschnitt. | 5 Ω | 10 Ω | 20 Ω
+52 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 1 m lang, 0,4 mm² Querschnitt. | 4 Ω | 8 Ω | 16 Ω
+53 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 3 m lang, 0,1 mm² Querschnitt. | 24 Ω | 12 Ω | 6 Ω
+54 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 1 m lang, 0,4 mm² Querschnitt. | 2 Ω | 4 Ω | 8 Ω
+55 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 0,5 m lang, 0,1 mm² Querschnitt. | 16 Ω | 8 Ω | 4 Ω
+56 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 20 Ω. Draht 2: 1 m lang, 0,4 mm² Querschnitt. | 10 Ω | 20 Ω | 40 Ω
+57 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 20 Ω. Draht 2: 2 m lang, 0,4 mm² Querschnitt. | 10 Ω | 20 Ω | 40 Ω
+58 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 20 Ω. Draht 2: 0,5 m lang, 0,1 mm² Querschnitt. | 20 Ω | 10 Ω | 5 Ω
+59 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 6 m lang, 0,4 mm² Querschnitt. | 24 Ω | 48 Ω | 96 Ω
+60 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 20 Ω. Draht 2: 2 m lang, 0,4 mm² Querschnitt. | 20 Ω | 40 Ω | 80 Ω
+61 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 1 m lang, 0,1 mm² Querschnitt. | 32 Ω | 16 Ω | 8 Ω
+62 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 12 Ω. Draht 2: 2 m lang, 0,4 mm² Querschnitt. | 12 Ω | 24 Ω | 48 Ω
+63 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 2 m lang, 0,4 mm² Querschnitt. | 4 Ω | 8 Ω | 16 Ω
+64 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 20 Ω. Draht 2: 6 m lang, 0,1 mm² Querschnitt. | 120 Ω | 60 Ω | 30 Ω
+65 | Beide Drähte sind aus demselben Material. Draht 1: 1 m lang, 0,2 mm² Querschnitt, 8 Ω. Draht 2: 0,5 m lang, 0,1 mm² Querschnitt. | 8 Ω | 4 Ω | 2 Ω
+66 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 4 Ω. Draht 2: 2 m lang, 0,4 mm² Querschnitt. | 2 Ω | 4 Ω | 8 Ω
+67 | Beide Drähte sind aus demselben Material. Draht 1: 2 m lang, 0,2 mm² Querschnitt, 16 Ω. Draht 2: 4 m lang, 0,1 mm² Querschnitt. | 64 Ω | 32 Ω | 16 Ω
 ```
 
 ### Aufgabe widerstand-berechnen

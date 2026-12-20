@@ -68,7 +68,7 @@ Interaktiv: Derselbe Ballon, jetzt nah am Schnipsel. Die „−“ des Schnipsel
 **Influenz:** In einem neutralen Körper können sich Elektronen ein Stück bewegen. Ein negativer Ballon stößt sie ab:
 Sie sammeln sich auf der Seite, die vom Ballon wegzeigt. Auf der Seite zum Ballon bleiben die „+“ allein. Die „+“ sind
 nah, die „−“ weit weg. Die Anziehung der nahen Ladung ist stärker als die Abstoßung der fernen. Der Schnipsel wird
-angezogen, obwohl er als Ganzes neutral ist. Ein positiver Körper zieht die Elektronen dagegen heran.
+angezogen, obwohl er als Ganzes neutral ist. Ein positiver Körper zieht die Elektronen dagegen heran. Im Papier bleiben die Elektronen bei ihren Atomen und verschieben sich nur ein winziges Stück, in Metall wandern sie weit. Das Bild zeichnet es vereinfacht.
 
 **Ladungsausgleich:** Berühren sich zwei Metallkugeln gleicher Größe, fließen Elektronen, bis beide gleich geladen
 sind. Die Gesamtladung bleibt, sie teilt sich auf.
@@ -282,7 +282,7 @@ Nr. | angaben | Lösung | F1 | F2
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
   - ✓ Elektronen springen durch die Luft und gleichen die Ladungen aus. – Zwischen Wolke und Erde hat sich ein Unterschied der Ladung aufgebaut. Der Blitz gleicht ihn aus.
   - ✗ Die Wolke erzeugt beim Blitz neue Ladung aus der Luft ringsum. – Es entsteht keine neue Ladung. Vorhandene Ladungen wandern.
-  - ✗ Positive Ladungen fallen aus der Wolke zur Erde und gleichen aus. – Wandern können nur Elektronen. Der Ladungsausgleich geschieht mit ihnen.
+  - ✗ Positive Ladungen fallen aus der Wolke zur Erde und gleichen aus. – Im Metall wandern nur Elektronen, und auch im Blitz sind es vor allem Elektronen. Es fällt nichts Positives herunter.
   - ✗ Die Wolke wird durch den Blitz erst richtig elektrisch aufgeladen. – Aufgeladen wurde sie vorher durch die Bewegung in der Wolke. Der Blitz entlädt sie.
 - Lösung: Elektronen springen durch die Luft und gleichen die Ladungen aus.
 - Erklärung: Ein Blitz ist ein Ladungsausgleich über eine große Strecke, wie der Funke an der Türklinke im Kleinen.
