@@ -33,6 +33,7 @@ Lernende der Klassen 9 bis 10 erklären Strom als Transport von Elektronen: Sie 
 - Keine eigenen Farben: Form, Strich, Beschriftung. Kein Punktestand, kein Zeitdruck.
 - Keine Selbsteinschätzung in der ersten Version (optional). (guess)
 - Quellen: Karte `map/physik.yaml` und eigene Rechnung; keine Fremdtexte, keine Fremdbilder.
+- Kein `scope` in `src/app.yaml`: die App hat keine `open-task` und folgt keinem eigenen Material; der Tutor braucht ihn nicht. (guess)
 
 ## Notes
 
@@ -168,12 +169,12 @@ page, which a link. -->
 
 - [x] Load skill `lernapps-cli`. Create the app as its section "Create" says:
       `npx --no -- lernapps create --archetype explainer`.
-- [ ] Fill the content guide `.agents/skills/app-content/SKILL.md` from "Notes" and "Content method": every heading,
+- [x] Fill the content guide `.agents/skills/app-content/SKILL.md` from "Notes" and "Content method": every heading,
       no "FILL IN" left. Commit it before any content.
-- [ ] Load skill `lernapps-explainer`.
-- [ ] Load skill `lernapps-content-questions`. Read whole, with your file tool, each reference that "Read when" of
+- [x] Load skill `lernapps-explainer`.
+- [x] Load skill `lernapps-content-questions`. Read whole, with your file tool, each reference that "Read when" of
       skill `lernapps-explainer` names for this app's content.
-- [ ] Decide whether the app needs `scope`, as "`scope`" in
+- [x] Decide whether the app needs `scope`, as "`scope`" in
       `.agents/skills/lernapps-explainer/references/structure.md` says. Write the choice under "Key decisions".
 - [ ] Strom.ts (Kern, Zufall, Echtzeit), Ladungsbuehne, LadungAufgabe mit Test und naivem Löser, Seite ladung/elektrische-ladung
 <!-- tasks: pattern (1 added): the one page or screen that is the pattern for the others -->
