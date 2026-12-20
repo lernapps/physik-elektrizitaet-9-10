@@ -125,6 +125,23 @@ blocks:
           rejected:
             - { answer: 4, seed: 1 }
             - { answer: -6, seed: 1 }
+      - type: generated
+        id: ladung-nach-reiben
+        given:
+          p: { int: [6, 17] }
+          m: { int: [7, 23] }
+        where: ["m > p", "m - p <= 6"]
+        task:
+          text: "Ein Ballon trägt nach dem Reiben {{p}} „+“ und {{m}} „−“. Welche Ladung hat er, in e? Minus bei negativer Ladung."
+        answer: { value: "p - m", compare: { number: { format: integer, unit: e } } }
+        mistakes:
+          - value: "m - p"
+            message: Du hast das Vorzeichen vergessen. Überwiegen die „−“, ist die Ladung negativ.
+          - value: "p + m"
+            message: Du hast beide Zahlen addiert. Positive und negative Ladung gleichen sich aus, man zieht die Zahlen voneinander ab.
+        hint: Ladung ist Zahl der „+“ minus Zahl der „−“. Welche Zahl ist größer?
+        steps:
+          - "$q = N_{+} - N_{-} = {{p}} - {{m}} = {{answer}}$, also {{answer}} e."
       - type: single-choice
         id: bens-fehler
         text: "Ballon (−3 e) und Pulli (+3 e) waren vor dem Reiben neutral. Ben sagt: „3 e und 3 e sind zusammen 6 e. Beim Reiben ist also neue Ladung entstanden.“ Wo liegt sein Fehler?"

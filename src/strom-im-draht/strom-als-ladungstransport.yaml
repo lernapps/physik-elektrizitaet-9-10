@@ -1,0 +1,155 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Strom ist wandernde Ladung
+description: "Elektrischen Strom als Wanderung von Elektronen zwischen festen Atomrümpfen erklären."
+competencies: [strom-als-ladungstransport]
+blocks:
+  - type: section
+    id: einstieg
+    title: Was fließt im Draht?
+    blocks:
+      - type: text
+        text: |
+          Im Wasserbild fließt Wasser durch ein Rohr. Aber was fließt im Draht? Nach dieser Seite erklärst du Strom mit
+          Elektronen und gibst an, in welche Richtung sie wandern und in welche der Strom nach Vereinbarung fließt.
+
+          Die **Elektronen-Lupe** zeigt ein winziges Stück Draht. Ein Quadrat mit „+“ ist ein **Atomrumpf**: ein Atom ohne
+          seine frei beweglichen Elektronen. Er bleibt am Platz. Ein Kreis mit „−“ ist ein Elektron. Stelle die Spannung ein
+          und sieh zu, was die Elektronen tun. Der gestrichelte Strich zählt, wie viele an ihm vorbeikommen.
+      - type: vue-component
+        id: lupe
+        component: Elektronenlupe
+        props:
+          name: Ein Stück Draht, stark vergrößert, mit Atomrümpfen und Elektronen. Die Elektronen wandern zum Pluspol.
+          modus: gleich
+          spannung: 3
+          laenge: 2
+          dicke: 0.2
+          stellbar: [spannung, modus]
+          zeigen: [pfeile, zaehler, werte]
+        nojs: |
+          Ein Stück Draht, stark vergrößert. Die Atomrümpfe („+“ in Quadraten) bleiben am Platz. Die Elektronen („−“ in
+          Kreisen) wandern bei Gleichstrom zum Pluspol, also nach rechts, und stoßen dabei an die Atomrümpfe. Bei Wechselstrom
+          pendeln sie hin und her und kommen nicht voran. Mehr Spannung heißt: Sie wandern schneller. Unter dem Bild stehen
+          die beiden Richtungen: Elektronen von − nach +, technische Stromrichtung von + nach −.
+  - type: section
+    id: erklaerung
+    title: Elektronen wandern, Rümpfe bleiben
+    blocks:
+      - type: text
+        text: |
+          Ein Metall besteht aus Atomrümpfen, die fest in einem Gitter sitzen. Dazwischen gibt es Elektronen, die sich
+          bewegen können. Legt man eine Spannung an, wandern sie alle zum Pluspol: Das ist der elektrische Strom. Er ist
+          also **Ladung, die sich bewegt**. Die Stromstärke sagt, wie viel Ladung $Q$ in der Zeit $t$ an einer Stelle
+          vorbeikommt.
+      - type: formula
+        formula: 'I = \frac{Q}{t}'
+      - type: text
+        text: |
+          Die Ladung $Q$ messen wir in Coulomb (C), $1\,\text{C} = 1\,\text{A} \cdot 1\,\text{s}$. Die Elektronen sind
+          dabei **langsam**, oft nur Bruchteile eines Millimeters pro Sekunde. Die Lampe leuchtet trotzdem sofort. Der Draht
+          ist voll von Elektronen. Schaltest du ein, setzen sich alle gleichzeitig in Bewegung, wie Wasser, das in einem
+          vollen Rohr sofort überall fließt. Elektronen verschwinden nicht: Sie laufen im Kreis weiter.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              **Zwei Richtungen:** Die Elektronen sind negativ und wandern von − nach +. Die **technische Stromrichtung** hat
+              man festgelegt, bevor man die Elektronen kannte: Sie zeigt von + nach −, also entgegengesetzt. Beides ist
+              richtig, es sind zwei Vereinbarungen für dieselbe Bewegung.
+      - type: text
+        text: |
+          **Wechselstrom:** Die Steckdose wechselt die Pole im Takt. Die Elektronen pendeln dann nur um ihren Platz herum.
+          Sie übertragen trotzdem Energie, so wie du durch Hin- und Herschieben eines Seils Energie überträgst, ohne dass
+          sich das Seil von der Stelle bewegt. Im Bild dauert ein Pendeln zwei Sekunden, in der Steckdose ein Fünfzigstel.
+
+          **Grenze des Bildes:** Elektronen sind keine kleinen Kugeln, die an Atomrümpfe stoßen. Das Bild erklärt aber gut,
+          warum ein Draht den Strom hemmt: Die Elektronen kommen nicht ungehindert durch, sie werden immer wieder abgelenkt.
+          Das Wasserbild bleibt daneben nützlich: Das Rohr ist der Draht, die Pumpe die Spannungsquelle.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: richtung-der-elektronen
+        component: LupeAufgabe
+        props:
+          art: elektronen-richtung
+          frage: Der Draht ist an eine Gleichspannungsquelle angeschlossen. Wohin wandern die Elektronen im Draht?
+        examples:
+          accepted:
+            - { answer: 2, seed: 1 }
+          rejected:
+            - { answer: 0, seed: 1 }
+      - type: vue-component
+        id: technische-richtung
+        component: LupeAufgabe
+        props:
+          art: technische-richtung
+          frage: Die Elektronen in diesem Draht wandern, wie die Lupe zeigt. In welche Richtung zeigt die technische Stromrichtung?
+        examples:
+          accepted:
+            - { answer: 2, seed: 1 }
+          rejected:
+            - { answer: 0, seed: 1 }
+      - type: vue-component
+        id: tempo-im-duennen-draht
+        component: LupeAufgabe
+        props:
+          art: dicke
+          frage: Beide Drähte liegen im selben Stromkreis. Wo sind die Elektronen schneller?
+        examples:
+          accepted:
+            - { answer: 2, seed: 1 }
+          rejected:
+            - { answer: 0, seed: 1 }
+      - type: generated
+        id: ladung-in-minuten
+        given:
+          I: { oneOf: [0.2, 0.4, 0.5, 1.5, 2, 2.5] }
+          m: { int: [2, 13] }
+        task:
+          text: "Durch eine Glühlampe fließt {{I}} A. Wie viel Ladung fließt in {{m}} Minuten durch die Lampe, in Coulomb?"
+        answer: { value: "I * m * 60", compare: { number: { format: integer, unit: C } } }
+        mistakes:
+          - value: "I * m"
+            message: Du hast die Minuten nicht in Sekunden umgerechnet. Die Einheit 1 C = 1 A · 1 s braucht Sekunden.
+          - value: "m * 60 / I"
+            message: Die Stromstärke sagt, wie viel Ladung pro Sekunde fließt. Die Ladung ist Stromstärke mal Zeit, nicht Zeit durch Stromstärke.
+        hint: Stromstärke ist Ladung pro Zeit. Welche Zeit in Sekunden sind {{m}} Minuten?
+        steps:
+          - "{{m}} Minuten sind {{m}} · 60 s. Die Ladung ist $Q = I \\cdot t = {{I}}\\,\\text{A} \\cdot ({{m}} \\cdot 60)\\,\\text{s} = {{answer}}\\,\\text{C}$."
+      - type: single-choice
+        id: lampe-sofort
+        text: Die Elektronen sind im Draht sehr langsam. Warum leuchtet die Lampe nach dem Einschalten trotzdem sofort?
+        options:
+          - text: Der Draht ist überall voll von Elektronen, und alle setzen sich gleichzeitig in Bewegung.
+            correct: true
+            info: Die Elektronen im Draht und im Glühfaden fangen alle zugleich an zu wandern. Keines muss von der Batterie bis zur Lampe laufen.
+          - text: Ein Elektron läuft so schnell wie das Licht von der Batterie zur Lampe.
+            correct: false
+            info: Elektronen im Draht sind sehr langsam. Es ist die Energie, die sich schnell ausbreitet, nicht ein einzelnes Elektron.
+          - text: Die Lampe speichert vorher Elektronen und lässt sie beim Einschalten frei.
+            correct: false
+            info: Die Lampe speichert keine Elektronen. Sie sind im Metall des Glühfadens schon da.
+          - text: Die Atomrümpfe geben die Elektronen nacheinander von der Batterie bis zur Lampe weiter.
+            correct: false
+            info: Die Atomrümpfe bleiben am Platz. Sie reichen nichts weiter.
+        explanation: Strom beginnt überall im geschlossenen Kreis gleichzeitig, weil überall Elektronen sind, die sich in Bewegung setzen.
+      - type: single-choice
+        id: wechselstrom-energie
+        text: An einer Steckdose pendeln die Elektronen nur hin und her. Kann ein Gerät damit trotzdem Energie bekommen?
+        options:
+          - text: Ja, denn die pendelnden Elektronen geben im Gerät laufend Energie ab.
+            correct: true
+            info: Auch wer nur hin und her geht, kann Energie übertragen, so wie ein Seil, das man hin und her schüttelt.
+          - text: Nein, denn wer nicht voran kommt, überträgt keine Energie.
+            correct: false
+            info: Die Energie wird nicht vom Ort der Elektronen bestimmt, sondern davon, dass sie sich unter Spannung bewegen.
+          - text: Nein, nur mit einem Gleichrichter dahinter kommt Energie im Gerät an.
+            correct: false
+            info: Ein Gleichrichter wird für manche Geräte gebraucht, aber Glühlampe oder Toaster laufen direkt an Wechselstrom.
+          - text: Ja, denn bei Wechselstrom wandern die Elektronen zusätzlich noch zum Gerät.
+            correct: false
+            info: Bei Wechselstrom gibt es keine Wanderung zum Gerät. Die Elektronen pendeln um ihren Platz.
+        explanation: Energie wird übertragen, solange sich die Elektronen unter Spannung hin und her bewegen und dabei abgelenkt werden.

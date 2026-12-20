@@ -89,3 +89,76 @@ export const influenz = (q: number): "nah" | "fern" | "gleich" => (q < 0 ? "fern
 /** Zellen eines Körpers: 3 Spalten; Zelle `i` hat ein „+“ (Atomrumpf) und ein „−“ (Elektron). */
 export const SPALTEN = 3;
 export const zeilen = (k: Koerper): number => Math.max(1, Math.ceil(Math.max(k.plus, k.minus) / SPALTEN));
+
+// ---------------------------------------------------------------------------------------------------------------
+// Widerstand eines Drahtes und die Elektronen-Lupe
+
+export type Material = "kupfer" | "eisen" | "konstantan";
+/** Spezifischer Widerstand in Ω · mm² / m (gerundet). */
+export const RHO: Record<Material, number> = { kupfer: 0.017, eisen: 0.1, konstantan: 0.5 };
+export const MATERIALNAME: Record<Material, string> = { kupfer: "Kupfer", eisen: "Eisen", konstantan: "Konstantan" };
+
+/** Widerstand eines Drahtes in Ω aus Material, Länge in m und Querschnitt in mm². */
+export const drahtWiderstand = (material: Material, laenge: number, querschnitt: number): number =>
+  (RHO[material] * laenge) / querschnitt;
+
+/** Eine Glühlampe: Die Stromstärke wächst langsamer als die Spannung, der Widerstand steigt mit der Wärme. */
+export const LAMPE_U = 6;
+export const LAMPE_I = 0.3;
+export const lampeStrom = (u: number): number => (u <= 0 ? 0 : LAMPE_I * (u / LAMPE_U) ** 0.6);
+
+/** Die Lupe: Atomrümpfe auf einem festen Gitter, Elektronen dazwischen. Maße in Bildpunkten. */
+export const LUPE = { x0: 16, breite: 288, zeile: 22, abstand: 36, schwingung: 2, ausschlag: 22 };
+/** Die Zeilen im Bild für einen Querschnitt in mm²: dicker heißt mehr Zeilen. */
+export const lupeZeilen = (querschnitt: number): number => Math.min(5, Math.max(2, Math.round(querschnitt * 10) + 1));
+/** Elektronen je Zeile im Bild: gleich viele, die Dichte ist in jedem Draht gleich. */
+export const ELEKTRONEN_JE_ZEILE = LUPE.breite / LUPE.abstand;
+
+/** Das Tempo der Elektronen im Bild in Bildpunkten je Sekunde: ∝ I / Querschnitt, höchstens 80. */
+export const lupeTempo = (strom: number, zeilen: number): number => Math.min(80, (180 * strom) / zeilen);
+
+export type Modus = "gleich" | "wechsel" | "ruhe";
+
+/** Ein Elektron: Anfangsort x0 (Bildpunkte, ab Drahtanfang), Zeile, Phase des Zickzacks. */
+export interface Elektron {
+  x0: number;
+  zeile: number;
+  phase: number;
+}
+export function elektronen(zeilen: number): Elektron[] {
+  const liste: Elektron[] = [];
+  for (let z = 0; z < zeilen; z++)
+    for (let j = 0; j < ELEKTRONEN_JE_ZEILE; j++)
+      liste.push({
+        x0: (j * LUPE.abstand + ((z * 13 + 7) % LUPE.abstand)) % LUPE.breite,
+        zeile: z,
+        phase: z * 1.7 + j,
+      });
+  return liste;
+}
+
+/** Der Ort eines Elektrons nach `ms` Millisekunden: x ab Drahtanfang, y als Abstand von der Zeilenmitte. Echtzeit. */
+export function lupeOrt(
+  e: Elektron,
+  ms: number,
+  modus: Modus,
+  tempo: number,
+  richtung: 1 | -1,
+): { x: number; y: number } {
+  const t = ms / 1000;
+  let x = e.x0;
+  if (modus === "gleich") x = (((e.x0 + richtung * tempo * t) % LUPE.breite) + LUPE.breite) % LUPE.breite;
+  if (modus === "wechsel") x = e.x0 + LUPE.ausschlag * Math.sin((2 * Math.PI * t) / LUPE.schwingung);
+  // Das Zickzack zwischen den Atomrümpfen: eine Welle je Gitterabstand
+  const y = 4 * Math.sin((2 * Math.PI * x) / LUPE.abstand + e.phase);
+  return { x, y };
+}
+
+/** Wie viele Elektronen seit dem Start den Zählstrich bei `xc` überquert haben (Richtung nach rechts). */
+export function ueberStrich(liste: Elektron[], ms: number, tempo: number, xc: number): number {
+  const weg = (tempo * ms) / 1000;
+  return liste.reduce(
+    (n, e) => n + Math.floor((e.x0 + weg - xc) / LUPE.breite) - Math.floor((e.x0 - xc) / LUPE.breite),
+    0,
+  );
+}

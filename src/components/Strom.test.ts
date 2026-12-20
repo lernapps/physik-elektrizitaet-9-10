@@ -1,16 +1,24 @@
 import { expect, test } from "vite-plus/test";
 import {
+  LUPE,
   REIBEN_ABSTAND,
   REIBEN_DAUER,
+  drahtWiderstand,
+  elektronen,
   ganz,
   influenz,
   kraft,
   ladung,
+  lampeStrom,
   ladungText,
+  lupeOrt,
+  lupeTempo,
+  lupeZeilen,
   mische,
   nachBeruehren,
   reibenFortschritt,
   reibenZeit,
+  ueberStrich,
   zahl,
   zufall,
 } from "./Strom.ts";
@@ -79,4 +87,41 @@ test("Echtzeit: das erste Elektron startet sofort und braucht 0,8 s, das zweite 
   expect(reibenZeit(3)).toBeCloseTo((2 * REIBEN_ABSTAND + REIBEN_DAUER) * 1000, 6);
   expect(f(reibenZeit(3))).toEqual([1, 1, 1]);
   expect(reibenZeit(0)).toBe(0);
+});
+
+test("Widerstand: R = ρ · l / A, Lampe: Kennlinie krumm", () => {
+  expect(drahtWiderstand("konstantan", 2, 0.1)).toBeCloseTo(10, 9);
+  expect(drahtWiderstand("konstantan", 4, 0.1)).toBeCloseTo(20, 9);
+  expect(drahtWiderstand("konstantan", 2, 0.2)).toBeCloseTo(5, 9);
+  // Lampe: doppelte Spannung, weniger als doppelte Stromstärke (R steigt)
+  expect(lampeStrom(6)).toBeCloseTo(0.3, 9);
+  expect(lampeStrom(12) / lampeStrom(6)).toBeLessThan(2);
+  expect(6 / lampeStrom(6)).toBeLessThan(12 / lampeStrom(12));
+});
+
+test("Lupe Echtzeit: bei 40 Bildpunkten je Sekunde ist ein Elektron nach 1 s genau 40 weiter, nie früher", () => {
+  const e = { x0: 10, zeile: 0, phase: 0 };
+  expect(lupeOrt(e, 0, "gleich", 40, 1).x).toBe(10);
+  expect(lupeOrt(e, 500, "gleich", 40, 1).x).toBeCloseTo(30, 9);
+  expect(lupeOrt(e, 1000, "gleich", 40, 1).x).toBeCloseTo(50, 9);
+  expect(lupeOrt(e, 1000, "gleich", 40, -1).x).toBeCloseTo(-30 + LUPE.breite, 9);
+});
+
+test("Lupe Wechselstrom: eine Schwingung dauert 2 s, danach sind die Elektronen wieder am Anfangsort", () => {
+  const e = { x0: 100, zeile: 1, phase: 0 };
+  expect(lupeOrt(e, 0, "wechsel", 40, 1).x).toBeCloseTo(100, 9);
+  expect(lupeOrt(e, 500, "wechsel", 40, 1).x).toBeCloseTo(100 + LUPE.ausschlag, 9);
+  expect(lupeOrt(e, 1500, "wechsel", 40, 1).x).toBeCloseTo(100 - LUPE.ausschlag, 9);
+  expect(lupeOrt(e, 2000, "wechsel", 40, 1).x).toBeCloseTo(100, 9);
+});
+
+test("Lupe: gleiche Stromstärke heißt gleich viele Elektronen am Zählstrich, im dünnen Draht aber schneller", () => {
+  const dick = lupeZeilen(0.4);
+  const duenn = lupeZeilen(0.1);
+  expect(dick).toBeGreaterThan(duenn);
+  const i = 0.4;
+  expect(lupeTempo(i, duenn)).toBeGreaterThan(lupeTempo(i, dick));
+  const gesamt = (z: number) => ueberStrich(elektronen(z), 10000, lupeTempo(i, z), 150);
+  // die Zahl am Strich folgt der Stromstärke, nicht der Dicke: Zeilen mal Tempo ist gleich
+  expect(Math.abs(gesamt(dick) - gesamt(duenn))).toBeLessThanOrEqual(8);
 });
