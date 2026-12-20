@@ -56,13 +56,13 @@ blocks:
               für Körper als Ganze nach ihrer Ladung $q$.
       - type: definition
         term: Elementarladung
-        explanation: Die kleinste Ladung, die ein Körper tragen kann. Ein Elektron trägt eine negative Elementarladung, $-1\,e$.
+        explanation: Die kleinste Ladung eines Körpers. Ein Elektron trägt $-1\,e$. In Coulomb (C) ist $e = 1{,}6 \cdot 10^{-19}\,\text{C}$, und 1 nC (Nanocoulomb) sind $10^{-9}\,\text{C}$.
   - type: section
     id: vergleich
-    title: Zwei Körper nähern sich
+    title: Zwei Paare geladener Kugeln
     blocks:
       - type: text
-        text: Die beiden Bilder zeigen je zwei geladene Kugeln. Über dem Bild steht, wie sie sich verhalten.
+        text: Die beiden Bilder zeigen je zwei geladene Kugeln. Unter dem Bild steht, wie sie sich verhalten.
       - type: vue-component
         id: paar-ungleich
         component: Ladungsbuehne
@@ -117,7 +117,7 @@ blocks:
         component: LadungAufgabe
         props:
           art: reiben
-          frage: Zwei Ballons wurden am selben Pulli gerieben. Ballons und Pulli waren vorher neutral, und keine Ladung ging verloren. Welche Ladung hat der Pulli jetzt?
+          frage: Zwei Ballons wurden am selben Pulli gerieben. Ballons und Pulli waren vorher neutral. Welche Ladung hat der Pulli jetzt?
         examples:
           accepted:
             - { answer: 6, seed: 1 }
@@ -126,30 +126,28 @@ blocks:
             - { answer: 4, seed: 1 }
             - { answer: -6, seed: 1 }
       - type: generated
-        id: ladung-nach-reiben
+        id: elektronen-zahl
         given:
-          p: { int: [6, 17] }
-          m: { int: [7, 23] }
-        where: ["m > p", "m - p <= 6"]
+          q: { oneOf: [1.6, 3.2, 4.8, 6.4, 8, 9.6, 11.2, 12.8, 14.4, 16, 17.6, 19.2] }
         task:
-          text: "Ein Ballon trägt nach dem Reiben {{p}} „+“ und {{m}} „−“. Welche Ladung hat er, in e? Minus bei negativer Ladung."
-        answer: { value: "p - m", compare: { number: { format: integer, unit: e } } }
+          text: "Ein Ballon trägt nach dem Reiben die Ladung −{{q}} nC. Wie viele Elektronen hat er mehr als „+“, in Milliarden?"
+        answer: { value: "q / 1.6 * 10", compare: { number: { format: integer, unit: "Milliarden" } } }
         mistakes:
-          - value: "m - p"
-            message: Du hast das Vorzeichen vergessen. Überwiegen die „−“, ist die Ladung negativ.
-          - value: "p + m"
-            message: Du hast beide Zahlen addiert. Positive und negative Ladung gleichen sich aus, man zieht die Zahlen voneinander ab.
-        hint: Ladung ist Zahl der „+“ minus Zahl der „−“. Welche Zahl ist größer?
+          - value: "q / 1.6"
+            message: Prüfe die Zehnerpotenzen. 1 nC ist 10⁻⁹ C, eine Elementarladung 1,6 · 10⁻¹⁹ C. Wie oft passt die zweite in die erste?
+          - value: "q * 1.6 * 10"
+            message: Die Ladung eines Elektrons steht im Nenner. Gefragt ist, wie viele Elementarladungen in die Gesamtladung passen, also eine Division.
+        hint: "Teile die Gesamtladung durch die Ladung eines Elektrons. 1 nC sind 10⁻⁹ C. Wie viel sind 10⁻⁹ geteilt durch 10⁻¹⁹?"
         steps:
-          - "$q = N_{+} - N_{-} = {{p}} - {{m}} = {{answer}}$, also {{answer}} e."
+          - "$N = Q / e = {{q}} \\cdot 10^{-9}\\,\\text{C} : (1{,}6 \\cdot 10^{-19}\\,\\text{C})$, das sind {{answer}} Milliarden Elektronen."
       - type: single-choice
         id: bens-fehler
         text: "Ballon (−3 e) und Pulli (+3 e) waren vor dem Reiben neutral. Ben sagt: „3 e und 3 e sind zusammen 6 e. Beim Reiben ist also neue Ladung entstanden.“ Wo liegt sein Fehler?"
         options:
-          - text: Er zählt die Beträge zusammen und achtet nicht auf das Vorzeichen.
+          - text: Er rechnet die Beträge zusammen und lässt die Vorzeichen weg.
             correct: true
             info: Ladungen addiert man mit Vorzeichen. −3 e und +3 e geben zusammen 0 e, genau wie vorher.
-          - text: Er hat vergessen, dass der Pulli beim Reiben auch Ladung verliert.
+          - text: Er hat vergessen, dass auch der Pulli Ladung verliert.
             correct: false
             info: Er rechnet beide Körper. Sein Fehler liegt in der Rechnung.
           - text: Er hätte Elektronen und „+“ getrennt zählen müssen.
@@ -159,20 +157,3 @@ blocks:
             correct: false
             info: Beim Reiben entsteht keine Ladung. Die Gesamtladung bleibt 0 e.
         explanation: Die Gesamtladung beider Körper bleibt beim Reiben gleich. Ladung wird nur verschoben.
-      - type: single-choice
-        id: ballon-kette
-        text: Ballon A ist negativ geladen. A und B ziehen sich an. B und C stoßen sich ab. Was tun A und C?
-        options:
-          - text: Sie ziehen sich an, denn C ist positiv wie B.
-            correct: true
-            info: B ist positiv, weil A (negativ) ihn anzieht. C stößt B ab, ist also auch positiv. A und C haben verschiedene Vorzeichen.
-          - text: Sie stoßen sich ab, denn beide stoßen B irgendwie weg.
-            correct: false
-            info: A zieht B an, es stößt B nicht weg. Entscheidend sind die Vorzeichen von A und C.
-          - text: Sie stoßen sich ab, denn A und C sind beide negativ.
-            correct: false
-            info: B ist positiv, weil A ihn anzieht. C stößt B ab und ist deshalb auch positiv, nicht negativ.
-          - text: Man kann das nicht sagen, ohne A und C selbst zu prüfen.
-            correct: false
-            info: Es gibt nur zwei Arten von Ladung. Aus den beiden Beobachtungen folgen die Vorzeichen von B und C.
-        explanation: Aus den zwei Beobachtungen folgen die Vorzeichen von B und C.

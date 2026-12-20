@@ -91,7 +91,7 @@ const striche = (g: { x: number; ende: number }) =>
   });
 
 // Diagramm
-const oben = computed(() => (statisch.value ? 8 : 124));
+const oben = computed(() => (statisch.value ? 8 : 142));
 const dh = computed(() => (statisch.value ? 150 : 128));
 const hoehe = computed(() => oben.value + dh.value + 44 + (statisch.value ? 0 : 0));
 const X0 = 50;
@@ -123,8 +123,7 @@ const nameLampe = computed(() => (quelle.value === "lampe" ? "Glühlampe" : `${M
             <line class="skala" :x1="s.a.x" :y1="s.a.y" :x2="s.b.x" :y2="s.b.y" :class="{ gross: s.gross }" />
             <text v-if="s.gross" class="zahl" :x="s.t.x" :y="s.t.y + 4" text-anchor="middle">{{ s.text }}</text>
           </g>
-          <text class="geraet" :x="g.x + 75" :y="ort(g, 0, 40).y + 2" text-anchor="middle">{{ g.buchstabe }}</text>
-          <text class="zahl" :x="g.x + 75" :y="ort(g, 0, 40).y + 18" text-anchor="middle">in {{ g.einheit }}</text>
+          <text class="geraet" :x="g.x + 75" y="124" text-anchor="middle">{{ g.titel }} in {{ g.einheit }}</text>
           <line
             class="zeiger"
             :x1="g.x + 75"
@@ -239,7 +238,7 @@ svg {
   fill: currentColor;
 }
 .geraet {
-  font-size: 18px;
+  font-size: 13px;
   font-weight: 700;
   fill: currentColor;
 }

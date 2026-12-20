@@ -151,7 +151,7 @@ const monatsKosten = computed(() => kosten(kwh.value, preis.value));
         :y2="ort(grenzeGrad, R - 16).y"
       />
       <text class="zahl fett" :x="ort(grenzeGrad, R + 8).x + 2" :y="ort(grenzeGrad, R + 8).y - 4">16 A</text>
-      <text class="zahl" x="90" y="82" text-anchor="middle">Amperemeter in A</text>
+      <text class="zahl" x="90" y="140" text-anchor="middle">Amperemeter in A</text>
       <line class="zeiger" x1="90" y1="112" :x2="ort(nadel, R - 8).x" :y2="ort(nadel, R - 8).y" />
       <circle class="achse" cx="90" cy="112" r="4" />
       <!-- Leitung und Sicherung -->

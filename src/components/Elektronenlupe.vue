@@ -229,7 +229,7 @@ const unten = computed(() => (zeigt("zaehler") || zeigt("werte") ? 40 : 0));
         </text>
       </g>
       <text v-if="zeigt('zaehler') && modus === 'gleich'" class="beschr" :x="LUPE.x0" :y="hoehe - 24">
-        Am gestrichelten Strich vorbei seit dem Start: {{ zaehler }} Elektronen
+        Am Strich vorbei: {{ zaehler }} Elektronen
       </text>
       <text v-if="zeigt('werte')" class="beschr" :x="LUPE.x0" :y="hoehe - 8">
         {{ MATERIALNAME[material] }}, {{ zahl(laenge, 1) }} m, {{ zahl(dicke, 1) }} mm²: R =

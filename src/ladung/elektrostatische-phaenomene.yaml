@@ -1,35 +1,46 @@
 # yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
 title: Elektrostatik im Alltag
-description: "Papierschnipsel, Ballon an der Wand, Funken und Blitze mit Elektronen erklären."
+description: "Papierschnipsel, Funken und Blitze mit Elektronen erklären."
 competencies: [elektrostatische-phaenomene]
 blocks:
   - type: section
     id: einstieg
-    title: Der Ballon hängt an der Wand
+    title: Warum zieht Geladenes Neutrales an?
     blocks:
       - type: text
         text: |
-          Ein geriebener Ballon hängt an der Wand. Ein kleines Stück Papier springt zu ihm hoch. Dabei sind Wand und Papier
-          neutral. Warum zieht ein geladener Körper etwas Neutrales an? Nach dieser Seite erklärst du das und auch den
-          Funken an der Türklinke und den Blitz.
+          Ein geriebener Ballon hebt kleine Papierschnipsel hoch. Die Schnipsel sind neutral, und trotzdem zieht der Ballon sie
+          an. Nach dieser Seite erklärst du das und auch den Funken an der Türklinke und den Blitz.
 
-          Rechts im Bild ist der Papierschnipsel mit seinen „+“ und „−“. Der Ballon links ist negativ. Beobachte, was im
-          Schnipsel passiert, wenn der Ballon nah ist.
+          Ein „+“ ist ein Atomrumpf (fest), ein „−“ ein Elektron (beweglich). Das erste Bild zeigt den Ballon weit weg, das
+          zweite nah am Schnipsel. Vergleiche, wo die „−“ im Schnipsel sitzen.
+      - type: vue-component
+        id: schnipsel-fern
+        component: Ladungsbuehne
+        props:
+          name: Ein negativer Ballon links, weit weg von einem neutralen Papierschnipsel rechts. Im Schnipsel sind „+“ und „−“ gleichmäßig verteilt.
+          koerper:
+            - { name: Ballon (weit weg), plus: 6, minus: 9, form: rund, versch: gleich }
+            - { name: Papierschnipsel, plus: 3, minus: 3, form: schnipsel, versch: gleich }
+          zeigeLadung: true
+          ohneKnopf: true
+        nojs: |
+          Links ein Ballon mit 6 „+“ und 9 „−“, also $q = -3\,e$, weit weg. Rechts ein Papierschnipsel mit 3 „+“ und 3 „−“, als
+          Ganzes neutral. Im Schnipsel sind „+“ und „−“ gleichmäßig verteilt.
       - type: vue-component
         id: schnipsel-nah
         component: Ladungsbuehne
         props:
-          name: Ein negativer Ballon links und rechts ein neutraler Papierschnipsel. Im Schnipsel liegen die „−“ weit weg vom Ballon, die „+“ bleiben in der Mitte.
+          name: Derselbe Ballon nah am Schnipsel. Im Schnipsel liegen die „−“ weit weg vom Ballon, die „+“ in der Mitte.
           koerper:
-            - { name: Ballon, plus: 6, minus: 9, form: rund, versch: gleich }
+            - { name: Ballon (nah), plus: 6, minus: 9, form: rund, versch: gleich }
             - { name: Papierschnipsel, plus: 3, minus: 3, form: schnipsel, versch: fern }
           zeigeLadung: true
           zeigeKraft: true
           ohneKnopf: true
         nojs: |
-          Links ein Ballon mit 6 „+“ und 9 „−“, also $q = -3\,e$. Rechts ein Papierschnipsel mit 3 „+“ und 3 „−“, als Ganzes
-          neutral. Die „−“ des Schnipsels sind auf die Seite gewandert, die vom Ballon weg zeigt, denn der negative Ballon
-          stößt sie ab. Die „+“ bleiben in der Mitte. Der Schnipsel wird angezogen.
+          Derselbe Ballon, jetzt nah am Schnipsel. Die „−“ des Schnipsels sind auf die Seite gewandert, die vom Ballon weg zeigt,
+          denn der negative Ballon stößt sie ab. Die „+“ bleiben in der Mitte. Der Schnipsel wird angezogen.
   - type: section
     id: erklaerung
     title: Ladungen verschieben sich

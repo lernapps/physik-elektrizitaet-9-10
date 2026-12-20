@@ -14,7 +14,8 @@ blocks:
 
           Die **Elektronen-Lupe** zeigt ein winziges Stück Draht. Ein Quadrat mit „+“ ist ein **Atomrumpf**: ein Atom ohne
           seine frei beweglichen Elektronen. Er bleibt am Platz. Ein Kreis mit „−“ ist ein Elektron. Stelle die Spannung ein
-          und sieh zu, was die Elektronen tun. Der gestrichelte Strich zählt, wie viele an ihm vorbeikommen.
+          und sieh zu, was die Elektronen tun. Der gestrichelte Strich zählt, wie viele an ihm vorbeikommen. Schalte danach auf
+          **Wechselstrom** um und vergleiche.
       - type: vue-component
         id: lupe
         component: Elektronenlupe
@@ -25,7 +26,7 @@ blocks:
           laenge: 2
           dicke: 0.2
           stellbar: [spannung, modus]
-          zeigen: [pfeile, zaehler, werte]
+          zeigen: [pfeile, zaehler]
         nojs: |
           Ein Stück Draht, stark vergrößert. Die Atomrümpfe („+“ in Quadraten) bleiben am Platz. Die Elektronen („−“ in
           Kreisen) wandern bei Gleichstrom zum Pluspol, also nach rechts, und stoßen dabei an die Atomrümpfe. Bei Wechselstrom

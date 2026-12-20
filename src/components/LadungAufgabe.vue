@@ -52,6 +52,7 @@ function waehlen(i: number): void {
       :koerper="koerper"
       ohne-knopf
     />
+    <p class="legende">Ein „+“ ist ein Atomrumpf (bleibt am Platz), ein „−“ ein Elektron (kann wandern).</p>
     <fieldset v-if="task.optionen.length > 0" class="wahl">
       <legend>Wähle die Aussage, die stimmt.</legend>
       <label v-for="(o, i) in task.optionen" :key="i">
@@ -78,6 +79,9 @@ function waehlen(i: number): void {
 }
 .zahl input {
   min-height: 2.75rem;
+}
+.legende {
+  margin: 0;
 }
 .wahl {
   display: grid;

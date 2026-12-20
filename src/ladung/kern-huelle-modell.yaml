@@ -38,11 +38,12 @@ blocks:
           aus **Elektronen**, jedes mit der Ladung $-1\,e$. Das ist ein Modell: Die Elektronen kreisen nicht wie Planeten auf
           einem Ring. Der Ring im Bild zeigt nur, dass sie außen um den Kern liegen.
 
-          Ein Atom ist **neutral**, wenn seine Hülle so viele Elektronen hat, wie die Ladung des Kerns in $e$ angibt. Der Kern
-          bleibt beim Reiben, wo er ist. Nur Elektronen der Hülle können weggehen oder dazukommen. Ein Atom mit Überschuss
-          oder Mangel an Elektronen heißt **Ion**.
+          Ein Atom ist **neutral**, wenn seine Hülle so viele Elektronen hat, wie die Kernladung in $e$ angibt. Der Kern liegt
+          tief im Inneren und bleibt, wo er ist. Die äußeren Elektronen sitzen locker und können weggehen oder dazukommen. Ein
+          Atom mit Überschuss oder Mangel an Elektronen heißt **Ion**. Mit $Z$ als Kernladung in $e$ und $N$ als Zahl der
+          Elektronen gilt für die Ladung in $e$:
       - type: formula
-        formula: 'q = Q_{\text{Kern}} - N_{\text{Elektronen}} \cdot e'
+        formula: "q = Z - N"
       - type: definition
         term: Ion
         explanation: Ein Atom, das Elektronen abgegeben oder aufgenommen hat. Gibt es Elektronen ab, ist es positiv. Nimmt es welche auf, ist es negativ.
@@ -60,15 +61,15 @@ blocks:
       - type: generated
         id: ion-abgabe
         given:
-          k: { int: [3, 20] }
-          a: { int: [1, 4] }
+          k: { int: [5, 20] }
+          a: { int: [2, 4] }
         where: ["k != 2 * a"]
         task:
           text: "Ein neutrales Atom hat im Kern {{k}} positive Elementarladungen. Es gibt {{a}} Elektronen ab. Welche Ladung hat das Atom danach, in e? Minus bei negativer Ladung."
         answer: { value: "a", compare: { number: { format: integer, unit: e } } }
         mistakes:
           - value: "0 - a"
-            message: Das Atom hat negative Ladung verloren. Dann überwiegt der Kern, und das Vorzeichen ist positiv.
+            message: Überlege, was nach dem Abgeben überwiegt, die Ladung des Kerns oder die der Hülle.
           - value: "k - a"
             message: Das ist die Zahl der Elektronen, die übrig bleiben, nicht die Ladung.
         hint: Zähle, wie viele Elektronen jetzt in der Hülle sind, und vergleiche mit der Ladung des Kerns.
@@ -77,15 +78,15 @@ blocks:
       - type: generated
         id: ion-aufnahme
         given:
-          k: { int: [3, 20] }
-          a: { int: [1, 4] }
+          k: { int: [5, 20] }
+          a: { int: [2, 4] }
         where: ["k != 2 * a"]
         task:
           text: "Ein neutrales Atom hat im Kern {{k}} positive Elementarladungen. Es nimmt {{a}} Elektronen auf. Welche Ladung hat das Atom danach, in e? Minus bei negativer Ladung."
         answer: { value: "0 - a", compare: { number: { format: integer, unit: e } } }
         mistakes:
           - value: "a"
-            message: Elektronen sind negativ. Mehr Elektronen heißt mehr Minus, nicht mehr Plus.
+            message: Prüfe das Vorzeichen. Welche Ladung hat ein Elektron, und was überwiegt jetzt?
           - value: "k + a"
             message: Das ist die Zahl der Elektronen in der Hülle, nicht die Ladung.
         hint: Der Kern bleibt, die Hülle hat jetzt mehr Elektronen als der Kern Ladung hat.
@@ -101,7 +102,7 @@ blocks:
         answer: { value: "k - q", compare: { number: { format: integer } } }
         mistakes:
           - value: "k + q"
-            message: Du hast das Vorzeichen falsch genommen. Positive Gesamtladung heißt, dass Elektronen fehlen, negative, dass welche dazugekommen sind.
+            message: Prüfe das Vorzeichen. Fehlen der Hülle Elektronen oder sind welche dazugekommen?
         hint: "Rechne rückwärts: Ein neutrales Atom hätte so viele Elektronen, wie der Kern Ladung hat. Wie viele sind weg oder dazugekommen?"
         steps:
           - "Neutral wären es {{k}} Elektronen. Die Gesamtladung {{q}} e heißt: {{k}} − ({{q}}) = {{answer}} Elektronen."

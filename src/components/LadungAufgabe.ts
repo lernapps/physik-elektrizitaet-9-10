@@ -215,7 +215,7 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
       if (treffer === 0)
         return "Du hast nur die Elektronen eines Ballons gezählt. Der Pulli hat an beide Ballons Elektronen abgegeben.";
       if (treffer === 1)
-        return "Prüfe das Vorzeichen. Dem Pulli fehlen die Elektronen, die die Ballons zu viel haben. Fehlen Elektronen, überwiegen die „+“.";
+        return "Prüfe das Vorzeichen. Woher haben die Ballons ihre überzähligen Elektronen? Was bedeutet das für den Pulli?";
       return "Beim Reiben entsteht keine Ladung, sie wandert nur. Was die Ballons an Elektronen zu viel haben, fehlt dem Pulli. Zähle beide Ballons zusammen.";
     default:
       if (treffer === 0)

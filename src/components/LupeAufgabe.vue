@@ -56,6 +56,7 @@ const name = computed(() =>
       :abspielen="abspielen"
       :ohne-knopf="ruhend && !checked"
     />
+    <p class="legende">Ein Quadrat mit „+“ ist ein Atomrumpf (bleibt am Platz), ein Kreis mit „−“ ein Elektron.</p>
     <fieldset class="wahl">
       <legend>Wähle die Aussage, die stimmt.</legend>
       <label v-for="(o, i) in task.optionen" :key="i">
@@ -70,6 +71,9 @@ const name = computed(() =>
 .lupe-aufgabe {
   display: grid;
   gap: 0.75rem;
+}
+.legende {
+  margin: 0;
 }
 .wahl {
   display: grid;

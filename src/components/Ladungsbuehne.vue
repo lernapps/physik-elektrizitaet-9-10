@@ -230,13 +230,14 @@ const knopfZeigen = computed(() => !props.ohneKnopf && props.uebertrag !== undef
             +{{ t.plus }}
           </text>
         </g>
-        <ellipse
+        <rect
           v-else-if="t.form === 'rund'"
           class="form"
-          :cx="rahmen[i]!.mitte"
-          :cy="rahmen[i]!.y + rahmen[i]!.h / 2"
-          :rx="rahmen[i]!.w / 2 + 4"
-          :ry="rahmen[i]!.h / 2"
+          :x="rahmen[i]!.x - 4"
+          :y="rahmen[i]!.y"
+          :width="rahmen[i]!.w + 8"
+          :height="rahmen[i]!.h"
+          rx="38"
         />
         <rect
           v-else
@@ -248,8 +249,8 @@ const knopfZeigen = computed(() => !props.ohneKnopf && props.uebertrag !== undef
           :height="rahmen[i]!.h"
           rx="8"
         />
-        <text class="name" :x="rahmen[i]!.mitte" :y="rahmen[i]!.y + 118 + 18" text-anchor="middle">{{ t.name }}</text>
-        <text v-if="zeigeLadung" class="ladung" :x="rahmen[i]!.mitte" :y="rahmen[i]!.y + 118 + 36" text-anchor="middle">
+        <text class="name" :x="rahmen[i]!.mitte" :y="14 + 118 + 18" text-anchor="middle">{{ t.name }}</text>
+        <text v-if="zeigeLadung" class="ladung" :x="rahmen[i]!.mitte" :y="14 + 118 + 36" text-anchor="middle">
           {{ ladungsText(zustand[i]!) }}
         </text>
       </g>

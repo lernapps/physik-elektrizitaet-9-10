@@ -157,10 +157,10 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
       return "Bei Gleichstrom gibt es eine feste Richtung. Überlege, wohin negative Ladungen von den Polen gezogen oder gestoßen werden.";
     case "technische-richtung":
       if (treffer === 0)
-        return "Das ist die Richtung, in die die Elektronen wandern. Die technische Stromrichtung hat man davor festgelegt und nicht geändert: Sie ist die Richtung, in die sich positive Ladung bewegen würde.";
+        return "Das ist die Richtung, in die die Elektronen wandern. Die technische Stromrichtung wurde festgelegt, bevor man Elektronen kannte. Lies auf der Seite nach, wofür sie steht.";
       if (treffer === 1)
-        return "Es gibt eine Vereinbarung: Strom fließt in der Schaltung von Plus nach Minus. Sie ist unabhängig davon, was die Elektronen im Draht tun.";
-      return "Die technische Stromrichtung ist festgelegt, auch wenn die Elektronen im Draht in die andere Richtung wandern. Sie gilt, wie wenn positive Ladung wanderte.";
+        return "Die technische Stromrichtung ist festgelegt. Es gibt eine Vereinbarung, die unabhängig davon ist, was die Elektronen im Draht tun.";
+      return "Die technische Stromrichtung ist festgelegt, unabhängig von dem, was die Elektronen tun. Lies auf der Seite nach, was man dabei vereinbart hat.";
     default:
       if (treffer === 0)
         return "Die Stromstärke ist gleich, aber nicht das Tempo. Stell dir vor, wie viele Elektronen in einer Sekunde durch den Querschnitt müssen und wie viele nebeneinander Platz haben.";

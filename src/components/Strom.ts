@@ -114,8 +114,12 @@ export const lupeZeilen = (querschnitt: number): number => Math.min(5, Math.max(
 /** Elektronen je Zeile im Bild: gleich viele, die Dichte ist in jedem Draht gleich. */
 export const ELEKTRONEN_JE_ZEILE = LUPE.breite / LUPE.abstand;
 
-/** Das Tempo der Elektronen im Bild in Bildpunkten je Sekunde: ∝ I / Querschnitt, höchstens 80. */
-export const lupeTempo = (strom: number, zeilen: number): number => Math.min(80, (180 * strom) / zeilen);
+/**
+ * Das Tempo der Elektronen im Bild in Bildpunkten je Sekunde: ∝ I / Querschnitt.
+ * shortcut: höchstens 90, damit die Bewegung lesbar bleibt; bei sehr kleinem Widerstand und hoher Spannung ist das Tempo
+ * dann nicht mehr proportional. Die Seiten stellen 1 bis 12 V bei 5 Ω ein (höchstens 80).
+ */
+export const lupeTempo = (strom: number, zeilen: number): number => Math.min(90, (100 * strom) / zeilen);
 
 export type Modus = "gleich" | "wechsel" | "ruhe";
 
