@@ -1,0 +1,95 @@
+<script setup lang="ts">
+// Aufgaben zur Ladung. Die Logik steht in LadungAufgabe.ts. Die Komponente ist nur die Eingabe der Aufgabe: sie zeigt
+// die Körper und sendet die Antwort mit `answer`; „Prüfen“, die Rückmeldung und „Neue Aufgabe“ kommen vom Explainer.
+// Nach „Prüfen“ zeigt die Influenz-Aufgabe, wohin die Elektronen im Schnipsel wandern.
+import { computed, ref } from "vue";
+import Ladungsbuehne from "./Ladungsbuehne.vue";
+import { generate } from "./LadungAufgabe.ts";
+import { influenz } from "./Strom.ts";
+
+const props = defineProps<{
+  /** Welche Aufgabe: Kugeln berühren, Pulli und Ballons, Schnipsel und Ballon. */
+  art: "beruehren" | "reiben" | "influenz";
+  /** Die Frage über der Zeichnung. Die Zahlen stehen in der Zeichnung, nicht hier. */
+  frage: string;
+  /** Die Nummer der Aufgabe, die der Explainer gibt. */
+  seed: number;
+  /** Ob der Explainer die Antwort geprüft hat. */
+  checked: boolean;
+}>();
+const emit = defineEmits<{ answer: [number | undefined] }>();
+
+const task = computed(() => generate(props.seed, props));
+const text = ref("");
+const gewaehlt = ref<number | undefined>(undefined);
+
+// nach „Prüfen“ steht die Lösung im Bild: bei der Influenz sind die Elektronen im Schnipsel verschoben
+const koerper = computed(() =>
+  task.value.koerper.map((k) => {
+    if (k.form !== "schnipsel" || !props.checked) return k;
+    const q = Number(task.value.daten["q"]);
+    // der Schnipsel steht rechts vom Ballon: „nah“ heißt zum Ballon hin
+    return { ...k, versch: influenz(q) };
+  }),
+);
+
+function eingabe(e: Event): void {
+  text.value = (e.target as HTMLInputElement).value;
+  const n = Number(text.value.trim().replace(",", ".").replace("−", "-"));
+  emit("answer", text.value.trim() === "" || Number.isNaN(n) ? undefined : n);
+}
+function waehlen(i: number): void {
+  gewaehlt.value = i;
+  emit("answer", i);
+}
+</script>
+
+<template>
+  <div class="ladung-aufgabe">
+    <p>{{ frage }}</p>
+    <Ladungsbuehne
+      :name="`Körper aus Zeichen: ein „+“ ist ein Atomrumpf, ein „−“ ein Elektron. ${task.koerper.map((k) => k.name).join(', ')}.`"
+      :koerper="koerper"
+      ohne-knopf
+    />
+    <fieldset v-if="task.optionen.length > 0" class="wahl">
+      <legend>Wähle die Aussage, die stimmt.</legend>
+      <label v-for="(o, i) in task.optionen" :key="i">
+        <input type="radio" :name="`ladung-${seed}`" :checked="gewaehlt === i" @change="waehlen(i)" />
+        <span>{{ o }}</span>
+      </label>
+    </fieldset>
+    <label v-else class="zahl">
+      <span>Deine Antwort in e (Minus bei negativer Ladung)</span>
+      <input type="text" inputmode="decimal" autocomplete="off" :value="text" @input="eingabe" />
+    </label>
+  </div>
+</template>
+
+<style scoped>
+.ladung-aufgabe {
+  display: grid;
+  gap: 0.75rem;
+}
+.zahl {
+  display: grid;
+  gap: 0.25rem;
+  max-width: 20rem;
+}
+.zahl input {
+  min-height: 2.75rem;
+}
+.wahl {
+  display: grid;
+  gap: 0.25rem;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.wahl label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+</style>

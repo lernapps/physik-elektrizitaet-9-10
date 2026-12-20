@@ -1,10 +1,12 @@
 # yaml-language-server: $schema=../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
 format: 2
-# The strand of the learning map the app stays in, <subject>/<strand> (e.g. mathematik/stochastik); then each page
-# names its competencies. none: the app is on no strand, and no page names competencies. A unit app across the strands
-# of a subject whose map allows it names subject: <subject> (e.g. franzoesisch) instead of strand.
-strand: none
-title: Platzhalter
-intro: Dieses Kapitel hält den Platz frei, bis der geplante Inhalt da ist.
+strand: physik/elektrizitaetslehre
+title: Elektrizität 9-10
+intro: |
+  Was fließt im Draht, wenn die Lampe leuchtet? Und warum löst die Sicherung aus, wenn du zu viele Geräte anschließt?
+  Hier gehst du Schritt für Schritt vom Aufladen eines Ballons zum Haushaltsstrom. In der **Elektronen-Lupe** siehst du,
+  was im Draht passiert, du nimmst Messreihen auf, rechnest Gesamtwiderstand, Leistung und Kosten und schaltest ein Haus
+  mit Sicherung. Du sagst vorher, was passiert, und siehst nach, ob es stimmt. Für die Klassen 9 und 10. Du kennst aus
+  Klasse 5 bis 8 den Stromkreis, Stromstärke und Spannung; was du davon brauchst, wiederholst du kurz.
 languages: [de]
-chapters: [thema]
+chapters: [ladung]
