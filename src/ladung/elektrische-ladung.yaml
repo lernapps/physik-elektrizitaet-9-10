@@ -9,11 +9,12 @@ blocks:
     blocks:
       - type: text
         text: |
-          Du reibst einen Ballon am Pulli. Danach hängt er an der Wand. Nach dieser Seite kannst du sagen, was am Ballon
-          anders ist und ob zwei Körper sich anziehen oder abstoßen.
+          Du reibst zwei Ballons am Pulli und hältst sie nebeneinander: Sie stoßen sich ab. Nach dieser Seite kannst du
+          sagen, was beim Reiben am Ballon anders wird und ob zwei Körper sich anziehen oder abstoßen.
 
-          Drücke **Reiben** und sieh hin. Jeder Körper besteht aus Teilchen mit Ladung: Ein „+“ sitzt fest an seinem
-          Platz, ein „−“ ist ein Elektron und kann wandern. Welche Zeichen wandern, welche bleiben?
+          Drücke **Reiben** und sieh hin. Jeder Körper besteht aus Atomen. Im Bild steht ein „+“ für einen Atomrumpf: Er
+          trägt positive Ladung und sitzt fest an seinem Platz. Ein „−“ ist ein Elektron mit negativer Ladung und kann
+          wandern. Welche Zeichen wandern, welche bleiben?
       - type: vue-component
         id: ballon-reiben
         component: Ladungsbuehne
@@ -44,7 +45,8 @@ blocks:
           drei „−“ mehr als „+“ hat $q = -3\,e$.
 
           Beim Reiben wandern nur Elektronen. Der Ballon nimmt „−“ auf und ist danach **negativ geladen**. Dem Pulli fehlen
-          genau so viele „−“: Er ist **positiv geladen**. Ladung entsteht nicht neu, sie wird nur verschoben.
+          genau so viele „−“: Er ist **positiv geladen**. Ladung entsteht nicht neu, sie wird nur verschoben. Das Bild ist
+          vereinfacht: Ballon und Pulli leiten schlecht, die übertragenen Elektronen bleiben dort sitzen, wo sie landen.
       - type: note
         title: Merke
         blocks:
@@ -94,28 +96,28 @@ blocks:
     title: Übung
     blocks:
       - type: single-choice
-        id: positive-beim-reiben
-        text: Du reibst einen Ballon am Pulli. Was geschieht mit den positiven Ladungen („+“)?
+        id: zaehlung-nach-reiben
+        text: Ein Pulli hat vor dem Reiben 40 „+“ und 40 „−“. Beim Reiben gibt er 6 Elektronen an einen Ballon ab. Welche Zählung stimmt dann für den Pulli?
         options:
-          - text: Sie bleiben in den Atomen an ihrem Platz.
+          - text: 40 „+“ und 34 „−“
             correct: true
-            info: Nur Elektronen können sich lösen und wandern. Die „+“ sitzen fest.
-          - text: Sie wandern zum Ballon und machen ihn positiv.
+            info: Nur die Elektronen wandern. Die „+“ bleiben, also hat der Pulli 6 „−“ weniger und ist positiv.
+          - text: 34 „+“ und 34 „−“
             correct: false
-            info: Positive Ladungen wandern nicht. Dann wäre der Ballon positiv, aber er nimmt Elektronen auf.
-          - text: Sie werden beim Reiben weniger und verschwinden.
+            info: Das wäre ein neutraler Pulli. Die „+“ sitzen aber fest und nehmen nicht ab.
+          - text: 46 „+“ und 40 „−“
             correct: false
-            info: Ladung verschwindet nicht. Sie wird nur verschoben.
-          - text: Sie wandern zum Pulli und machen ihn positiv.
+            info: Positive Ladungen kommen nicht hinzu. Der Pulli ist positiv, weil ihm Elektronen fehlen.
+          - text: 34 „+“ und 40 „−“
             correct: false
-            info: Der Pulli ist zwar positiv, aber weil ihm Elektronen fehlen, nicht weil „+“ hinzukommen.
-        explanation: Beim Reiben wandern nur Elektronen. Wer Elektronen aufnimmt, wird negativ, wer sie abgibt, positiv.
+            info: Dann hätte der Pulli 6 „+“ abgegeben. Nur Elektronen wandern, die „+“ bleiben am Platz.
+        explanation: Beim Reiben wandern nur Elektronen. Wer 6 Elektronen abgibt, hat danach 6 „−“ weniger und die „+“ unverändert.
       - type: vue-component
         id: pulli-ladung
         component: LadungAufgabe
         props:
           art: reiben
-          frage: Zwei Ballons wurden am selben Pulli gerieben. Der Pulli war vorher neutral, und keine Ladung ging verloren. Welche Ladung hat der Pulli jetzt?
+          frage: Zwei Ballons wurden am selben Pulli gerieben. Ballons und Pulli waren vorher neutral, und keine Ladung ging verloren. Welche Ladung hat der Pulli jetzt?
         examples:
           accepted:
             - { answer: 6, seed: 1 }
@@ -123,25 +125,37 @@ blocks:
           rejected:
             - { answer: 4, seed: 1 }
             - { answer: -6, seed: 1 }
-      - type: true-false
-        id: neue-ladung
-        text: Beim Reiben entsteht neue Ladung, die vorher nicht da war.
-        answer: false
-        explanation: Beim Reiben wird Ladung nur verschoben. Was der eine Körper an Elektronen aufnimmt, fehlt dem anderen. Die Summe aller Ladungen bleibt gleich.
       - type: single-choice
-        id: zwei-ballons
-        text: Du reibst zwei Ballons am selben Pulli und hängst sie ohne Pulli nebeneinander an Fäden. Was tun sie?
+        id: bens-fehler
+        text: "Ballon (−3 e) und Pulli (+3 e) waren vor dem Reiben neutral. Ben sagt: „3 e und 3 e sind zusammen 6 e. Beim Reiben ist also neue Ladung entstanden.“ Wo liegt sein Fehler?"
         options:
-          - text: Sie stoßen sich ab, denn beide sind negativ geladen.
+          - text: Er zählt die Beträge zusammen und achtet nicht auf das Vorzeichen.
             correct: true
-            info: Beide haben Elektronen vom Pulli aufgenommen. Gleichnamige Ladungen stoßen sich ab.
-          - text: Sie ziehen sich an, denn beide wurden am selben Pulli gerieben.
+            info: Ladungen addiert man mit Vorzeichen. −3 e und +3 e geben zusammen 0 e, genau wie vorher.
+          - text: Er hat vergessen, dass der Pulli beim Reiben auch Ladung verliert.
             correct: false
-            info: Dass sie vom selben Körper stammen, ändert nichts. Entscheidend ist ihre Ladung, und die ist bei beiden negativ.
-          - text: Sie ziehen sich an, denn ein Ballon hat + und einer −.
+            info: Das hat er nicht vergessen, er rechnet beide Körper. Sein Fehler liegt in der Rechnung.
+          - text: Er hätte Elektronen und „+“ getrennt zählen müssen.
             correct: false
-            info: Beide Ballons haben Elektronen aufgenommen, also hat kein Ballon ein überwiegendes „+“.
-          - text: Sie tun nichts, denn ohne Pulli ist keine Ladung mehr da.
+            info: Getrennt zählen ändert die Summe nicht. Entscheidend ist, dass die Vorzeichen mitrechnen.
+          - text: Es ist doch neue Ladung entstanden, nur weniger als er sagt.
             correct: false
-            info: Die Ladung bleibt auf den Ballons. Sie geht nur weg, wenn man sie ableitet.
-        explanation: Beide Ballons tragen überschüssige Elektronen. Gleichnamige Ladungen stoßen sich ab.
+            info: Beim Reiben entsteht keine Ladung. Die Gesamtladung bleibt 0 e.
+        explanation: Die Gesamtladung beider Körper bleibt beim Reiben gleich. Ladung wird nur verschoben.
+      - type: single-choice
+        id: ballon-kette
+        text: Ballon A ist negativ geladen. A und B ziehen sich an. B und C stoßen sich ab. Was tun A und C?
+        options:
+          - text: Sie ziehen sich an, denn C ist positiv wie B.
+            correct: true
+            info: B ist positiv, weil A (negativ) ihn anzieht. C stößt B ab, ist also auch positiv. A und C haben verschiedene Vorzeichen.
+          - text: Sie stoßen sich ab, denn beide stoßen B irgendwie weg.
+            correct: false
+            info: A zieht B an, es stößt B nicht weg. Entscheidend sind die Vorzeichen von A und C.
+          - text: Sie stoßen sich ab, denn A und C sind beide negativ.
+            correct: false
+            info: B ist positiv, weil A ihn anzieht. C stößt B ab und ist deshalb auch positiv, nicht negativ.
+          - text: Man kann das nicht sagen, ohne A und C selbst zu prüfen.
+            correct: false
+            info: Es gibt nur zwei Arten von Ladung. Aus den beiden Beobachtungen folgen die Vorzeichen von B und C.
+        explanation: Gleichnamige Ladungen stoßen sich ab, ungleichnamige ziehen sich an. Aus den zwei Beobachtungen folgen die Vorzeichen von B und C.

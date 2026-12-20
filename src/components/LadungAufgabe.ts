@@ -17,7 +17,7 @@ export interface Teil {
   name: string;
   plus: number;
   minus: number;
-  form: "rund" | "eckig" | "schnipsel";
+  form: "rund" | "eckig" | "schnipsel" | "atom";
   versch: "gleich" | "nah" | "fern";
 }
 

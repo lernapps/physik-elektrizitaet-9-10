@@ -1,0 +1,119 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Elektrostatik im Alltag
+description: "Papierschnipsel, Ballon an der Wand, Funken und Blitze mit Elektronen erklären."
+competencies: [elektrostatische-phaenomene]
+blocks:
+  - type: section
+    id: einstieg
+    title: Der Ballon hängt an der Wand
+    blocks:
+      - type: text
+        text: |
+          Ein geriebener Ballon hängt an der Wand. Ein kleines Stück Papier springt zu ihm hoch. Dabei sind Wand und Papier
+          neutral. Warum zieht ein geladener Körper etwas Neutrales an? Nach dieser Seite erklärst du das und auch den
+          Funken an der Türklinke und den Blitz.
+
+          Rechts im Bild ist der Papierschnipsel mit seinen „+“ und „−“. Der Ballon links ist negativ. Beobachte, was im
+          Schnipsel passiert, wenn der Ballon nah ist.
+      - type: vue-component
+        id: schnipsel-nah
+        component: Ladungsbuehne
+        props:
+          name: Ein negativer Ballon links und rechts ein neutraler Papierschnipsel. Im Schnipsel liegen die „−“ weit weg vom Ballon, die „+“ bleiben in der Mitte.
+          koerper:
+            - { name: Ballon, plus: 6, minus: 9, form: rund, versch: gleich }
+            - { name: Papierschnipsel, plus: 3, minus: 3, form: schnipsel, versch: fern }
+          zeigeLadung: true
+          zeigeKraft: true
+          ohneKnopf: true
+        nojs: |
+          Links ein Ballon mit 6 „+“ und 9 „−“, also $q = -3\,e$. Rechts ein Papierschnipsel mit 3 „+“ und 3 „−“, als Ganzes
+          neutral. Die „−“ des Schnipsels sind auf die Seite gewandert, die vom Ballon weg zeigt, denn der negative Ballon
+          stößt sie ab. Die „+“ bleiben in der Mitte. Der Schnipsel wird angezogen.
+  - type: section
+    id: erklaerung
+    title: Ladungen verschieben sich
+    blocks:
+      - type: text
+        text: |
+          **Influenz:** In einem neutralen Körper können sich Elektronen ein Stück bewegen. Ein negativer Ballon stößt sie ab:
+          Sie sammeln sich auf der Seite, die vom Ballon wegzeigt. Auf der Seite zum Ballon bleiben die „+“ allein. Die „+“ sind
+          nah, die „−“ weit weg. Die Anziehung der nahen Ladung ist stärker als die Abstoßung der fernen. Der Schnipsel wird
+          angezogen, obwohl er als Ganzes neutral ist. Ein positiver Körper zieht die Elektronen dagegen heran.
+
+          **Ladungsausgleich:** Berühren sich zwei Metallkugeln gleicher Größe, fließen Elektronen, bis beide gleich geladen
+          sind. Die Gesamtladung bleibt, sie teilt sich auf.
+
+          **Funke und Blitz:** Hat sich viel Ladung getrennt, springen Elektronen durch die Luft zum Gegenpol. Das ist ein
+          Ladungsausgleich über eine Strecke: bei der Türklinke ein kleiner Funke, im Gewitter ein Blitz zwischen Wolke und Erde.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Ein neutraler Körper wird von einem geladenen angezogen, weil sich seine Elektronen verschieben. Ein Körper
+              wird erst durch Aufnehmen oder Abgeben von Elektronen selbst geladen.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: schnipsel-seite
+        component: LadungAufgabe
+        props:
+          art: influenz
+          frage: Der Ballon wird dem neutralen Papierschnipsel genähert, ohne ihn zu berühren. Wohin verschieben sich die Elektronen im Schnipsel?
+        examples:
+          accepted:
+            - { answer: 3, seed: 1 }
+            - { answer: 0, seed: 2 }
+          rejected:
+            - { answer: 0, seed: 1 }
+            - { answer: 3, seed: 2 }
+      - type: vue-component
+        id: kugeln-beruehren
+        component: LadungAufgabe
+        props:
+          art: beruehren
+          frage: Die zwei gleich großen Metallkugeln werden kurz berührt und wieder getrennt. Es geht keine Ladung verloren. Welche Ladung hat jede Kugel danach?
+        examples:
+          accepted:
+            - { answer: -2, seed: 1 }
+            - { answer: -2, seed: 2 }
+          rejected:
+            - { answer: 0, seed: 1 }
+            - { answer: 3, seed: 1 }
+      - type: single-choice
+        id: schnipsel-springt-weg
+        text: Der Schnipsel springt zum Ballon, bleibt kurz hängen und wird dann abgestoßen. Warum?
+        options:
+          - text: Er hat vom Ballon Elektronen aufgenommen und ist jetzt negativ wie der Ballon.
+            correct: true
+            info: Bei der Berührung gehen Elektronen vom Ballon auf den Schnipsel über. Dann sind beide negativ und stoßen sich ab.
+          - text: Er hat seine Ladung verloren und ist darum nicht mehr neutral.
+            correct: false
+            info: Der Schnipsel war neutral. Er hat Elektronen bekommen, nicht verloren.
+          - text: Der Ballon hat nach einiger Zeit wieder alle Elektronen zurückgezogen.
+            correct: false
+            info: Elektronen werden nicht zurückgezogen. Sie wandern bei der Berührung auf den Schnipsel.
+          - text: Die Anziehung wird mit der Zeit schwächer, bis nichts mehr hält.
+            correct: false
+            info: Dann würde der Schnipsel einfach herunterfallen. Er wird aber weggestoßen, weil gleichnamige Ladungen sich abstoßen.
+        explanation: Bei der Berührung gleicht sich Ladung aus. Der Schnipsel wird negativ wie der Ballon, und gleichnamige Ladungen stoßen sich ab.
+      - type: single-choice
+        id: blitz
+        text: Was geschieht bei einem Blitz?
+        options:
+          - text: Elektronen springen durch die Luft von einem Pol zum anderen und gleichen die Ladungen aus.
+            correct: true
+            info: Zwischen Wolke und Erde hat sich ein Unterschied der Ladung aufgebaut. Der Blitz gleicht ihn aus.
+          - text: Die Wolke erzeugt beim Blitz neue Ladung aus der Luft.
+            correct: false
+            info: Es entsteht keine neue Ladung. Vorhandene Ladungen wandern.
+          - text: Positive Ladungen fallen aus der Wolke zur Erde.
+            correct: false
+            info: Wandern können nur Elektronen. Der Ladungsausgleich geschieht mit ihnen.
+          - text: Die Wolke wird durch den Blitz elektrisch aufgeladen.
+            correct: false
+            info: Aufgeladen wurde sie vorher durch die Bewegung in der Wolke. Der Blitz entlädt sie.
+        explanation: Ein Blitz ist ein Ladungsausgleich über eine große Strecke, wie der Funke an der Türklinke im Kleinen.

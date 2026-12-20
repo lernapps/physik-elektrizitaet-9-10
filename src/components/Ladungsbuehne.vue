@@ -12,8 +12,8 @@ interface Teil {
   name: string;
   plus: number;
   minus: number;
-  /** rund (Ballon, Kugel), eckig (Pulli) oder schnipsel (kleines Stück Papier). */
-  form: "rund" | "eckig" | "schnipsel";
+  /** rund (Ballon, Kugel), eckig (Pulli), schnipsel (kleines Stück Papier) oder atom (Kern in der Mitte, Elektronen auf einem Ring; `plus` ist die Ladung des Kerns). */
+  form: "rund" | "eckig" | "schnipsel" | "atom";
   /** Beim Schnipsel: Die Elektronen sammeln sich auf der Seite zum Nachbarn („nah“) oder davon weg („fern“). */
   versch: "gleich" | "nah" | "fern";
 }
@@ -144,6 +144,18 @@ const marken = computed<Marke[]>(() => {
         ergebnis.push({ x: r.x + (r.w * (i + 1)) / (k + 1) + schub, y: r.y + 34, zeichen: "−" });
       return;
     }
+    if (t.form === "atom") {
+      const radius = Math.min(r.w, r.h) / 2 - 8;
+      for (let i = 0; i < t.minus; i++) {
+        const w = (2 * Math.PI * i) / t.minus - Math.PI / 2;
+        ergebnis.push({
+          x: r.x + r.w / 2 + radius * Math.cos(w),
+          y: r.y + r.h / 2 + radius * Math.sin(w) + 5,
+          zeichen: "−",
+        });
+      }
+      return;
+    }
     const ue = props.uebertrag;
     const abgabe = ue && ue.von === idx ? ue.anzahl : 0;
     for (let i = 0; i < t.plus; i++) {
@@ -206,8 +218,20 @@ const knopfZeigen = computed(() => !props.ohneKnopf && props.uebertrag !== undef
   <div class="buehne">
     <svg :viewBox="`0 0 ${W} ${H}`" role="img" :aria-label="name">
       <g v-for="(t, i) in koerper" :key="i">
+        <g v-if="t.form === 'atom'">
+          <circle
+            class="form ring"
+            :cx="rahmen[i]!.mitte"
+            :cy="rahmen[i]!.y + rahmen[i]!.h / 2"
+            :r="Math.min(rahmen[i]!.w, rahmen[i]!.h) / 2 - 8"
+          />
+          <circle class="form kern" :cx="rahmen[i]!.mitte" :cy="rahmen[i]!.y + rahmen[i]!.h / 2" r="17" />
+          <text class="marke" :x="rahmen[i]!.mitte" :y="rahmen[i]!.y + rahmen[i]!.h / 2 + 5" text-anchor="middle">
+            +{{ t.plus }}
+          </text>
+        </g>
         <ellipse
-          v-if="t.form === 'rund'"
+          v-else-if="t.form === 'rund'"
           class="form"
           :cx="rahmen[i]!.mitte"
           :cy="rahmen[i]!.y + rahmen[i]!.h / 2"
@@ -269,6 +293,13 @@ svg {
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
+}
+.form.ring {
+  stroke-dasharray: 3 4;
+  stroke-width: 1;
+}
+.form.kern {
+  stroke-width: 2.5;
 }
 .form.schnipsel {
   stroke-dasharray: 5 3;

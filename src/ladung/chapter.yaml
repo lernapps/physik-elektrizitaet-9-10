@@ -1,4 +1,4 @@
 # yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
 title: Ladung
 summary: Du erklärst, wie sich Körper aufladen, und sagst vorher, ob sie sich anziehen oder abstoßen.
-pages: [elektrische-ladung]
+pages: [elektrische-ladung, kern-huelle-modell, elektrostatische-phaenomene]
