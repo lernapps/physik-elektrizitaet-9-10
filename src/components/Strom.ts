@@ -162,3 +162,27 @@ export function ueberStrich(liste: Elektron[], ms: number, tempo: number, xc: nu
     0,
   );
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// Messreihe: Spannung einstellen, Stromstärke messen
+
+export type Quelle = "draht" | "lampe";
+
+/** Die Stromstärke in A bei der Spannung `u` in V: Draht nach R = ρ · l / A (konstant), Lampe mit krummer Kennlinie. */
+export function messStrom(quelle: Quelle, u: number, material: Material, laenge: number, querschnitt: number): number {
+  return quelle === "lampe" ? lampeStrom(u) : u / drahtWiderstand(material, laenge, querschnitt);
+}
+
+const SCHRITTE = [0.01, 0.02, 0.025, 0.05, 0.1, 0.2, 0.25, 0.5, 1, 2, 2.5, 5, 10, 20];
+/** Der kleinste glatte Skalenendwert, der `x` fasst: 0,25 · 0,5 · 1 · 2 · 2,5 · 5 · 10 und so weiter. */
+export const skalenEnde = (x: number): number => SCHRITTE.find((s) => s >= x) ?? Math.ceil(x);
+
+/** Der Zeiger eines Messgerätes: Winkel in Grad (0 = senkrecht), die Skala geht von −55° bis +55°. */
+export const zeigerWinkel = (wert: number, ende: number): number =>
+  -55 + (110 * Math.min(Math.max(wert, 0), ende)) / ende;
+
+/** Ein Messpunkt: Spannung in V, Stromstärke in A. */
+export interface Punkt {
+  u: number;
+  i: number;
+}

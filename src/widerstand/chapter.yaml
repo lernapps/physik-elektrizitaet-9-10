@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Widerstand und Schaltungen
+summary: Du erklärst den Widerstand mit Elektronen, nimmst Messreihen auf und rechnest den Gesamtwiderstand.
+pages: [wiederholung, widerstand-einflussgroessen, ohmsches-gesetz, wiederholung-schaltungen, gesamtwiderstand]

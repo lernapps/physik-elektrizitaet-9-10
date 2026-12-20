@@ -9,8 +9,8 @@ blocks:
     blocks:
       - type: text
         text: |
-          Du reibst zwei Ballons am Pulli und hältst sie nebeneinander: Sie stoßen sich ab. Nach dieser Seite kannst du
-          sagen, was beim Reiben am Ballon anders wird und ob zwei Körper sich anziehen oder abstoßen.
+          Du reibst zwei Ballons am Pulli und hältst sie nebeneinander: Sie stoßen sich ab. Nach dieser Seite sagst du,
+          was beim Reiben passiert und ob zwei Körper sich anziehen oder abstoßen.
 
           Drücke **Reiben** und sieh hin. Jeder Körper besteht aus Atomen. Im Bild steht ein „+“ für einen Atomrumpf: Er
           trägt positive Ladung und sitzt fest an seinem Platz. Ein „−“ ist ein Elektron mit negativer Ladung und kann
@@ -151,7 +151,7 @@ blocks:
             info: Ladungen addiert man mit Vorzeichen. −3 e und +3 e geben zusammen 0 e, genau wie vorher.
           - text: Er hat vergessen, dass der Pulli beim Reiben auch Ladung verliert.
             correct: false
-            info: Das hat er nicht vergessen, er rechnet beide Körper. Sein Fehler liegt in der Rechnung.
+            info: Er rechnet beide Körper. Sein Fehler liegt in der Rechnung.
           - text: Er hätte Elektronen und „+“ getrennt zählen müssen.
             correct: false
             info: Getrennt zählen ändert die Summe nicht. Entscheidend ist, dass die Vorzeichen mitrechnen.

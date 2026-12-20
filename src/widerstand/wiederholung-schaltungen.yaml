@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: "Das brauchst du hier: Schaltungen"
+description: "Kurz wiederholt: Stromstärke und Spannung in Reihen- und Parallelschaltung."
+recap: [physik/reihenschaltung-groessen, physik/parallelschaltung-groessen]
+blocks:
+  - type: text
+    text: |
+      Für den Gesamtwiderstand brauchst du zwei Regeln aus Teil A:
+
+      - **Größen in der Reihenschaltung:** Ich kann in einer Reihenschaltung Stromstärke und Spannungen vorhersagen, berechnen und messen. Die Stromstärke ist überall gleich, die Spannungen addieren sich.
+      - **Größen in der Parallelschaltung:** Ich kann in einer Parallelschaltung Stromstärken und Spannung vorhersagen, berechnen und messen. Die Spannung ist an jedem Zweig gleich, die Stromstärken addieren sich.
+  - type: self-test
+    question: Zwei Lampen hängen parallel an einer Batterie mit 6 V. Durch die eine fließen 0,2 A, durch die andere 0,3 A. Was gilt?
+    options:
+      - text: An beiden liegen 6 V, aus der Batterie fließen 0,5 A.
+        correct: true
+        info: Parallel hat jeder Zweig die volle Spannung, und die Stromstärken addieren sich.
+      - text: An jeder liegen 3 V, aus der Batterie fließen 0,5 A.
+        correct: false
+        info: Die Spannung teilt sich nur in der Reihenschaltung auf.
+      - text: An beiden liegen 6 V, aus der Batterie fließen 0,3 A.
+        correct: false
+        info: Die Stromstärken in den Zweigen addieren sich zur Stromstärke der Batterie.
+    right: Das reicht für den Gesamtwiderstand.
+    wrong: Lies in Teil A nach, auf lernapps/elektrizitaet. Dann geht es hier weiter.
