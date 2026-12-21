@@ -184,7 +184,7 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
       if (treffer === 0)
         return "Beide Drähte liegen im selben Stromkreis. Was heißt das für die Zahl der Elektronen, die in jeder Sekunde durch jeden Querschnitt müssen, und wie viele haben dort nebeneinander Platz?";
       if (treffer === 1)
-        return "Prüfe die Richtung deines Verhältnisses. In welchem Draht müssen gleich viele Elektronen je Sekunde durch weniger Platz?";
+        return "Prüfe, welcher Draht oben steht (Draht 1) und welcher unten (Draht 2), und in welcher Reihenfolge du die Querschnitte geteilt hast.";
       return "Lies die beiden Querschnitte unter dem Bild ab. Wie hängt bei gleicher Stromstärke das Tempo vom Querschnitt ab? Das steht im Abschnitt „Elektronen wandern, Rümpfe bleiben“.";
   }
 }

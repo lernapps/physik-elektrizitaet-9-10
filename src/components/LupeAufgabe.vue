@@ -4,7 +4,7 @@
 // Explainer. Bei Vorhersagen steht die Lupe still; nach „Prüfen“ läuft sie in Echtzeit los und bleibt am Ende stehen.
 import { computed, ref, watch } from "vue";
 import Elektronenlupe from "./Elektronenlupe.vue";
-import { generate } from "./LupeAufgabe.ts";
+import { check, generate } from "./LupeAufgabe.ts";
 import { zahlLesen } from "./Strom.ts";
 
 const props = defineProps<{
@@ -22,22 +22,23 @@ const emit = defineEmits<{ answer: [number | undefined] }>();
 const task = computed(() => generate(props.seed, props));
 const gewaehlt = ref<number | undefined>(undefined);
 const abspielen = ref(0);
-// nach „Prüfen“ läuft der Vorgang in Echtzeit ab
-watch(
-  () => props.checked,
-  (ja) => {
-    if (ja) abspielen.value += 1;
-  },
-);
+const aktuell = ref<number | undefined>(undefined);
+// erst nach einer richtigen Antwort läuft der Vorgang in Echtzeit ab: nach einer falschen verriete das Bild die Lösung
+const geloest = computed(() => props.checked && check(task.value, aktuell.value));
+watch(geloest, (ja) => {
+  if (ja) abspielen.value += 1;
+});
 // bei zwei Drähten fließt immer 0,3 A: so bleibt das Tempo im Bild unter der Grenze der Lupe und das Verhältnis stimmt
 const spannung = computed(() => (props.art === "dicke" ? (3 * 0.1) / task.value.dicke : 3));
 const text = ref("");
 function eingabe(e: Event): void {
   text.value = (e.target as HTMLInputElement).value;
-  emit("answer", zahlLesen(text.value));
+  aktuell.value = zahlLesen(text.value);
+  emit("answer", aktuell.value);
 }
 function waehlen(i: number): void {
   gewaehlt.value = i;
+  aktuell.value = i;
   emit("answer", i);
 }
 // „elektronen-richtung“ und „dicke“ sind Vorhersagen: die Lupe steht still, bis geprüft ist
@@ -62,7 +63,7 @@ const name = computed(() =>
       v-bind="task.dicke2 === undefined ? {} : { dicke2: task.dicke2 }"
       :ruhend="ruhend"
       :abspielen="abspielen"
-      :ohne-knopf="ruhend && !checked"
+      :ohne-knopf="ruhend && !geloest"
     />
     <p class="legende">Ein Quadrat mit „+“ ist ein Atomrumpf (bleibt am Platz), ein Kreis mit „−“ ein Elektron.</p>
     <label v-if="art === 'dicke'" class="zahl">

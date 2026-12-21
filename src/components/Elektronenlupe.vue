@@ -237,7 +237,7 @@ const unten = computed(() => (zeigt("zaehler") || zeigt("werte") ? 40 : 0));
         </text>
       </g>
       <text v-if="zeigt('zaehler') && modus === 'gleich'" class="beschr" :x="LUPE.x0" :y="hoehe - 24">
-        Am Strich vorbei: {{ zaehler }} Elektronen
+        Am Strich vorbei: {{ zaehler }} {{ zaehler === 1 ? "Elektron" : "Elektronen" }}
       </text>
       <text v-if="zeigt('werte')" class="beschr" :x="LUPE.x0" :y="hoehe - 8">
         {{ MATERIALNAME[material] }}, {{ zahl(laenge, 1) }} m, {{ zahl(dicke, 1) }} mm²: R =
@@ -253,7 +253,7 @@ const unten = computed(() => (zeigt("zaehler") || zeigt("werte") ? 40 : 0));
         <button type="button" :aria-pressed="modus === 'gleich'" @click="modus = 'gleich'">Gleichstrom</button>
         <button type="button" :aria-pressed="modus === 'wechsel'" @click="modus = 'wechsel'">Wechselstrom</button>
       </div>
-      <label v-if="kann('spannung')">
+      <label v-if="kann('spannung') && modus !== 'wechsel'">
         <span>Spannung: {{ zahl(spannung, 0) }} V</span>
         <input v-model.number="spannung" type="range" min="1" max="12" step="1" />
       </label>

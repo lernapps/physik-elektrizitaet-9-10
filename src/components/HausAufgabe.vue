@@ -5,7 +5,7 @@
 // Reihe nach ein, in Echtzeit, und die Sicherung löst aus oder nicht.
 import { computed, ref, watch } from "vue";
 import Haus from "./Haus.vue";
-import { generate } from "./HausAufgabe.ts";
+import { check, generate } from "./HausAufgabe.ts";
 import { zahl, zahlLesen } from "./Strom.ts";
 
 const props = defineProps<{
@@ -24,25 +24,27 @@ const task = computed(() => generate(props.seed, props));
 const text = ref("");
 const gewaehlt = ref<number | undefined>(undefined);
 const abspielen = ref(0);
-watch(
-  () => props.checked,
-  (ja) => {
-    if (ja && props.art === "ausloesen") abspielen.value += 1;
-  },
-);
+const aktuell = ref<number | undefined>(undefined);
+// erst nach einer richtigen Antwort schalten die Geräte der Reihe nach ein: nach einer falschen verriete das Bild die Lösung
+const geloest = computed(() => props.checked && check(task.value, aktuell.value));
+watch(geloest, (ja) => {
+  if (ja && props.art === "ausloesen") abspielen.value += 1;
+});
 function eingabe(e: Event): void {
   text.value = (e.target as HTMLInputElement).value;
-  emit("answer", zahlLesen(text.value));
+  aktuell.value = zahlLesen(text.value);
+  emit("answer", aktuell.value);
 }
 function waehlen(i: number): void {
   gewaehlt.value = i;
+  aktuell.value = i;
   emit("answer", i);
 }
 const geraete = computed(() =>
   task.value.geraete.map((g) => ({ name: g.name, watt: g.watt, an: props.art !== "ausloesen", stunden: 0 })),
 );
 const zeigen = computed<("strom" | "sicherung" | "kosten")[]>(() =>
-  props.art === "ausloesen" && props.checked ? ["strom", "sicherung"] : [],
+  props.art === "ausloesen" && geloest.value ? ["strom", "sicherung"] : [],
 );
 const einheit = computed(() => (props.art === "kosten" ? "€" : "A"));
 </script>

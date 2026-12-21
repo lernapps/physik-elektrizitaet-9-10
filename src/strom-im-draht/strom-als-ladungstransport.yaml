@@ -22,8 +22,11 @@ blocks:
           In Klasse 5 bis 8 hast du den Strom als Pfeil von + nach − gezeichnet. Dieser Pfeil ist die technische
           Stromrichtung. Die Lupe zeigt jetzt, dass die Elektronen genau andersherum wandern, von − nach +.
 
-          Stelle mit dem Regler die Spannung ein und sieh zu, was die Elektronen tun. Schalte danach auf
-          **Wechselstrom** um und vergleiche.
+          Stelle mit dem Regler 3 V ein und zähle am Strich, wie viele Elektronen in 10 Sekunden vorbeikommen. Mit
+          „Anhalten“ und „Eine Sekunde weiter“ kannst du Schritt für Schritt zählen. Stelle dann 6 V ein und zähle wieder:
+          Was ändert sich? Schalte danach auf **Wechselstrom** um und vergleiche. Die Lupe zeigt die Wanderung viel
+          schneller, als sie wirklich ist, sonst sähe man nichts; das Pendeln beim Wechselstrom zeigt sie dagegen
+          verlangsamt.
       - type: vue-component
         id: lupe
         component: Elektronenlupe
@@ -46,10 +49,10 @@ blocks:
     blocks:
       - type: text
         text: |
-          Ein Metall besteht aus Atomrümpfen, die fest in einem Gitter sitzen. Dazwischen gibt es Elektronen, die sich
+          Ein Metall besteht aus Atomrümpfen, die fest in einem regelmäßigen Muster sitzen, dem **Gitter**. Dazwischen gibt es Elektronen, die sich
           bewegen können. Legt man eine Spannung an, wandern sie alle zum Pluspol: Das ist der elektrische Strom. Er ist
           also **Ladung, die sich bewegt**. Die Stromstärke sagt, wie viel Ladung $Q$ in der Zeit $t$ an einer Stelle
-          vorbeikommt.
+          vorbeikommt. Das zählt der Strich in der Lupe: Doppelt so viele Elektronen je Sekunde heißt doppelte Stromstärke.
       - type: formula
         formula: 'I = \frac{Q}{t}'
       - type: text
@@ -58,7 +61,7 @@ blocks:
           Elementarladung von der Seite „Elektrische Ladung“ zählst du die Elektronen: Bei 1 A kommen in jeder Sekunde
           $1\,\text{C} : (1{,}6 \cdot 10^{-19}\,\text{C}) = 6{,}25 \cdot 10^{18}$ Elektronen vorbei, das sind 6,25 Trillionen. Die Elektronen sind
           dabei **langsam**, oft nur Bruchteile eines Millimeters pro Sekunde. Die Lampe leuchtet trotzdem sofort. Der Draht
-          ist voll von Elektronen. Schaltest du ein, setzen sich alle fast gleichzeitig in Bewegung. Bei gleicher Stromstärke gehen in jeder Sekunde an jeder Stelle gleich viele Elektronen vorbei. In einem dünneren Draht aus demselben Metall müssen sie dafür schneller sein: Halber Querschnitt, doppeltes Tempo. Das Tempo verhält sich umgekehrt wie der Querschnitt.
+          ist voll von Elektronen. Schaltest du ein, setzen sich alle fast gleichzeitig in Bewegung. Bei gleicher Stromstärke gehen in jeder Sekunde an jeder Stelle gleich viele Elektronen vorbei. Darum zeigt ein Amperemeter an jeder Stelle des Kreises dieselbe Stromstärke. Die Elektronen wandern im geschlossenen Kreis: Keines geht verloren, keines kommt hinzu, der Draht bleibt so schwer wie vorher. In einem dünneren Draht aus demselben Metall müssen sie dafür schneller sein: Halber Querschnitt, doppeltes Tempo. Das Tempo verhält sich umgekehrt wie der Querschnitt.
       - type: note
         title: Merke
         blocks:
@@ -164,7 +167,7 @@ blocks:
         options:
           - text: Ein Elektron läuft so schnell wie das Licht von der Batterie zur Lampe.
             correct: false
-            info: Elektronen im Draht sind sehr langsam. Es ist die Energie, die sich schnell ausbreitet, nicht ein einzelnes Elektron.
+            info: Elektronen im Draht sind sehr langsam. Kein einzelnes Elektron muss den ganzen Weg laufen.
           - text: Der Draht ist überall voll von Elektronen, und alle setzen sich gleichzeitig in Bewegung.
             correct: true
             info: Die Elektronen im Draht und im Glühfaden fangen alle zugleich an zu wandern. Keines muss von der Batterie bis zur Lampe laufen.
@@ -185,9 +188,9 @@ blocks:
           - text: Ja, denn die pendelnden Elektronen geben im Gerät laufend Energie ab.
             correct: true
             info: Auch wer nur hin und her geht, kann Energie übertragen, so wie ein Seil, das man hin und her schüttelt.
-          - text: Nein, nur mit einem Gleichrichter dahinter kommt Energie im Gerät an.
+          - text: Nein, erst müssen die Elektronen aus dem Kraftwerk ankommen.
             correct: false
-            info: Ein Gleichrichter wird für manche Geräte gebraucht, aber Glühlampe oder Toaster laufen direkt an Wechselstrom.
+            info: Kein Elektron reist vom Kraftwerk bis zu dir. Lies nach, was die Elektronen im Draht bei Wechselstrom tun.
           - text: Ja, denn bei Wechselstrom wandern die Elektronen zusätzlich noch zum Gerät.
             correct: false
             info: Bei Wechselstrom gibt es keine Wanderung zum Gerät. Die Elektronen pendeln um ihren Platz.
