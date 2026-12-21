@@ -201,3 +201,58 @@ Bewusst gelassen:
 | `lampe-sofort`, `wechselstrom-energie` mit Wasserbild und Alltag lösbar | Fehlvorstellungen der Stufe (Elektronen so schnell wie Licht, Strom wird verbraucht); die Zuordnung `begriffe-zuordnen` prüft dieselben Gedanken als Erklärung |
 | Elektronen decken teils das „+“ der Rümpfe ab | Wie Runde 1: Elektronen bewegen sich zwischen den Rümpfen |
 | Einheit rutscht bei 360 px unter das Feld | Layout der Laufzeit |
+
+## Kapitel Widerstand und Schaltungen, Leistung, Energie und Sicherungen
+
+Fachprüfung (beide Kapitel):
+
+| Fund | Behebung |
+|---|---|
+| „Das ohmsche Gesetz R = U / I als Rechnung bleibt richtig“: R = U : I ist die Festlegung, das Gesetz sagt „R konstant“ | Text und Wiederholung getrennt: $R = U : I$ gilt immer, das ohmsche Gesetz heißt „R bleibt gleich“ |
+| 16-A-Sicherung löst bei kleiner Überlast in Wirklichkeit erst nach bis zu einer Stunde aus (1,13 · In) | Text: bis etwa 18 A bis zu einer Stunde, bei viel Überlast Sekunden, Kurzschluss sofort; `loest-aus` fragt „überlastet“, nicht „löst aus“; Info `kueche-leitung` angepasst; Bild bleibt beim Modell 2 s (genannt) |
+| `lampe-finden`: Frage nannte „eine Glühlampe“, Antwort manchmal „keine“ | „Höchstens eines davon ist eine Glühlampe“ |
+| Rückmeldungen nannten die richtige Option (`kurzschluss`, `schutz-mensch`, `dicker-draht`, `lampe-einschalten`, `effektivwert`) | Umformuliert auf den Gedanken der Seite |
+| `effektivwert`, `kurzschluss`: Wiederholung | Transfer: Bauteil hält 300 V aus (Höchstwert 325 V); Kurzschlussstrom aus 0,25 Ω an 230 V (920 A) |
+| „wird er so heiß“, „Aus der Formel“ | „sie“, „In der Formel“ |
+
+Laientest Widerstand:
+
+| Fund | Behebung |
+|---|---|
+| Kennlinien von Draht und Lampe mit verschiedener Achse: die Lampe sah steiler aus | Feste Skala 1 A (`stromSkala`) auf der Seite zum ohmschen Gesetz; Merke: vergleichen nur bei derselben Achse |
+| Lupe: Elektronen werden mit der Länge langsamer, Text sagte „nur die Werte ändern sich“ | Text erklärt: halber Strom bei doppelter Länge |
+| „Querschnitt, also die Dicke“, „doppelt so dick“ | Querschnitt als Schnittfläche in mm²; „doppelter Querschnitt (nicht doppelter Durchmesser)“ |
+| Doppelte Sätze (Temperatur, „stellt sich nicht anders ein“) | Gestrichen beziehungsweise klar formuliert |
+| `widerstand-aus-diagramm`: Punkte zwischen den Strichen | Frage: Punkt auf einem Teilstrich wählen |
+| `parallel-gesamt`: Kehrwert vergessen bekam nur den allgemeinen Text | Eigener Fehler mit Rückmeldung |
+
+Laientest Haushalt:
+
+| Fund | Behebung |
+|---|---|
+| Amperemeter bis 25 A auf der Leistungsseite: Lampe und Fernseher bewegen den Zeiger kaum | Skala 5 A (`skala`) auf dieser Seite |
+| Balken „Hitze der Leitung“ leer unter 16 A, gegen „Wärmewirkung“ | Balken heißt „Überhitzung“, Text: warm immer ein wenig, zu heiß erst über 16 A |
+| Kurzschluss: Zeiger schlägt nicht aus, Text „lag weit über der Skala“ | Text: schneller, als der Zeiger ausschlagen kann |
+| „Das ist die Leistung von der letzten Seite“: P = E : t stand auf der Wiederholung | Verweis auf die Wiederholung; kWh als Energie von 1 kW in 1 h definiert |
+| Rundung nicht genannt (`strom-der-geraete`, `kosten-berechnen`) | „auf eine Stelle nach dem Komma“, „auf den Cent genau“ |
+| `router-foehn`: „dreihundertmal“ gegen „zweihundertmal“ verriet die Antwort | Gleich gebaute Begründungen ohne Zahlen |
+| Kosten-Karte „Typenschild“ mit Preis und Zeitraum | „Angaben zum Gerät“ |
+| `loest-aus`: Vorzeichenfehler ohne Hinweis | Rückmeldung nennt das Vorzeichen |
+| „Im Bild lenken die Atomrümpfe“ auf einer Seite ohne Lupe | „In der Elektronen-Lupe“ |
+
+Bewusst gelassen:
+
+| Fund | Grund |
+|---|---|
+| Energie-Übungen mit $E = P \cdot t$ aus der Wiederholung lösbar | Die Wiederholung ist die Voraussetzung `leistung` (Karte); der Baustein ist das Rechnen in kWh mit Umrechnung, die naiven Löser (Minuten als Stunden, Watt als kW, gleiche Zeit) liegen ≥ 70 % falsch |
+| `widerstand-aus-diagramm`, `lampe-grenze`, `ohm-immer` mit $R = U : I$ aus der Wiederholung lösbar | $R = U : I$ ist Voraussetzung; die Seite lehrt das Lesen des Diagramms, die Grenze des Gesetzes und den Vergleich zweier Punkte (`ohm-immer`: Gerade ohne Ursprung, Lampe) |
+| `zweiter-widerstand`, `reihe-groesser` mit den Regeln der Wiederholung lösbar | Gleiche Begründung; beide sind Rückwärtsaufgaben über zwei Schritte |
+| Lösungswege ohne Zwischenwerte | Schritte eines `generated` dürfen nur gezogene Werte nennen (Laufzeit) |
+| Selbsttests der Wiederholungsseiten verraten die Regel | Wiederholungsseiten wiederholen Bekanntes, der Selbsttest wird nicht geprüft |
+| Kleine Schrift in Diagrammen bei 360 px | Wie Runde 1, mindestens 11 px im SVG-Maß |
+
+## Alter gespeicherter Stand
+
+Geprüft im Browser: Die alte Fassung (`main`) gebaut, alle zehn Seiten mit Übungen bedient (Auswahl, Zahlen, Prüfen),
+Speicher übernommen und die neue Fassung geladen. Der Explainer speichert nur `lernapps:…:read`, keine Antworten. Alle
+Seiten laden mit allen Übungen, keine Fehler in der Konsole.

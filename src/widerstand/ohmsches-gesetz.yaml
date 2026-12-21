@@ -23,9 +23,10 @@ blocks:
           name: Eine Messreihe mit Voltmeter, Amperemeter und U-I-Diagramm. Du wählst einen Draht oder eine Glühlampe.
           quelle: draht
           material: konstantan
-          laenge: 2
-          dicke: 0.2
+          laenge: 4
+          dicke: 0.1
           stellbar: [quelle]
+          stromSkala: 1
         nojs: |
           Eine Messreihe mit Voltmeter und Amperemeter (Zeiger und Skala) und einem U-I-Diagramm. Bei einem Draht liegen die
           Punkte auf einer Geraden durch den Ursprung: Doppelte Spannung, doppelte Stromstärke. Bei einer Glühlampe liegen
@@ -38,13 +39,13 @@ blocks:
         text: |
           Die Linie durch die Messpunkte heißt **Kennlinie**. Bei einem Metalldraht ist sie eine **Gerade durch den Ursprung**: Die
           Stromstärke ist proportional zur Spannung: doppelte Spannung, doppelte Stromstärke. Der Quotient aus Spannung und Stromstärke ist immer gleich, es
-          ist der Widerstand. Das ist das **ohmsche Gesetz**, es gilt für einen Metalldraht bei gleicher Temperatur. Kleine Stromstärken gibt man in Milliampere (mA) an: 1000 mA sind 1 A.
+          ist der Widerstand. Das ist das **ohmsche Gesetz**. Kleine Stromstärken gibt man in Milliampere (mA) an: 1000 mA sind 1 A.
       - type: formula
         formula: 'R = \frac{U}{I} = \text{konstant}'
       - type: text
         text: |
           Im Elektronenbild: Mit der doppelten Spannung wandern die Elektronen doppelt so schnell. Es kommen doppelt so viele
-          pro Sekunde vorbei, die Stromstärke verdoppelt sich. Der Draht stellt sich dabei nicht anders ein.
+          pro Sekunde vorbei, die Stromstärke verdoppelt sich. Der Widerstand des Drahtes bleibt dabei gleich.
 
           **Grenze des Gesetzes:** Es gilt für Metalldrähte bei **gleicher Temperatur**. Eine Glühlampe wird mit der Spannung heißer.
           Die Atomrümpfe schwingen stärker und lenken die Elektronen öfter ab. Der Widerstand wächst, die Kennlinie ist **gekrümmt**.
@@ -55,7 +56,8 @@ blocks:
           - type: text
             text: |
               Ein Bauteil heißt **ohmsch**, wenn seine Kennlinie eine Gerade durch den Ursprung ist. Ein steilerer Verlauf heißt
-              kleinerer Widerstand: bei gleicher Spannung fließt mehr Strom.
+              kleinerer Widerstand: bei gleicher Spannung fließt mehr Strom. Vergleichen kannst du das nur im selben Diagramm
+              mit derselben Achse.
   - type: section
     id: uebung
     title: Übung
@@ -76,7 +78,7 @@ blocks:
         component: MessreiheAufgabe
         props:
           art: widerstand
-          frage: Lies im Diagramm einen Messpunkt ab und berechne daraus den Widerstand des Drahtes.
+          frage: Lies im Diagramm einen Messpunkt ab, der genau auf einem Teilstrich liegt, und berechne daraus den Widerstand des Drahtes.
         examples:
           accepted:
             - { answer: 125, seed: 1 }

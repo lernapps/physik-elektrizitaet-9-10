@@ -13,8 +13,11 @@ blocks:
           Widerstand ändert, wenn man den Draht länger, dicker oder aus einem anderen Stoff macht.
 
           In der Lupe ist ein Quadrat mit „+“ ein Atomrumpf (bleibt am Platz) und ein Kreis mit „−“ ein Elektron. Die Lupe ist
-          an 3 V angeschlossen. Ändere den **Querschnitt**, also die Dicke des Drahtes: Es laufen mehr Elektronen nebeneinander, ihr Tempo bleibt gleich, und die Stromstärke wächst. Ändere dann die **Länge**: Das Bild zeigt immer dasselbe Stück, nur die Werte unter dem Bild
-          ändern sich. Der Draht ist aus Konstantan, einer Mischung aus Metallen (Legierung), die den Strom schlecht leitet.
+          an 3 V angeschlossen. Ändere den **Querschnitt**: Das ist die Fläche, die du siehst, wenn du den Draht quer durchschneidest, in
+          mm². Mit größerem Querschnitt laufen mehr Elektronen nebeneinander, ihr Tempo bleibt bei derselben Spannung gleich,
+          und die Stromstärke wächst. Ändere dann die **Länge**: Das Bild zeigt immer dasselbe Stück. Bei doppelter Länge
+          fließt bei derselben Spannung nur der halbe Strom, darum laufen die Elektronen im Bild langsamer.
+          Der Draht ist aus Konstantan, einer Mischung aus Metallen (Legierung), die den Strom schlecht leitet.
       - type: vue-component
         id: lupe-draht
         component: Elektronenlupe
@@ -40,7 +43,7 @@ blocks:
 
           - **Länge $l$:** doppelt so lang, doppelt so viel Widerstand. Die Elektronen müssen an doppelt so vielen Atomrümpfen vorbei,
             auch wenn die Lupe nur ein Stück zeigt.
-          - **Querschnitt $A$:** doppelt so dick, halb so viel Widerstand. Es gibt doppelt so viele Wege nebeneinander.
+          - **Querschnitt $A$:** doppelter Querschnitt (nicht doppelter Durchmesser), halber Widerstand. Es gibt doppelt so viele Wege nebeneinander.
           - **Material:** Jeder Stoff hat seinen **spezifischen Widerstand** $\rho$ (gesprochen „rho“): den Widerstand eines Drahtes
             von 1 m Länge und 1 mm² Querschnitt, in Ω · mm² / m. Kupfer leitet gut, Konstantan schlecht.
       - type: formula

@@ -72,6 +72,8 @@ blocks:
         mistakes:
           - value: "a + b"
             message: Du hast die Widerstände addiert. Das gilt nur in der Reihenschaltung. Parallel ist der Gesamtwiderstand kleiner als jeder einzelne.
+          - value: "(a + b) / (a * b)"
+            message: Das ist der Kehrwert 1 durch R. Der Gesamtwiderstand ist davon noch einmal der Kehrwert.
           - value: "(a + b) / 2"
             message: Du hast den Mittelwert genommen. Der Gesamtwiderstand parallel ist kleiner als der kleinste Einzelwiderstand.
         hint: Die Formel für parallele Widerstände steht im Abschnitt „Reihe und parallel“.

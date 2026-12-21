@@ -22,6 +22,8 @@ const props = defineProps<{
   dicke?: number;
   /** Was Lernende ändern dürfen. */
   stellbar?: Stell[];
+  /** Feste Skala des Amperemeters und der I-Achse in A, damit Kennlinien verschiedener Bauteile vergleichbar bleiben. */
+  stromSkala?: number;
   /** Spannung am Ende der Achse in V. */
   umax?: number;
   /** Nur das Diagramm mit diesen Punkten (Spannung in V, Stromstärke in der Einheit der Achse). */
@@ -55,8 +57,10 @@ watch([quelle, material, laenge, dicke], () => {
 
 const strom = computed(() => messStrom(quelle.value, u.value, material.value, laenge.value, dicke.value));
 // Der Skalenendwert des Amperemeters passt zum Bauteil: bei der höchsten Spannung noch im Bereich
-const stromEnde = computed(() =>
-  skalenEnde(messStrom(quelle.value, umax.value, material.value, laenge.value, dicke.value) * 1.05),
+const stromEnde = computed(
+  () =>
+    props.stromSkala ??
+    skalenEnde(messStrom(quelle.value, umax.value, material.value, laenge.value, dicke.value) * 1.05),
 );
 
 function aufnehmen(): void {
