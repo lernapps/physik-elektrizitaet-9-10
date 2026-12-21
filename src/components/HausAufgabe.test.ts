@@ -12,9 +12,9 @@ const gen = (art: Art, seed: number): Task => generate(seed, props(art));
 
 pruefeAufgabe<Task, Props, Answer>("HausAufgabe", modul, ARTEN, props);
 
-test("ausloesen: die Summe liegt nahe an 3680 W, nie zu nah; beide Antworten kommen vor; die Optionen sind gemischt", () => {
+test("ausloesen: Antwort ist Stromstärke minus 16 A; beide Seiten kommen vor; keine Antwort öfter als 30 %", () => {
   const ja = new Set<string>();
-  const plaetze = new Set<number>();
+  const haeufig = new Map<number, number>();
   for (const seed of seeds) {
     const t = gen("ausloesen", seed);
     const summe = t.geraete.reduce((s, g) => s + g.watt, 0);
@@ -23,13 +23,13 @@ test("ausloesen: die Summe liegt nahe an 3680 W, nie zu nah; beide Antworten kom
     expect(t.geraete.length).toBeGreaterThanOrEqual(3);
     expect(new Set(t.geraete.map((g) => g.name)).size).toBe(t.geraete.length);
     ja.add(String(t.daten["ja"]));
-    plaetze.add(t.richtig);
-    expect(t.optionen[t.richtig]).toContain(summe > GRENZE_W ? "Ja, die Stromstärke" : "Nein, die Stromstärke");
-    // kein Einzelgerät braucht schon 16 A
+    expect(t.richtig).toBeCloseTo(Math.round((gesamtStrom(t.geraete.map((g) => g.watt)) - 16) * 10) / 10, 9);
+    expect(Math.sign(t.richtig)).toBe(summe > GRENZE_W ? 1 : -1);
     expect(Math.max(...t.geraete.map((g) => g.watt))).toBeLessThan(GRENZE_W);
+    haeufig.set(t.richtig, (haeufig.get(t.richtig) ?? 0) + 1);
   }
   expect(ja.size).toBe(2);
-  expect(plaetze.size).toBe(4);
+  expect(Math.max(...haeufig.values()) / seeds.length).toBeLessThanOrEqual(0.3);
 });
 
 test("strom: die Antwort ist die Summe der Typenschilder durch 230 V, auf 0,1 A gerundet", () => {
@@ -54,7 +54,7 @@ test("kosten: ganze Cent, Preis je kWh, die Leistung wird durch 1000 geteilt", (
 
 test("die Rückmeldung nennt Watt und Ampere, Kilowatt, Addieren und den Preis, ohne die Lösung", () => {
   const a = gen("ausloesen", 1);
-  expect(reason(a, a.daten["watt"] as number)).toContain("Watt und Ampere");
+  expect(reason(a, naiv(a))).toContain("Watt und Ampere");
   const s = gen("strom", 1);
   expect(reason(s, naiv(s))).toContain("1000");
   const k = gen("kosten", 1);

@@ -45,11 +45,15 @@ const props = defineProps<{
   abspielen?: number;
   /** Blendet den Knopf „Sicherung wieder einschalten“ aus. */
   ohneKnopf?: boolean;
+  /** Zeigt den Knopf „Kurzschluss“: die Drähte der Leitung berühren sich, die Sicherung löst sofort aus. */
+  kurzschluss?: boolean;
 }>();
 
 const an = ref<boolean[]>(props.geraete.map((g) => g.an));
 const stunden = ref<number[]>(props.geraete.map((g) => g.stunden));
 const zustand = ref<HausZustand>(START);
+// ein Kurzschluss: der Widerstand ist fast null, die Stromstärke weit über der Skala, die Sicherung trennt sofort
+const kurz = ref(false);
 watch(
   () => props.geraete,
   (g) => {
@@ -109,7 +113,13 @@ function umschalten(i: number): void {
   if (!props.stellbar || zustand.value.ausgeloest) return;
   an.value = an.value.map((a, k) => (k === i ? !a : a));
 }
+function kurzschliessen(): void {
+  if (zustand.value.ausgeloest) return;
+  kurz.value = true;
+  zustand.value = { ueberlast: 0, ausgeloest: true };
+}
 function wieder(): void {
+  kurz.value = false;
   zustand.value = START;
   an.value = props.geraete.map(() => false);
 }
@@ -198,7 +208,14 @@ const monatsKosten = computed(() => kosten(kwh.value, preis.value));
         </label>
       </li>
     </ul>
+    <p v-if="kurz" class="leise" role="status">
+      Kurzschluss: Die Stromstärke lag weit über dem Ende der Skala. Die Sicherung hat sofort ausgelöst, bevor die
+      Leitung warm werden konnte.
+    </p>
     <div v-if="zeigt('sicherung') && stellbar && !ohneKnopf" class="knoepfe">
+      <button v-if="kurzschluss" type="button" :disabled="zustand.ausgeloest" @click="kurzschliessen">
+        Kurzschluss: Drähte der Leitung berühren sich
+      </button>
       <button type="button" :disabled="!zustand.ausgeloest" @click="wieder">
         Sicherung einschalten, alle Geräte aus
       </button>

@@ -114,20 +114,38 @@ blocks:
             message: Das ist die Leistung. Gefragt ist die Energie in drei Minuten, nicht in einer Stunde.
         explanation: "3 Minuten sind 0,05 Stunden, also 2000 W · 0,05 h = 100 Wh."
         hint: Rechne die drei Minuten in Stunden um. Die Formel für die Energie steht im Abschnitt „Energie ist Leistung mal Zeit“.
-      - type: single-choice
+      - type: generated
         id: kw-kwh
-        text: Auf der Stromrechnung steht „1520 kWh“. Was ist das?
+        given:
+          p1: { oneOf: [800, 1000, 1200, 1500, 2000] }
+          t1: { oneOf: [3, 4, 5, 6, 10, 12] }
+          p2: { oneOf: [40, 50, 60, 100, 150, 200] }
+        where: ["decimals(p1 * t1 / p2) <= 1", "p1 * t1 / p2 <= 300"]
+        task:
+          text: "Ein Wasserkocher mit {{p1}} W läuft {{t1}} Minuten. Wie viele Minuten muss eine Lampe mit {{p2}} W leuchten, damit sie dieselbe Energie umwandelt?"
+        answer: { value: "p1 * t1 / p2", compare: { number: { format: decimal, decimals: 1, unit: min } } }
+        mistakes:
+          - value: "t1"
+            message: Gleich lange heißt nicht gleich viel Energie. Die Energie hängt auch von der Leistung ab.
+          - value: "p2 * t1 / p1"
+            message: Prüfe die Richtung. Braucht das Gerät mit der kleineren Leistung mehr oder weniger Zeit für dieselbe Energie?
+        hint: Rechne die Energie des Wasserkochers aus, $E = P \cdot t$. Dieselbe Energie soll die Lampe umwandeln.
+        steps:
+          - "$E = {{p1}}\\,\\text{W} \\cdot {{t1}}\\,\\text{min}$. Für die Lampe: $t = E : P = {{p1}} \\cdot {{t1}} : {{p2}} = {{answer}}$ Minuten."
+      - type: single-choice
+        id: router-foehn
+        text: "Ein WLAN-Router mit 10 W läuft Tag und Nacht. Ein Föhn mit 2000 W läuft jeden Tag 5 Minuten. Welches Gerät wandelt in einem Jahr mehr Energie um?"
         options:
-          - text: Die Leistung, mit der der Haushalt in einem Jahr Strom bezog.
+          - text: Der Föhn, denn seine Leistung ist zweihundertmal so groß.
             correct: false
-            info: Leistung wird in W oder kW gemessen, nicht in kWh.
-          - text: Die Stromstärke, mit der der Haushalt das Netz belastet hat.
+            info: Die Leistung allein sagt nichts über die Energie. Es kommt auch darauf an, wie lange ein Gerät läuft.
+          - text: Beide gleich viel, denn beide laufen jeden Tag.
             correct: false
-            info: Die Stromstärke wird in A gemessen. Eine kWh ist Leistung mal Zeit.
-          - text: Die Energie, die der Haushalt in einem Jahr umgewandelt hat.
+            info: Jeden Tag laufen heißt nicht gleich lange laufen. Rechne für beide Geräte E = P · t für einen Tag.
+          - text: Der Router, denn er läuft fast dreihundertmal so lange.
             correct: true
-            info: Kilowattstunden sind eine Einheit der Energie, so wie Joule.
-          - text: Die Menge Strom, die im Haus verbraucht und nicht mehr da ist.
+            info: "Am Tag: Router 10 W · 24 h = 240 Wh, Föhn 2000 W · 1/12 h ≈ 167 Wh. Übers Jahr gilt dasselbe Verhältnis."
+          - text: Das lässt sich ohne den Strompreis nicht entscheiden.
             correct: false
-            info: Strom wird nicht verbraucht. Die Elektronen bleiben im Draht, die Energie wird umgewandelt.
-        explanation: Eine kWh ist Energie, nämlich ein Kilowatt, eine Stunde lang.
+            info: Der Preis ändert die Kosten, nicht die Energie. Die Energie folgt aus Leistung und Zeit.
+        explanation: "Energie ist Leistung mal Zeit. Der Router hat wenig Leistung, läuft aber 24 Stunden; der Föhn viel Leistung, aber nur 5 Minuten."

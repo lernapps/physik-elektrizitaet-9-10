@@ -1,0 +1,7 @@
+# Heizdraht eines Föhns an 230 V: Leistung p in W und Widerstand r in Ω, r = 230 · 230 : p.
+- { p: 460, r: 115 }
+- { p: 575, r: 92 }
+- { p: 920, r: 57.5 }
+- { p: 1150, r: 46 }
+- { p: 1840, r: 28.75 }
+- { p: 2300, r: 23 }

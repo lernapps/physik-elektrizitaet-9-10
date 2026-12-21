@@ -13,8 +13,9 @@ blocks:
           dieser Seite erklärst du, warum, und sagst vorher, wann eine Sicherung auslöst.
 
           Schalte im Bild die Geräte nacheinander ein. Beobachte das Amperemeter, die Hitze der Leitung und die Sicherung. Finde
-          eine Auswahl von Geräten, die die Sicherung auslösen lässt, und eine, die sie knapp nicht auslöst. Der Knopf unten
-          schaltet die Sicherung wieder ein und alle Geräte aus.
+          eine Auswahl von Geräten, die die Sicherung auslösen lässt, und eine, die sie knapp nicht auslöst. Drücke danach
+          einmal **Kurzschluss** und vergleiche: Wie schnell löst die Sicherung jetzt aus, und wie heiß wird die Leitung?
+          Der Knopf „Sicherung einschalten“ schaltet sie wieder ein und alle Geräte aus.
       - type: vue-component
         id: haus-sicherung
         component: Haus
@@ -29,6 +30,7 @@ blocks:
             - { name: Leselampe, watt: 60, an: false, stunden: 0 }
           stellbar: true
           zeigen: [strom, sicherung]
+          kurzschluss: true
         nojs: |
           Sechs Geräte hängen parallel an einer Leitung mit einer 16-A-Sicherung an 230 V: Fernseher (150 W), Toaster (800 W),
           Staubsauger (1600 W), Wasserkocher (2000 W), Heizlüfter (2000 W) und Leselampe (60 W). Zusammen dürfen sie nicht mehr
@@ -48,7 +50,13 @@ blocks:
       - type: text
         text: |
           **Kurzschluss:** Verbindet man die beiden Drähte der Leitung ohne Gerät dazwischen, ist der Widerstand sehr klein. Nach
-          $I = U / R$ fließt ein sehr großer Strom. Die Sicherung löst dann sofort aus.
+          $I = U / R$ fließt ein sehr großer Strom. Die Sicherung löst dann sofort aus, noch bevor die Leitung warm wird.
+
+          **Zwei Arten von Sicherung:** In alten Häusern sitzt eine **Schmelzsicherung**. In ihr steckt ein dünner Draht, der
+          bei zu großem Strom durchschmilzt; danach muss man sie durch eine neue ersetzen. Heute sitzt im Sicherungskasten
+          meist ein **Leitungsschutzschalter**. Er schaltet bei Überlast nach einer Weile ab (ein Bimetall wird warm und biegt
+          sich) und bei einem Kurzschluss sofort (ein Elektromagnet zieht den Schalter auf). Man schaltet ihn mit dem Hebel
+          wieder ein.
       - type: note
         title: Merke
         blocks:
@@ -66,12 +74,12 @@ blocks:
         component: HausAufgabe
         props:
           art: ausloesen
-          frage: Alle Geräte der Liste laufen gleichzeitig an einer Steckdosenleiste. Die Leitung ist mit 16 A abgesichert. Löst die Sicherung aus?
+          frage: "Alle Geräte der Liste laufen gleichzeitig an einer Steckdosenleiste, die Leitung ist mit 16 A abgesichert. Um wie viel Ampere liegt die Stromstärke in der Leitung über 16 A? Bleibt sie darunter, gib die Zahl mit Minus an. Daran siehst du, ob die Sicherung auslöst."
         examples:
           accepted:
-            - { answer: 0, seed: 1 }
+            - { answer: -2, seed: 1 }
           rejected:
-            - { answer: 1, seed: 1 }
+            - { answer: 2, seed: 1 }
       - type: single-choice
         id: kueche-leitung
         text: "In einer Küche laufen Toaster (800 W) und Mikrowelle (1200 W) an einer Leitung mit 16-A-Sicherung. Der Wasserkocher (2000 W) soll dazu. Was ist sinnvoll?"

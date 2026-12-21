@@ -77,3 +77,16 @@ test("im Modus kosten stehen Stunden je Gerät und die Rechnung über 30 Tage", 
   expect(html).toContain("33,6 €");
   expect(html).not.toContain("<svg");
 });
+
+test("Kurzschluss: der Knopf steht nur mit `kurzschluss` da", async () => {
+  const mit = await render({
+    name: "Haus",
+    geraete: [toaster],
+    stellbar: true,
+    zeigen: ["strom", "sicherung"],
+    kurzschluss: true,
+  });
+  expect(mit).toContain("Kurzschluss: Drähte der Leitung berühren sich");
+  const ohne = await render({ name: "Haus", geraete: [toaster], stellbar: true, zeigen: ["strom", "sicherung"] });
+  expect(ohne).not.toContain("Kurzschluss");
+});
