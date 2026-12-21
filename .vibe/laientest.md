@@ -168,3 +168,36 @@ Bewusst gelassen:
 | `blitz-ablauf` (Türklinke) aus der Geschichte zu ordnen | Reihenfolge braucht den Influenz-Schritt der Seite; die Laufzeit meldet nur, wie viele am Platz sind |
 | Nach falscher Antwort zeigt die Laufzeit die `info` aller Optionen | Verhalten des Explainers; die `info` nennen den Grund, nicht „richtig“ |
 | Kleine Schrift der Ladungsbühne bei 360 px | Mindestens 11 px wie in Runde 1; Zoom des Browsers |
+
+## Kapitel Strom im Draht
+
+Fachprüfung:
+
+| Fund | Behebung |
+|---|---|
+| „an der Steckdose ein Fünfzigstel davon“: bei 50 Hz ist es ein Hundertstel von 2 s | „ein Hundertstel davon (0,02 s)“ |
+| „Halber Querschnitt, doppeltes Tempo“ ohne Bedingung | „aus demselben Metall“ |
+| „Seite 1“ ist in diesem Kapitel die Wiederholung | „Seite ‚Elektrische Ladung‘“; Link https |
+| `richtung-der-elektronen`, `technische-richtung`: richtige Option immer derselbe Text, Bild spielt keine Rolle; „wie man es vereinbart hat“ verrät | Vier Lagen (Pluspol links, rechts, Wechselspannung, Schalter offen), gleiche vier Optionen „nach links / rechts / hin und her / kein Strom“, jede 25 %; Enden der Lupe zeigen „Wechselspannung“ oder „Schalter offen“ |
+| Rückmeldungen nannten das Ergebnis (`lampe-sofort`, `wechselstrom-energie`, Wiederholung) | Umformuliert; Distraktor „Gleichrichter“ ersetzt durch „erst aus dem Kraftwerk“ |
+
+Laientest:
+
+| Fund | Behebung |
+|---|---|
+| Nach falscher Antwort lief die Lupe los und zeigte die Lösung (auch Ladung, Haus) | Bild zeigt den Vorgang erst nach richtiger Antwort (`check` in der Komponente) |
+| Regler und Zähler ohne Auftrag; Zähler ohne Zeit; „1 Elektronen“ | Auftrag: in 10 s zählen bei 3 V und 6 V, „Eine Sekunde weiter“ benutzen; Erklärung verbindet Zähler mit $I = Q/t$; Einzahl |
+| Spannungsregler bei Wechselstrom ohne Wirkung | Regler nur bei Gleichstrom |
+| Lupe schneller als die Wirklichkeit, ohne Hinweis | Satz: Wanderung schneller, Pendeln verlangsamt gezeigt |
+| „Gitter“ unerklärt; „im Kreis“, „Amperemeter überall gleich“ standen nicht auf der Seite | Gitter erklärt; Sätze zu geschlossenem Kreis und gleicher Stromstärke |
+| Zuordnung bei 360 px abgeschnitten, durch Stichwörter lösbar | Rechte Seiten kurz |
+| `tempo-im-duennen-draht`: Rückmeldung zeigte auf die Antwort | Rückmeldung fragt nach Reihenfolge der Drähte |
+
+Bewusst gelassen:
+
+| Fund | Grund |
+|---|---|
+| `tempo-im-duennen-draht` mit dem Wasserbild lösbar | Das Wasserbild ist die Voraussetzung aus Klasse 5-8 (Karte); die Aufgabe verlangt den Faktor als Zahl aus den Querschnitten im Bild; naive Löser „gleich schnell“ und „umgedreht“ liegen immer falsch |
+| `lampe-sofort`, `wechselstrom-energie` mit Wasserbild und Alltag lösbar | Fehlvorstellungen der Stufe (Elektronen so schnell wie Licht, Strom wird verbraucht); die Zuordnung `begriffe-zuordnen` prüft dieselben Gedanken als Erklärung |
+| Elektronen decken teils das „+“ der Rümpfe ab | Wie Runde 1: Elektronen bewegen sich zwischen den Rümpfen |
+| Einheit rutscht bei 360 px unter das Feld | Layout der Laufzeit |
