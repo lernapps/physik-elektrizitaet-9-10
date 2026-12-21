@@ -107,7 +107,7 @@ blocks:
             message: Der Querschnitt gehört in den Nenner. Ein dickerer Draht hat weniger Widerstand, nicht mehr.
           - value: "l / a"
             message: Du hast den spezifischen Widerstand ρ vergessen. Er sagt, wie gut der Stoff leitet, und steht in der Tabelle.
-        hint: Die Formel und die Tabelle mit ρ stehen im Abschnitt „Erklärung“.
+        hint: Die Formel und die Tabelle mit ρ stehen im Abschnitt „Länge, Querschnitt und Material“.
         steps:
           - "$R = \\rho \\cdot \\frac{l}{A} = {{e.rho}} \\cdot \\frac{{{l}}}{{{a}}} = {{answer}}\\,\\Omega$."
       - type: single-choice

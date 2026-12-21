@@ -6,7 +6,7 @@
 import { computed, ref, watch } from "vue";
 import Haus from "./Haus.vue";
 import { generate } from "./HausAufgabe.ts";
-import { zahl } from "./Strom.ts";
+import { zahl, zahlLesen } from "./Strom.ts";
 
 const props = defineProps<{
   /** Welche Aufgabe: löst die Sicherung aus, Gesamtstromstärke, Kosten. */
@@ -32,8 +32,7 @@ watch(
 );
 function eingabe(e: Event): void {
   text.value = (e.target as HTMLInputElement).value;
-  const n = Number(text.value.trim().replace(",", "."));
-  emit("answer", text.value.trim() === "" || Number.isNaN(n) ? undefined : n);
+  emit("answer", zahlLesen(text.value));
 }
 function waehlen(i: number): void {
   gewaehlt.value = i;

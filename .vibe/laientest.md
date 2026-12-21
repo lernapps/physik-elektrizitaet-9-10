@@ -122,3 +122,49 @@ Kurzschluss im Bild der Sicherungsseite, Hinweis „Schmelzsicherung gegen Leitu
 | Schwierigkeit steigt nicht gleichmäßig (Kapitel 3 am schwersten) | Die Reihenfolge folgt `requires` der Karte |
 | Seitenvielfalt (Hinweis `explainer-page-variety`) | Fünf Seiten mit gleichem Aufgabenmuster; Hinweis, kein Fehler |
 
+
+# Runde 2 (Issue #2, Epic lernapps/apps#376)
+
+Prüfer: frische Sub-Agenten ohne Kontext. Laientest: nur Adresse, Klassenstufe und die Brief-Vorlage des Skills
+`lernapps-learner-check` (zuerst „Übung“ ohne die Seite lösen, dann lesen). Fachprüfung: Brief „subject“.
+
+## Kapitel Ladung (Musterseite: Seite 1)
+
+Fachprüfung:
+
+| Fund | Behebung |
+|---|---|
+| Rückmeldung `schnipsel-seite`: Elektronen im Papier „frei beweglich“ (falsch, Isolator) | Rückmeldung neu, ohne die Aussage; Legende „beweglich“ |
+| Papier: „Influenz“ statt „Polarisation“ | Absatz „Influenz und Polarisation“: Metall Influenz, Papier Polarisation |
+| Rückmeldungen verrieten den Weg oder das Ergebnis (`pulli-ladung` „Zähle beide Ballons zusammen“, `schnipsel-seite` Vorzeichen, `schnipsel-springt-weg` Option 1, `bens-fehler`, `zaehlung-nach-reiben`) | Umformuliert: was nicht passt, wo man nachsieht |
+| `blitz`: Wiederholung, drei Optionen vom Merke widerlegt | Neue Frage: Blitz in den Kirchturm (Influenz an der Spitze, kurzer Weg) |
+| `bens-fehler`: Distraktor ohne echte Fehlvorstellung | „Die Elektronen auf dem Ballon sind beim Reiben neu entstanden“ |
+| Positive Ladung ohne Vorzeichen im Text | „(ohne Minus heißt positiv)“ |
+
+Laientest:
+
+| Fund | Behebung |
+|---|---|
+| Geschichte nannte einen zweiten Ballon, den das Bild nicht zeigt | Geschichte mit Haaren, die dem Ballon folgen; danach Bild, Zeichen, Bedienung |
+| „Noch einmal reiben“ ändert nichts | Knopf heißt „Noch einmal ansehen“ |
+| Atomrumpf und $e$ vor der Erklärung benutzt | Atomrumpf im Einstieg erklärt; „+“ zählt plus 1, „−“ minus 1, $e$ im nächsten Abschnitt |
+| Wandernde „−“ kaum sichtbar (nur Farbe) | Farbig und unterstrichen, im Text genannt |
+| Rechnung in nC stand nirgends | Beispiel −3,2 nC → 20 Milliarden Elektronen im Text |
+| Abschnitt „Zwei Paare geladener Kugeln“ nur Wiederholung, keine Übung zu Anziehen/Abstoßen | Abschnitt entfernt; neue Übung `drei-kugeln-kraefte`: drei Kugeln im Bild, Ladung selbst zählen |
+| Tipp verweist auf Abschnitt „Erklärung“, der anders heißt (alle Kapitel) | Tipps nennen den Titel des Abschnitts |
+| „6e“, „+6 e“, „−2 e“ als leer behandelt | Gemeinsamer Leser `zahlLesen` in `Strom.ts` für alle Zahlenfelder (Ladung, Haus, Messreihe) |
+| „1 Elektronen“ | Abgabe und Aufnahme ab 2 Elektronen |
+| Elektronen auf dem Atomring unsichtbar; Ergebnis stand unter dem Atom | Elektronen mit Kreis; Ladung unter den Atomen ausgeblendet |
+| Atomrumpf („+“ zählt 1 e) und Kern (+3) nicht verbunden; Merke wiederholt die Definition | Satz verbindet $q = N_+ - N_-$ mit $q = Z - N$; Merke: Z bleibt, N ändert sich |
+| Schnipsel „gleichmäßig“: „+“ oben, „−“ unten | „+“ und „−“ abwechselnd in einer Zeile |
+| „Gegenpol“ unerklärt; positiver Ballon ohne Hinweis | „zum anders geladenen Körper“; Frage sagt „Zähle seine Ladung im Bild“ |
+| `schnipsel-seite`: nur zwei richtige Antworten (Regel ≥ 4) | Vier Lagen (negativ nah, positiv nah, ungeladen nah, negativ berührt), jede gleich oft |
+
+Bewusst gelassen:
+
+| Fund | Grund |
+|---|---|
+| `ion-*`, `kugeln-beruehren`, `pulli-ladung` mit Wissen von Seite 1 lösbar | Kapitelwissen, nicht Alltag: die Seite 1 lehrt „Elektron ist negativ“ und $q = N_+ - N_-$; ohne sie liegen die naiven Löser bei ≥ 70 % falsch |
+| `blitz-ablauf` (Türklinke) aus der Geschichte zu ordnen | Reihenfolge braucht den Influenz-Schritt der Seite; die Laufzeit meldet nur, wie viele am Platz sind |
+| Nach falscher Antwort zeigt die Laufzeit die `info` aller Optionen | Verhalten des Explainers; die `info` nennen den Grund, nicht „richtig“ |
+| Kleine Schrift der Ladungsbühne bei 360 px | Mindestens 11 px wie in Runde 1; Zoom des Browsers |

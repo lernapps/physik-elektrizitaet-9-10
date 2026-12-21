@@ -74,7 +74,7 @@ blocks:
             message: Du hast die Widerstände addiert. Das gilt nur in der Reihenschaltung. Parallel ist der Gesamtwiderstand kleiner als jeder einzelne.
           - value: "(a + b) / 2"
             message: Du hast den Mittelwert genommen. Der Gesamtwiderstand parallel ist kleiner als der kleinste Einzelwiderstand.
-        hint: Die Formel für parallele Widerstände steht im Abschnitt „Erklärung“.
+        hint: Die Formel für parallele Widerstände steht im Abschnitt „Reihe und parallel“.
         steps:
           - "$R_{\\text{ges}} = \\frac{{{a}} \\cdot {{b}}}{{{a}} + {{b}}} = {{answer}}\\,\\Omega$."
       - type: generated

@@ -113,7 +113,7 @@ blocks:
             message: Du hast die Minuten nicht in Sekunden umgerechnet. Die Einheit 1 C = 1 A · 1 s braucht Sekunden.
           - value: "m * 60 / I"
             message: Die Stromstärke sagt, wie viel Ladung pro Sekunde fließt. Die Ladung ist Stromstärke mal Zeit, nicht Zeit durch Stromstärke.
-        hint: Die Formel für die Stromstärke und die Einheit Coulomb stehen im Abschnitt „Erklärung“.
+        hint: Die Formel für die Stromstärke und die Einheit Coulomb stehen im Abschnitt „Elektronen wandern, Rümpfe bleiben“.
         steps:
           - "{{m}} Minuten sind {{m}} · 60 s. Die Ladung ist $Q = I \\cdot t = {{I}}\\,\\text{A} \\cdot ({{m}} \\cdot 60)\\,\\text{s} = {{answer}}\\,\\text{C}$."
       - type: matching

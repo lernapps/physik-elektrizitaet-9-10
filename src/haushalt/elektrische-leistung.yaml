@@ -81,7 +81,7 @@ blocks:
             message: Du hast geteilt. Das wäre ein Widerstand. Die Leistung ist Spannung mal Stromstärke.
           - value: "u + i"
             message: Spannung und Stromstärke zählt man nicht zusammen. Die Leistung ist ihr Produkt.
-        hint: Die Formel für die Leistung steht im Abschnitt „Erklärung“.
+        hint: Die Formel für die Leistung steht im Abschnitt „P gleich U mal I“.
         steps:
           - "$P = U \\cdot I = {{u}}\\,\\text{V} \\cdot {{i}}\\,\\text{A} = {{answer}}\\,\\text{W}$."
       - type: generated
@@ -96,7 +96,7 @@ blocks:
             message: "Du hast malgenommen. P = U · I, also ist I = P : U. Die Leistung teilst du durch die Spannung."
           - value: "p / 1000"
             message: Du hast durch 1000 geteilt. Das ergibt Kilowatt. Die Stromstärke ist Leistung geteilt durch die Spannung der Steckdose.
-        hint: Die Formel für die Leistung steht im Abschnitt „Erklärung“. Stelle sie um.
+        hint: Die Formel für die Leistung steht im Abschnitt „P gleich U mal I“. Stelle sie um.
         steps:
           - "$I = P : U = {{p}}\\,\\text{W} : 230\\,\\text{V} = {{answer}}\\,\\text{A}$."
       - type: single-choice

@@ -85,7 +85,7 @@ blocks:
             message: Du hast die Minuten nicht in Stunden umgerechnet. Die Einheit kWh braucht die Zeit in Stunden.
           - value: "p * t / 60"
             message: Du hast die Leistung nicht in Kilowatt umgerechnet. 1000 W sind 1 kW.
-        hint: Welche Einheiten braucht die Kilowattstunde? Das steht im Abschnitt „Erklärung“.
+        hint: Welche Einheiten braucht die Kilowattstunde? Das steht im Abschnitt „Energie ist Leistung mal Zeit“.
         steps:
           - "$E = P \\cdot t = ({{p}} : 1000)\\,\\text{kW} \\cdot ({{t}} : 60)\\,\\text{h} = {{answer}}\\,\\text{kWh}$."
       - type: generated
@@ -98,7 +98,7 @@ blocks:
         mistakes:
           - value: "p / 1000"
             message: Du hast die Rechnung auf den Kopf gestellt. Je größer die Leistung, desto kürzer läuft das Gerät mit einer kWh.
-        hint: Die Formel für die Energie steht im Abschnitt „Erklärung“. Stelle sie nach der Zeit um.
+        hint: Die Formel für die Energie steht im Abschnitt „Energie ist Leistung mal Zeit“. Stelle sie nach der Zeit um.
         steps:
           - "1 kWh sind 1000 Wh. $t = E : P = 1000\\,\\text{Wh} : {{p}}\\,\\text{W} = {{answer}}\\,\\text{h}$."
       - type: number
@@ -113,7 +113,7 @@ blocks:
           - answer: 2000
             message: Das ist die Leistung. Gefragt ist die Energie in drei Minuten, nicht in einer Stunde.
         explanation: "3 Minuten sind 0,05 Stunden, also 2000 W · 0,05 h = 100 Wh."
-        hint: Rechne die drei Minuten in Stunden um. Die Formel für die Energie steht im Abschnitt „Erklärung“.
+        hint: Rechne die drei Minuten in Stunden um. Die Formel für die Energie steht im Abschnitt „Energie ist Leistung mal Zeit“.
       - type: single-choice
         id: kw-kwh
         text: Auf der Stromrechnung steht „1520 kWh“. Was ist das?

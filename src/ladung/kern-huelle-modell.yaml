@@ -23,7 +23,7 @@ blocks:
           koerper:
             - { name: Atom A, plus: 3, minus: 3, form: atom, versch: gleich }
             - { name: Atom B, plus: 3, minus: 2, form: atom, versch: gleich }
-          zeigeLadung: true
+          zeigeLadung: false
           ohneKnopf: true
         nojs: |
           Atom A hat im Kern +3 e und 3 Elektronen in der Hülle: Es ist neutral, $q = 0$. Atom B hat im Kern ebenfalls +3 e, aber
@@ -39,7 +39,7 @@ blocks:
           einem Ring. Der Ring im Bild zeigt nur, dass sie außen um den Kern liegen.
 
           Ein Atom ist **neutral**, wenn seine Hülle so viele Elektronen hat, wie die Kernladung in $e$ angibt. Der Kern liegt
-          tief im Inneren und bleibt, wo er ist. Auf der Seite davor stand ein „+“ für einen Atomrumpf: der Kern mit den inneren Elektronen, ohne die äußeren. Die äußeren Elektronen sitzen locker und können weggehen oder dazukommen. Ein
+          tief im Inneren und bleibt, wo er ist. Auf der Seite davor stand ein „+“ für einen Atomrumpf: der Kern mit den inneren Elektronen, ohne das äußere. Im Bild dort fehlt jedem Atomrumpf genau ein Elektron, darum zählt er +1 e. So passt $q = N_{+} - N_{-}$ von dort zu der Formel unten. Die äußeren Elektronen sitzen locker und können weggehen oder dazukommen. Ein
           Atom mit Überschuss oder Mangel an Elektronen heißt **Ion**. Mit $Z$ als Kernladung in $e$ und $N$ als Zahl der
           Elektronen gilt für die Ladung in $e$:
       - type: formula
@@ -52,7 +52,8 @@ blocks:
         blocks:
           - type: text
             text: |
-              Wer Elektronen abgibt, wird positiv. Wer sie aufnimmt, wird negativ. Der Kern ändert sich dabei nicht. 
+              Beim Reiben bleibt der Kern, wie er ist: $Z$ ändert sich nicht. Nur die Zahl $N$ der Elektronen in der Hülle
+              ändert sich, und mit ihr die Ladung $q$.
   - type: section
     id: uebung
     title: Übung
@@ -62,10 +63,10 @@ blocks:
         given:
           k: { int: [5, 20] }
           q: { oneOf: [-3, -2, -1, 1, 2, 3] }
-          a: { int: [1, 4] }
+          a: { int: [2, 5] }
         where: ["q != 0 - 2 * a", "k - q - a >= 1"]
         task:
-          text: "Ein Ion hat im Kern {{k}} positive Elementarladungen und die Ladung {{q}} e. Beim Reiben gibt es {{a}} Elektronen ab. Welche Ladung hat es danach, in e? Minus bei negativer Ladung."
+          text: "Ein Ion hat im Kern {{k}} positive Elementarladungen und die Ladung {{q}} e (ohne Minus heißt positiv). Beim Reiben gibt es {{a}} Elektronen ab. Welche Ladung hat es danach, in e? Minus bei negativer Ladung."
         answer: { value: "q + a", compare: { number: { format: integer, unit: e } } }
         mistakes:
           - value: "q - a"
@@ -80,7 +81,7 @@ blocks:
         given:
           k: { int: [5, 20] }
           n: { int: [3, 22] }
-          a: { int: [1, 4] }
+          a: { int: [2, 5] }
         where: ["k - n >= -2", "k - n <= 3", "k - n != 0"]
         task:
           text: "Ein Teilchen hat im Kern {{k}} positive Elementarladungen und {{n}} Elektronen in der Hülle. Es nimmt {{a}} Elektronen auf. Welche Ladung hat es danach, in e? Minus bei negativer Ladung."

@@ -37,7 +37,7 @@ Runde 2 (Epic lernapps/apps#376, Issue #2): Die zwölf zurückgestellten Übunge
 - Kein `scope` in `src/app.yaml`, wie in Runde 1: keine `open-task`, kein eigenes Material.
 - Übungs-IDs bleiben, auch wenn die Art wechselt (Nachtrag des Orchestrators); geprüft wird, dass ein alter gespeicherter Stand die Seite nicht bricht.
 - Jede Falle lehrt die Seite vorher (Nachtrag des Orchestrators): Fehlt der Gedanke (z. B. P aus U und R, Tempo ∝ 1/Querschnitt als Faktor), kommt ein kurzer Block auf die Seite. Mehrere naive Löser je Generator, jeder ≥ 70 % falsch.
-- Zusatztest je Generator (Nachtrag des Orchestrators): keine konstante Antwort und nicht „die größte Zahl“ trifft bei mehr als 30 % der 67 Seeds; Aufgaben mit nur zwei möglichen Antworten vermeiden.
+- Zusatztest je Generator (Nachtrag des Orchestrators): keine konstante Antwort und nicht „die größte Zahl“ trifft bei mehr als 30 % der 67 Seeds; Aufgaben mit nur zwei möglichen Antworten vermeiden. Präzisiert: generierte Auswahl braucht mindestens vier etwa gleich oft richtige Antworten; bei zwei oder drei möglichen Antworten wird die Aufgabe eine Zahl, eine Reihenfolge oder eine Auswahl aus mehreren Teilen (betrifft auch die Aufgabenkomponenten, z. B. `HausAufgabe` „ausloesen“, `LadungAufgabe` „influenz“).
 
 ## Notes
 

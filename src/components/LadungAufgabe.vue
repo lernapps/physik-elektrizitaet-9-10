@@ -5,7 +5,7 @@
 import { computed, ref } from "vue";
 import Ladungsbuehne from "./Ladungsbuehne.vue";
 import { generate } from "./LadungAufgabe.ts";
-import { influenz } from "./Strom.ts";
+import { influenz, zahlLesen } from "./Strom.ts";
 
 const props = defineProps<{
   /** Welche Aufgabe: Kugeln berühren, Pulli und Ballons, Schnipsel und Ballon. */
@@ -26,8 +26,12 @@ const gewaehlt = ref<number | undefined>(undefined);
 // nach „Prüfen“ steht die Lösung im Bild: bei der Influenz sind die Elektronen im Schnipsel verschoben
 const koerper = computed(() =>
   task.value.koerper.map((k) => {
-    if (k.form !== "schnipsel" || !props.checked) return k;
+    if (!props.checked) return k;
     const q = Number(task.value.daten["q"]);
+    // berührt: zwei Elektronen sind vom Ballon auf den Schnipsel übergegangen
+    if (task.value.daten["fall"] === "negativ-beruehrt")
+      return k.form === "schnipsel" ? { ...k, minus: k.minus + 2 } : { ...k, minus: k.minus - 2 };
+    if (k.form !== "schnipsel") return k;
     // der Schnipsel steht rechts vom Ballon: „nah“ heißt zum Ballon hin
     return { ...k, versch: influenz(q) };
   }),
@@ -35,8 +39,7 @@ const koerper = computed(() =>
 
 function eingabe(e: Event): void {
   text.value = (e.target as HTMLInputElement).value;
-  const n = Number(text.value.trim().replace(",", ".").replace("−", "-"));
-  emit("answer", text.value.trim() === "" || Number.isNaN(n) ? undefined : n);
+  emit("answer", zahlLesen(text.value));
 }
 function waehlen(i: number): void {
   gewaehlt.value = i;
@@ -52,7 +55,7 @@ function waehlen(i: number): void {
       :koerper="koerper"
       ohne-knopf
     />
-    <p class="legende">Ein „+“ ist ein Atomrumpf (bleibt am Platz), ein „−“ ein Elektron (kann wandern).</p>
+    <p class="legende">Ein „+“ ist ein Atomrumpf (bleibt am Platz), ein „−“ ein Elektron (beweglich).</p>
     <fieldset v-if="task.optionen.length > 0" class="wahl">
       <legend>Wähle die Aussage, die stimmt.</legend>
       <label v-for="(o, i) in task.optionen" :key="i">

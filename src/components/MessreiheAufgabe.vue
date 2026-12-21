@@ -5,7 +5,7 @@
 import { computed, ref } from "vue";
 import Messreihe from "./Messreihe.vue";
 import { generate } from "./MessreiheAufgabe.ts";
-import { zahl } from "./Strom.ts";
+import { zahl, zahlLesen } from "./Strom.ts";
 
 const props = defineProps<{
   /** Welche Aufgabe: Widerstand aus dem Diagramm, zweiter Draht, Kennlinie der Lampe. */
@@ -25,8 +25,7 @@ const gewaehlt = ref<number | undefined>(undefined);
 
 function eingabe(e: Event): void {
   text.value = (e.target as HTMLInputElement).value;
-  const n = Number(text.value.trim().replace(",", "."));
-  emit("answer", text.value.trim() === "" || Number.isNaN(n) ? undefined : n);
+  emit("answer", zahlLesen(text.value));
 }
 function waehlen(i: number): void {
   gewaehlt.value = i;
