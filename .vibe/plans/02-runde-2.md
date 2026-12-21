@@ -114,6 +114,7 @@ der ersten überarbeiteten Seite) und Fachprüfung. Aus: neue Bausteine, neue Se
 - Auftrag des Orchestrators (für den Owner): Runde 2 nach Issue #2 und den gemeinsamen Regeln: schwerere Übungen,
   Komponenten mit Geschichte einführen, gleich nutzen, nichts Ungenutztes, fremder Laientest und Fachprüfung.
   Autonom arbeiten, Checkpoints an den Orchestrator. (Orchestrator)
+- Musterseite (ladung/elektrische-ladung): „Ja, die übrigen Kapitel folgen diesem Muster.“ Kleinigkeit: e gleich beim ersten Auftreten in einem halben Satz erklären. Rest ion-*/kugeln-beruehren so begründet in Ordnung. (Orchestrator)
 
 ## Plan
 
