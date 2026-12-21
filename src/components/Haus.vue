@@ -45,6 +45,8 @@ const props = defineProps<{
   abspielen?: number;
   /** Blendet den Knopf „Sicherung wieder einschalten“ aus. */
   ohneKnopf?: boolean;
+  /** Ende der Skala des Amperemeters in A (5 oder 25); ohne Angabe 25. */
+  skala?: number;
   /** Zeigt den Knopf „Kurzschluss“: die Drähte der Leitung berühren sich, die Sicherung löst sofort aus. */
   kurzschluss?: boolean;
 }>();
@@ -125,16 +127,19 @@ function wieder(): void {
 }
 
 // Amperemeter: 0 bis 25 A
-const ENDE = 25;
+const ENDE = props.skala ?? 25;
 const nadel = computed(() => zeigerWinkel(nenn.value, ENDE));
 const ort = (grad: number, r: number): { x: number; y: number } => ({
   x: 90 + r * Math.sin((grad * Math.PI) / 180),
   y: 112 - r * Math.cos((grad * Math.PI) / 180),
 });
 const R = 80;
-const striche = Array.from({ length: ENDE + 1 }, (_, k) => {
+// bei 25 A ein Strich je 1 A, bei 5 A einer je 0,2 A; große Striche mit Zahl alle 5 A beziehungsweise 1 A
+const schritt = ENDE <= 5 ? 0.2 : 1;
+const striche = Array.from({ length: Math.round(ENDE / schritt) + 1 }, (_, n) => {
+  const k = Math.round(n * schritt * 10) / 10;
   const grad = zeigerWinkel(k, ENDE);
-  const gross = k % 5 === 0;
+  const gross = ENDE <= 5 ? Number.isInteger(k) : k % 5 === 0;
   return { a: ort(grad, R), b: ort(grad, gross ? R - 11 : R - 6), t: ort(grad, R + 12), gross, text: String(k) };
 });
 const grenzeGrad = zeigerWinkel(SICHERUNG, ENDE);
@@ -170,7 +175,7 @@ const monatsKosten = computed(() => kosten(kwh.value, preis.value));
         <text class="zahl fett" x="200" y="30">Leitung</text>
         <rect class="rahmen" x="200" y="36" width="110" height="16" rx="3" />
         <rect class="hitze" x="200" y="36" :width="110 * hitze" height="16" rx="3" />
-        <text class="zahl" x="200" y="68">Hitze der Leitung</text>
+        <text class="zahl" x="200" y="68">Überhitzung</text>
         <text class="zahl fett" x="200" y="88">Sicherung 16 A</text>
         <line class="schalter" x1="200" y1="112" x2="228" y2="112" />
         <line v-if="!zustand.ausgeloest" class="schalter" x1="228" y1="112" x2="260" y2="112" />
@@ -209,8 +214,8 @@ const monatsKosten = computed(() => kosten(kwh.value, preis.value));
       </li>
     </ul>
     <p v-if="kurz" class="leise" role="status">
-      Kurzschluss: Die Stromstärke lag weit über dem Ende der Skala. Die Sicherung hat sofort ausgelöst, bevor die
-      Leitung warm werden konnte.
+      Kurzschluss: Für einen winzigen Augenblick lag die Stromstärke weit über dem Ende der Skala, schneller, als der
+      Zeiger ausschlagen kann. Die Sicherung hat sofort ausgelöst, bevor die Leitung überhitzen konnte.
     </p>
     <div v-if="zeigt('sicherung') && stellbar && !ohneKnopf" class="knoepfe">
       <button v-if="kurzschluss" type="button" :disabled="zustand.ausgeloest" @click="kurzschliessen">

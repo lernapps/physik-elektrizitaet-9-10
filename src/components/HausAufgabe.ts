@@ -205,7 +205,7 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
         return "Watt und Ampere sind verschiedene Größen, man kann sie nicht verrechnen. Rechne die Leistung mit I = P : U in eine Stromstärke um.";
       if (treffer === 1)
         return "Gefragt ist nicht die Stromstärke selbst, sondern wie weit sie über oder unter dem Wert der Sicherung liegt.";
-      return "Die Geräte hängen parallel an derselben Leitung, ihre Stromstärken addieren sich. Rechne mit I = P : U und vergleiche mit dem Wert der Sicherung.";
+      return "Die Geräte hängen parallel an derselben Leitung, ihre Stromstärken addieren sich. Rechne mit I = P : U und vergleiche mit dem Wert der Sicherung. Achte auf das Vorzeichen: Minus heißt unter 16 A.";
     case "strom":
       if (treffer === 0)
         return "Du hast durch 1000 geteilt. Das ergibt Kilowatt, nicht Ampere. Die Stromstärke ist Leistung durch Spannung, I = P : U.";

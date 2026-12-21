@@ -54,7 +54,7 @@ const einheit = computed(() => (props.art === "kosten" ? "€" : "A"));
     <p>{{ frage }}</p>
     <svg v-if="art === 'kosten'" viewBox="0 0 320 130" role="img" aria-label="Angaben zum Gerät">
       <rect class="rahmen" x="6" y="6" width="308" height="118" rx="6" />
-      <text class="beschr gross" x="16" y="30">Typenschild: {{ task.geraete[0]?.name }}</text>
+      <text class="beschr gross" x="16" y="30">Angaben zum Gerät: {{ task.geraete[0]?.name }}</text>
       <text class="beschr" x="16" y="52">Leistung: {{ zahl(task.geraete[0]?.watt ?? 0, 0) }} W</text>
       <text class="beschr" x="16" y="72">Betrieb: {{ zahl(task.stunden, 1) }} Stunden pro Tag</text>
       <text class="beschr" x="16" y="92">Zeitraum: {{ task.tage }} Tage</text>

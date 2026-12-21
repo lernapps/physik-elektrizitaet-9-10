@@ -14,7 +14,7 @@ blocks:
           im Merke-Kasten). Die **Leitung** ist das Kabel in der Wand, das die Steckdose speist. Nach dieser Seite rechnest
           du aus Spannung und Stromstärke die Leistung und sagst, wie viel Strom ein Gerät aus der Steckdose zieht.
 
-          Das Bild darunter ist das **Haus**: links ein Amperemeter mit Zeiger und Skala, es misst die Stromstärke in der
+          Das Bild darunter heißt in dieser App das **Haus**, denn es zeigt die Leitung eines Hauses: links ein Amperemeter mit Zeiger und Skala, es misst die Stromstärke in der
           Leitung. Darunter steht jedes Gerät mit der Wattzahl von seinem Typenschild. Tippe auf ein Gerät, um es ein- oder
           auszuschalten, und lies am Amperemeter ab, wie die Stromstärke wächst. Vergleiche mit den Wattzahlen.
       - type: vue-component
@@ -28,6 +28,7 @@ blocks:
             - { name: Toaster, watt: 800, an: false, stunden: 0 }
           stellbar: true
           zeigen: [strom]
+          skala: 5
         nojs: |
           Drei Geräte hängen parallel an einer Steckdose mit 230 V: Leselampe (60 W), Fernseher (150 W) und Toaster (800 W).
           Ein Amperemeter zeigt die Gesamtstromstärke. Der Toaster allein zieht 3,5 A, die Leselampe 0,26 A, der Fernseher 0,65 A.
@@ -70,7 +71,7 @@ blocks:
         component: HausAufgabe
         props:
           art: strom
-          frage: Alle Geräte der Liste laufen gleichzeitig an der Steckdose. Wie groß ist die Stromstärke in der Leitung?
+          frage: Alle Geräte der Liste laufen gleichzeitig an der Steckdose mit 230 V. Wie groß ist die Stromstärke in der Leitung, auf eine Stelle nach dem Komma?
         examples:
           accepted:
             - { answer: 13.3, seed: 1 }
@@ -87,7 +88,7 @@ blocks:
         answer: { value: "u * u / r", compare: { number: { format: decimal, decimals: 1, unit: W } } }
         mistakes:
           - value: "u / r"
-            message: Das ist die Stromstärke in A. Die Leistung ist Spannung mal Stromstärke.
+            message: Das ist eine Stromstärke, keine Leistung. Lies nach, wie die Leistung mit der Stromstärke zusammenhängt.
           - value: "u * r"
             message: "Spannung mal Widerstand ist keine Größe der Seite. Rechne zuerst die Stromstärke aus, Spannung geteilt durch Widerstand."
         hint: Rechne zuerst die Stromstärke aus. Wie hängen Leistung, Spannung und Stromstärke zusammen? Das steht im Abschnitt „P gleich U mal I“.
@@ -110,21 +111,21 @@ blocks:
           - "$I = P : U = {{p}}\\,\\text{W} : 230\\,\\text{V} = {{answer}}\\,\\text{A}$."
       - type: single-choice
         id: effektivwert
-        text: "Auf der Steckdose steht 230 V. Was bedeutet das bei Wechselspannung?"
+        text: Ein Bauteil in einem Netzteil hält höchstens 300 V aus, sonst geht es kaputt. Darf es direkt an die Steckdose mit 230 V?
         options:
-          - text: Der Effektivwert, also die Gleichspannung mit gleicher Leistung.
+          - text: Ja, denn 230 V liegen deutlich unter den 300 V.
+            correct: false
+            info: 230 V sind ein Effektivwert. Lies im Merke-Kasten nach, welchen Wert die Spannung dabei wirklich erreicht.
+          - text: Ja, denn im Mittel ist die Wechselspannung null.
+            correct: false
+            info: Im Mittel ist sie null, aber das Bauteil muss jeden einzelnen Augenblick aushalten.
+          - text: Nein, denn der Höchstwert liegt über den 300 V.
             correct: true
-            info: Der Höchstwert der Wechselspannung ist größer, etwa 325 V. Für die Leistung zählt der Effektivwert.
-          - text: Der höchste Wert, den die Spannung bei jeder Schwingung erreicht.
+            info: "Der Höchstwert der Wechselspannung an der Steckdose liegt bei etwa 325 V, über den 300 V."
+          - text: Nein, denn Wechselspannung ist immer höher als 300 V.
             correct: false
-            info: Der Höchstwert liegt bei etwa 325 V, nicht bei 230 V.
-          - text: Der Mittelwert über eine Schwingung, positiv und negativ gemeinsam.
-            correct: false
-            info: Der Mittelwert der Spannung ist null, weil sie positiv und negativ gleich oft ist. Der Effektivwert ist etwas anderes.
-          - text: Die Spannung, die gerade anliegt, sie bleibt immer gleich.
-            correct: false
-            info: Bei Wechselspannung ändert sich der Wert ständig. 230 V ist ein Kennwert dafür.
-        explanation: Der Effektivwert 230 V ist die Gleichspannung, die dieselbe Leistung ergäbe.
+            info: Wechselspannung schwingt zwischen null und ihrem Höchstwert. Wie hoch der ist, steht im Merke-Kasten.
+        explanation: Für die Leistung zählt der Effektivwert 230 V. Ein Bauteil muss aber den Höchstwert von etwa 325 V aushalten.
       - type: generated
         id: staerker-mehr-strom
         given:
@@ -136,7 +137,7 @@ blocks:
         answer: { value: "s2.r", compare: { number: { format: decimal, decimals: 2, unit: "Ω" } } }
         mistakes:
           - value: "s1.r * s2.p / s1.p"
-            message: Mehr Leistung heißt bei gleicher Spannung mehr Strom. Was bedeutet mehr Strom bei gleicher Spannung für den Widerstand?
+            message: Bei gleicher Spannung hängen Leistung, Stromstärke und Widerstand zusammen. Lies den Absatz „Leistung und Widerstand“.
           - value: "s1.r"
             message: Der Föhn schaltet in der anderen Stufe einen anderen Heizdraht. Sein Widerstand ist ein anderer.
         hint: Rechne aus der Leistung von Stufe 2 die Stromstärke aus, dann den Widerstand. Oder nutze den Absatz „Leistung und Widerstand“.

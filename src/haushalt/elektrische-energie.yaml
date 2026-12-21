@@ -12,7 +12,7 @@ blocks:
           Auf der Stromrechnung steht keine Leistung, sondern eine Zahl in kWh (Kilowattstunden, die Einheit der Energie, die der Zähler zählt). Nach dieser Seite berechnest du aus Leistung und
           Betriebszeit die Energie eines Geräts, gibst sie in Kilowattstunden an und rechnest die Kosten aus.
 
-          Stelle im Bild mit den Reglern ein, wie viele Stunden pro Tag jedes Gerät läuft. Neben jedem Regler steht die Energie
+          Stelle im Bild mit den Reglern ein, wie viele Stunden pro Tag jedes Gerät läuft. Über jedem Regler steht die Energie
           des Geräts in 30 Tagen. Welches Gerät braucht die meiste Energie, obwohl es nur kurz läuft, und welches wenig, obwohl es lange läuft?
       - type: vue-component
         id: haus-kosten
@@ -37,13 +37,13 @@ blocks:
     blocks:
       - type: text
         text: |
-          Ein Gerät mit der Leistung $P$ wandelt in der Zeit $t$ die elektrische Energie $E$ um. Das ist die Leistung von der
-          letzten Seite, nach der Energie umgestellt:
+          Ein Gerät mit der Leistung $P$ wandelt in der Zeit $t$ die elektrische Energie $E$ um. Das ist $P = E : t$ von der
+          Wiederholung am Anfang des Kapitels, nach der Energie umgestellt:
       - type: formula
         formula: 'E = P \cdot t'
       - type: text
         text: |
-          Im Haushalt rechnet man in **Kilowattstunden** (kWh): Ein Gerät mit 1 kW läuft 1 Stunde. Dazu nimmst du die
+          Im Haushalt rechnet man in **Kilowattstunden** (kWh): 1 kWh ist die Energie, die ein Gerät mit 1 kW in 1 Stunde umwandelt. Dazu nimmst du die
           Leistung in kW ($1\,\text{kW} = 1000\,\text{W}$) und die Zeit in Stunden. Ein Wasserkocher mit 2000 W, eine halbe
           Stunde am Tag, braucht $2\,\text{kW} \cdot 0{,}5\,\text{h} = 1\,\text{kWh}$ am Tag. Der Stromzähler zählt diese kWh,
           und die Kosten sind die Energie mal der Preis je kWh.
@@ -65,7 +65,7 @@ blocks:
         component: HausAufgabe
         props:
           art: kosten
-          frage: Berechne die Kosten für den ganzen Zeitraum, in Euro.
+          frage: Berechne die Kosten für den ganzen Zeitraum, in Euro, auf den Cent genau.
         examples:
           accepted:
             - { answer: 7.84, seed: 1 }
@@ -136,13 +136,13 @@ blocks:
         id: router-foehn
         text: "Ein WLAN-Router mit 10 W läuft Tag und Nacht. Ein Föhn mit 2000 W läuft jeden Tag 5 Minuten. Welches Gerät wandelt in einem Jahr mehr Energie um?"
         options:
-          - text: Der Föhn, denn seine Leistung ist zweihundertmal so groß.
+          - text: Der Föhn, denn seine Leistung ist viel größer.
             correct: false
             info: Die Leistung allein sagt nichts über die Energie. Es kommt auch darauf an, wie lange ein Gerät läuft.
           - text: Beide gleich viel, denn beide laufen jeden Tag.
             correct: false
             info: Jeden Tag laufen heißt nicht gleich lange laufen. Rechne für beide Geräte E = P · t für einen Tag.
-          - text: Der Router, denn er läuft fast dreihundertmal so lange.
+          - text: Der Router, denn er läuft viel länger am Tag.
             correct: true
             info: "Am Tag: Router 10 W · 24 h = 240 Wh, Föhn 2000 W · 1/12 h ≈ 167 Wh. Übers Jahr gilt dasselbe Verhältnis."
           - text: Das lässt sich ohne den Strompreis nicht entscheiden.

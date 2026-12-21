@@ -48,7 +48,7 @@ blocks:
 
           **Grenze des Gesetzes:** Es gilt für Metalldrähte bei **gleicher Temperatur**. Eine Glühlampe wird mit der Spannung heißer.
           Die Atomrümpfe schwingen stärker und lenken die Elektronen öfter ab. Der Widerstand wächst, die Kennlinie ist **gekrümmt**.
-          Das ohmsche Gesetz $R = U / I$ als Rechnung bleibt richtig, aber $R$ ist dann nicht mehr konstant.
+          $R = U : I$ gilt als Festlegung des Widerstands für jedes Bauteil. Das ohmsche Gesetz sagt mehr: dass $R$ dabei gleich bleibt. Bei der Lampe ist $R$ nicht konstant, sie folgt dem ohmschen Gesetz nicht.
       - type: note
         title: Merke
         blocks:
@@ -65,7 +65,7 @@ blocks:
         component: MessreiheAufgabe
         props:
           art: kennlinie
-          frage: Drei Bauteile wurden gemessen, zwei Drähte und eine Glühlampe. Welche Messreihe gehört zur Glühlampe?
+          frage: Drei Bauteile wurden gemessen. Höchstens eines davon ist eine Glühlampe, die anderen sind Drähte. Welche Messreihe gehört zur Glühlampe?
         examples:
           accepted:
             - { answer: 1, seed: 1 }
@@ -114,13 +114,13 @@ blocks:
         options:
           - text: Wenn sie hell leuchtet, denn der heiße Faden leitet besser.
             correct: false
-            info: Ein heißer Metallfaden lenkt die Elektronen öfter ab. Sein Widerstand ist größer, nicht kleiner.
+            info: Lies nach, wie sich der Widerstand eines Metallfadens mit der Temperatur ändert.
           - text: Immer gleich viel, denn die Spannung bleibt ja bei 12 V.
             correct: false
             info: Bei gleicher Spannung hängt die Stromstärke vom Widerstand ab, und der ändert sich mit der Temperatur.
           - text: Erst nach einer Minute, wenn die Lampe ganz warm ist.
             correct: false
-            info: Warm heißt bei einem Metallfaden mehr Widerstand. Die Stromstärke wird dann kleiner.
+            info: Überlege, wie sich der Widerstand des Fadens beim Warmwerden ändert, und was das bei gleicher Spannung für die Stromstärke heißt.
           - text: Beim Einschalten, denn der kalte Faden hat weniger Widerstand.
             correct: true
             info: "Kalt ist der Widerstand des Fadens klein. Mit I = U : R fließt dann kurz ein großer Strom, bis der Faden heiß ist."

@@ -155,10 +155,10 @@ blocks:
             info: Entscheidend ist die Zahl der Wege nebeneinander. Im dünnen Draht gibt es weniger davon, nicht weniger Rümpfe je Weg.
           - text: Beide gleich, denn Länge und Material sind gleich.
             correct: false
-            info: "Der Querschnitt ändert den Widerstand: Aus der Formel steht er im Nenner."
+            info: "Der Querschnitt ändert den Widerstand: In der Formel steht er im Nenner."
           - text: Der dünne, denn die Elektronen sind dort schneller und kommen eher an.
             correct: false
-            info: Im dünnen Draht sind die Elektronen bei gleicher Stromstärke schneller, aber es gibt weniger Wege nebeneinander. Der dünne Draht hemmt den Strom stärker.
+            info: Schneller sind die Elektronen im dünnen Draht nur bei gleicher Stromstärke. Für den Widerstand zählt, wie viele Wege nebeneinander es gibt.
           - text: Der dicke, denn die Elektronen haben nebeneinander mehr Wege.
             correct: true
             info: Im dicken Draht gibt es mehr Wege nebeneinander, der Strom verteilt sich auf mehr Elektronen.
