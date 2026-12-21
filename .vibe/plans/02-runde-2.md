@@ -4,7 +4,7 @@
 # Archetype, as in the app's first plan. Allowed values: explainer, interactive, quiz.
 archetype: explainer
 # Current phase. Allowed values: explore, plan, code, commit.
-phase: explore
+phase: plan
 # prePushFailures: failed pre-push runs of this increment, written by the hook.
 prePushFailures: 0
 # failedChecks: failed rules and runs, written by lernapps check and the hooks.
@@ -101,8 +101,9 @@ der ersten überarbeiteten Seite) und Fachprüfung. Aus: neue Bausteine, neue Se
 - [x] Write under "Notes" the didactic approach per competency and the scope (in, out, data range).
 - [x] (skipped: keine neue Art von Inhalt: vorhandene Muster und Komponenten) The increment needs a kind of content the guide does not cover (a new page structure, screen, component or kind
       of exercise): load skills `lernapps-explainer-design` and `lernapps-exercise-patterns`. Else skip this task.
-- [ ] **Checkpoint:** research. Show in plain words: the new competencies by chapter, the didactic approach, the
+- [x] **Checkpoint:** research. Show in plain words: the new competencies by chapter, the didactic approach, the
       scope, every "(guess)", the sources and what is unchecked. Stop and wait. Changes: change them, then ask again.
+      Creator: Ja, weiter zum Plan, mit Änderungen: Übungs-IDs bleiben (alter Stand darf die Seite nicht brechen); kw-kwh, staerker-mehr-strom, material-pruefen, ohm-immer wo möglich als generated mit naivem Löser, sonst Varianten mit Werten in der Zeichnung; Elektronen-Lupe zeigt den Übergang von der Darstellung „Strom“ (+ nach −) aus lernapps/elektrizitaet ausdrücklich; Kurzschluss-Knopf und Text Schmelzsicherung/LS-Schalter: ja. (Orchestrator)
 
 ### Answers
 
@@ -119,24 +120,27 @@ der ersten überarbeiteten Seite) und Fachprüfung. Aus: neue Bausteine, neue Se
 
 ### Tasks
 
-- [ ] Load skill `lernapps-content-growth`. Add the tasks of Code as slices, one per competency, in the guide's
+- [x] Load skill `lernapps-content-growth`. Add the tasks of Code as slices, one per competency, in the guide's
       order, one call each: `npx --no -- lernapps plan add --at slices "<task>"`. Say in each which sub-agent may
       write it in parallel, if any.
-- [ ] Write "Content method": the guide's patterns, figures and components per slice. Anything new: map it as skill
+- [x] Write "Content method": the guide's patterns, figures and components per slice. Anything new: map it as skill
       `lernapps-explainer-design` says, and say why the guide's patterns do not fit.
-- [ ] Draw a sketch of each new component or interactive exercise, in `.vibe/sketches/`.
-- [ ] Show the creator, short: goal, new competencies by chapter, slices; in plain words what learners see and do and
+- [x] Draw a sketch of each new component or interactive exercise, in `.vibe/sketches/`.
+- [x] Show the creator, short: goal, new competencies by chapter, slices; in plain words what learners see and do and
       what is new. At most 2 questions.
 - [ ] **Checkpoint:** confirm the plan and the content method. Stop and wait for an explicit yes. Changes: change
       them, then ask again.
 
 ### Content method
 
-<!-- One line each: the guide's patterns, figures and components used, and where; anything new, what it does and
-cannot. Something new goes into the guide in the slice that adds it. -->
-<!-- An explainer: per figure, model and component its learning action in two to four sentences
-(`explainer-representation-explained`); per page its prerequisites the app does not practise, and which get a recap
-page, which a link. -->
+- Muster des Guides bleiben: „Rechnen mit Einheit“ (`generated` mit `mistakes` und naivem Löser in `test/naiv/<kapitel>.ts`, ab jetzt auch mehrere Löser je Block), „Fehlvorstellung“ (`single-choice`), „Reihenfolge“ (`ordering`), „Elektronen deuten“ (`LupeAufgabe`), „Haus und Sicherung“ (`Haus`).
+- Neue Daten: `src/data/foehnstufen.yaml` (Leistung und Widerstand an 230 V), `src/data/messreihen.yaml` (drei Messpunkte je Bauteil: ohmsch, Lampe, gleichmäßig steigend ohne Ursprung).
+- `LupeAufgabe`, neue Art `faktor`: zwei Drähte mit Querschnitten im Bild (Beschriftung am Draht), Antwort ist eine Zahl (wie viel mal schneller). Das Bild bleibt die Lupe; Werte stehen in der Zeichnung, nicht im Text.
+- `Haus`, neue Option `kurzschluss`: ein Knopf „Kurzschluss“ verbindet die Drähte der Leitung; der Zeiger schlägt über das Ende der Skala, die Sicherung löst sofort aus. Nur auf der Sicherungsseite.
+- Einführung mit Geschichte beim ersten Einsatz jeder Anzeigekomponente: erst die Geschichte (ein, zwei Sätze), dann was man sieht, dann was man bedient. Aufgabenkomponenten: die erste Aufgabe sagt in einem Satz, was das Bild zeigt.
+- Je Seite: jede Anzeige, jeder Regler und jede Größe des Bildes kommt im Text oder in einer Übung vor; sonst wird sie per Prop ausgeblendet.
+- Erklärung, Lernhandlung: Die Lupe macht sichtbar, dass im dünnen Draht dieselbe Zahl Elektronen je Sekunde durch weniger Zeilen muss; die Lernenden lesen die Querschnitte am Bild und schließen auf den Faktor. Das Haus zeigt beim Kurzschluss, dass ohne Gerät der Widerstand fehlt; die Lernenden vergleichen „Überlast: zwei Sekunden“ mit „Kurzschluss: sofort“.
+- Voraussetzungen: wie in Runde 1 (Wiederholungsseiten). Neu auf der Leistungsseite: ein kurzer Block „Leistung und Widerstand“ (I = U : R einsetzen), weil zwei Übungen ihn brauchen.
 
 ## Code
 
@@ -157,7 +161,12 @@ page, which a link. -->
       skill `lernapps-explainer` names for this app's content.
 - [ ] Decide whether the app needs `scope`, as "`scope`" in
       `.agents/skills/lernapps-explainer/references/structure.md` says. Write the choice under "Key decisions".
-<!-- tasks: slices: one per competency, as written in Plan -->
+- [ ] Kapitel ladung: Ladungsbühne mit Geschichte einführen; ion-abgabe (generated, Startladung), kern-beim-reiben (Kern bleibt), blitz-ablauf (Funke an der Türklinke mit Influenz) als Transfer; naive Löser; jeden Einsatz auf Ungenutztes prüfen; Laientest nach der ersten überarbeiteten Seite. Ich selbst, kein Sub-Agent.
+- [ ] Kapitel strom-im-draht: Elektronen-Lupe mit Geschichte und Übergang von „Strom“ (+ nach −) aus lernapps/elektrizitaet; tempo-im-duennen-draht (LupeAufgabe Faktor), begriffe-zuordnen (Beobachtung → Erklärung), einschalten-ablauf (generated Elektronen je Sekunde); Laientest. Ich selbst.
+- [ ] Kapitel widerstand: Messreihe mit Geschichte; material-pruefen (generated, zwei Drähte mit ρ), ohm-immer (generated aus Messreihen-Daten), reihe-groesser (generated, zweiter Widerstand in Reihe); Laientest. Ich selbst.
+- [ ] Kapitel haushalt: Haus mit Geschichte; Block Leistung und Widerstand; leistung-berechnen (P aus U und R), staerker-mehr-strom (Föhnstufen), kw-kwh (gleiche Energie, generated); Kurzschluss-Knopf im Haus, Text Schmelzsicherung gegen Leitungsschutzschalter; Laientest. Ich selbst.
+- [ ] Alter gespeicherter Stand: Seiten mit geänderter Übungsart laden mit altem localStorage ohne Fehler (Browser-Check).
+<!-- tasks: slices (5 added): one per competency, as written in Plan -->
 - [ ] A new pattern: load skill `lernapps-learner-check`, do its learner check on the page. Fix what it finds.
 - [ ] A new pattern: do the subject check of skill `lernapps-learner-check` on the page. Fix what it finds.
 - [ ] **Checkpoint:** the pattern page, after the first slice. Show it to the creator. A new pattern: ask whether
