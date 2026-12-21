@@ -49,3 +49,16 @@ test("die Lage steht nicht im Text der Frage; Pluspol links und rechts kommen vo
   expect(reason(t, naiv(t))).toContain("Elektronen");
   expect(about.mistakes).toHaveLength(6);
 });
+
+test("Richtungen: vier Lagen, jede richtige Aussage höchstens 30 % der Aufgaben", () => {
+  for (const art of ["elektronen-richtung", "technische-richtung"] as Art[]) {
+    const haeufig = new Map<string, number>();
+    for (const seed of seeds) {
+      const t = generate(seed, props(art));
+      const text = t.optionen[t.richtig] as string;
+      haeufig.set(text, (haeufig.get(text) ?? 0) + 1);
+    }
+    expect(haeufig.size).toBe(4);
+    expect(Math.max(...haeufig.values()) / seeds.length).toBeLessThanOrEqual(0.3);
+  }
+});

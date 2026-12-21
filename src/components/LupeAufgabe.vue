@@ -55,7 +55,7 @@ const name = computed(() =>
     <Elektronenlupe
       :key="seed"
       :name="name"
-      modus="gleich"
+      :modus="task.modus"
       :spannung="spannung"
       :pluspol="task.pluspol"
       :dicke="task.dicke"

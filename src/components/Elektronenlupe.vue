@@ -177,10 +177,18 @@ const unten = computed(() => (zeigt("zaehler") || zeigt("werte") ? 40 : 0));
       <g v-for="(d, k) in draehte" :key="k">
         <rect class="rahmen" :x="LUPE.x0" :y="d.y" :width="LUPE.breite" :height="d.h" rx="6" />
         <text class="pol" :x="LUPE.x0" :y="d.y - 8" text-anchor="start">
-          {{ pluspolLinks ? "Pluspol" : "Minuspol" }}
+          {{
+            modus === "wechsel"
+              ? "Wechselspannung"
+              : modus === "ruhe"
+                ? "Schalter offen"
+                : pluspolLinks
+                  ? "Pluspol"
+                  : "Minuspol"
+          }}
         </text>
         <text class="pol" :x="LUPE.x0 + LUPE.breite" :y="d.y - 8" text-anchor="end">
-          {{ pluspolLinks ? "Minuspol" : "Pluspol" }}
+          {{ modus === "wechsel" ? "~" : modus === "ruhe" ? "" : pluspolLinks ? "Minuspol" : "Pluspol" }}
         </text>
         <template v-for="z in d.zeilen" :key="`z${z}`">
           <g v-for="j in Math.floor(LUPE.breite / LUPE.abstand)" :key="`r${z}-${j}`">

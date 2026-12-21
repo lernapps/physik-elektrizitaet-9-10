@@ -5,7 +5,7 @@ recap: [physik/widerstand, physik/stromstaerke-messen, physik/spannung-messen, p
 blocks:
   - type: text
     text: |
-      Aus den Klassen 5 bis 8 (die App „Elektrizität“, Teil A: [lernapps.net/elektrizitaet](http://lernapps.net/elektrizitaet/)) brauchst du vier Dinge. Prüfe kurz, ob du sie noch kannst:
+      Aus den Klassen 5 bis 8 (die App „Elektrizität“, Teil A: [lernapps.net/elektrizitaet](https://lernapps.net/elektrizitaet/)) brauchst du vier Dinge. Prüfe kurz, ob du sie noch kannst:
 
       - **Elektrischer Widerstand:** Ich kann den elektrischen Widerstand als Maß dafür erklären, wie stark ein Bauteil den Strom hemmt, und ihn in Ohm angeben.
       - **Stromstärke messen:** Ich kann die Stromstärke mit einem Amperemeter richtig messen. Das Amperemeter liegt im Stromkreis hintereinander.
