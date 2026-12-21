@@ -34,7 +34,8 @@ Runde 2 (Epic lernapps/apps#376, Issue #2): Die zwölf zurückgestellten Übunge
 - Keine neuen Bausteine, keine neuen Seiten: Runde 2 ist eine Überarbeitung. Seiten-IDs, URLs und Tutorregeln bleiben.
 - Arbeit auf dem Branch `runde-2` (Auftrag des Orchestrators), nicht `increment/02-runde-2`.
 - Checkpoints beantwortet der Orchestrator für den Owner.
-- Übungs-IDs dürfen sich ändern, wo die Aufgabe eine andere wird (Name passt zum Inhalt). (guess)
+- Übungs-IDs bleiben, auch wenn die Art wechselt (Nachtrag des Orchestrators); geprüft wird, dass ein alter gespeicherter Stand die Seite nicht bricht.
+- Jede Falle lehrt die Seite vorher (Nachtrag des Orchestrators): Fehlt der Gedanke (z. B. P aus U und R, Tempo ∝ 1/Querschnitt als Faktor), kommt ein kurzer Block auf die Seite. Mehrere naive Löser je Generator, jeder ≥ 70 % falsch.
 
 ## Notes
 
