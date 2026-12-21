@@ -9,12 +9,20 @@ blocks:
     blocks:
       - type: text
         text: |
-          Im Wasserbild fließt Wasser durch ein Rohr. Aber was fließt im Draht? Nach dieser Seite erklärst du Strom mit
-          Elektronen und gibst an, in welche Richtung sie wandern und in welche der Strom nach Vereinbarung fließt.
+          Stell dir vor, du hättest eine Lupe, die ein Stück Kupferdraht milliardenfach vergrößert, während die Lampe am
+          anderen Ende leuchtet. Was würdest du darin sehen? Im Wasserbild fließt Wasser durch ein Rohr. Nach dieser Seite
+          erklärst du Strom mit Elektronen und gibst an, in welche Richtung sie wandern und in welche der Strom nach
+          Vereinbarung fließt.
 
-          Die **Elektronen-Lupe** zeigt ein winziges Stück Draht. Ein Quadrat mit „+“ ist ein **Atomrumpf**: ein Atom ohne
-          seine frei beweglichen Elektronen. Er bleibt am Platz. Ein Kreis mit „−“ ist ein Elektron. Stelle die Spannung ein
-          und sieh zu, was die Elektronen tun. Der gestrichelte Strich zählt, wie viele an ihm vorbeikommen. Schalte danach auf
+          Das Bild darunter ist die **Elektronen-Lupe**. Ein Quadrat mit „+“ ist ein **Atomrumpf**: ein Atom ohne
+          seine frei beweglichen Elektronen. Er bleibt am Platz. Ein Kreis mit „−“ ist ein Elektron. Links und rechts
+          stehen Minuspol und Pluspol der Quelle. Der gestrichelte Strich zählt, wie viele Elektronen an ihm vorbeikommen.
+          Unter dem Bild stehen zwei Pfeile: die Richtung der Elektronen und die **technische Stromrichtung**.
+
+          In Klasse 5 bis 8 hast du den Strom als Pfeil von + nach − gezeichnet. Dieser Pfeil ist die technische
+          Stromrichtung. Die Lupe zeigt jetzt, dass die Elektronen genau andersherum wandern, von − nach +.
+
+          Stelle mit dem Regler die Spannung ein und sieh zu, was die Elektronen tun. Schalte danach auf
           **Wechselstrom** um und vergleiche.
       - type: vue-component
         id: lupe
@@ -46,9 +54,11 @@ blocks:
         formula: 'I = \frac{Q}{t}'
       - type: text
         text: |
-          Die Ladung $Q$ messen wir in Coulomb (C), $1\,\text{C} = 1\,\text{A} \cdot 1\,\text{s}$. Die Elektronen sind
+          Die Ladung $Q$ messen wir in Coulomb (C), $1\,\text{C} = 1\,\text{A} \cdot 1\,\text{s}$. Mit der
+          Elementarladung von Seite 1 zählst du die Elektronen: Bei 1 A kommen in jeder Sekunde
+          $1\,\text{C} : (1{,}6 \cdot 10^{-19}\,\text{C}) = 6{,}25 \cdot 10^{18}$ Elektronen vorbei, das sind 6,25 Trillionen. Die Elektronen sind
           dabei **langsam**, oft nur Bruchteile eines Millimeters pro Sekunde. Die Lampe leuchtet trotzdem sofort. Der Draht
-          ist voll von Elektronen. Schaltest du ein, setzen sich alle fast gleichzeitig in Bewegung. Bei gleicher Stromstärke gehen in jeder Sekunde an jeder Stelle gleich viele Elektronen vorbei. In einem dünneren Draht müssen sie dafür schneller sein.
+          ist voll von Elektronen. Schaltest du ein, setzen sich alle fast gleichzeitig in Bewegung. Bei gleicher Stromstärke gehen in jeder Sekunde an jeder Stelle gleich viele Elektronen vorbei. In einem dünneren Draht müssen sie dafür schneller sein: Halber Querschnitt, doppeltes Tempo. Das Tempo verhält sich umgekehrt wie der Querschnitt.
       - type: note
         title: Merke
         blocks:
@@ -94,12 +104,12 @@ blocks:
         component: LupeAufgabe
         props:
           art: dicke
-          frage: Beide Drähte liegen im selben Stromkreis. Wo sind die Elektronen schneller?
+          frage: Beide Drähte liegen im selben Stromkreis. Ihre Querschnitte stehen unter dem Bild. Wie viel mal so schnell sind die Elektronen in Draht 1 wie in Draht 2?
         examples:
           accepted:
-            - { answer: 2, seed: 1 }
+            - { answer: 2.5, seed: 1 }
           rejected:
-            - { answer: 0, seed: 1 }
+            - { answer: 1, seed: 1 }
       - type: generated
         id: ladung-in-minuten
         given:
@@ -118,26 +128,34 @@ blocks:
           - "{{m}} Minuten sind {{m}} · 60 s. Die Ladung ist $Q = I \\cdot t = {{I}}\\,\\text{A} \\cdot ({{m}} \\cdot 60)\\,\\text{s} = {{answer}}\\,\\text{C}$."
       - type: matching
         id: begriffe-zuordnen
-        text: Ordne jedem Begriff zu, was im Draht gilt.
+        text: Ordne jeder Beobachtung die Erklärung mit Elektronen zu.
         pairs:
-          - left: Atomrümpfe
-            right: bleiben am Platz
-          - left: Elektronen bei Gleichstrom
-            right: wandern von − nach +
-          - left: Technische Stromrichtung
-            right: zeigt von + nach −
-          - left: Elektronen bei Wechselstrom
-            right: pendeln hin und her
-        explanation: Atomrümpfe sitzen im Gitter. Elektronen wandern bei Gleichstrom zum Pluspol, bei Wechselstrom pendeln sie. Die technische Stromrichtung ist die Gegenrichtung der wandernden Elektronen.
-      - type: ordering
+          - left: Die Lampe leuchtet sofort, obwohl die Elektronen langsam sind.
+            right: Im ganzen Draht setzen sich alle Elektronen zugleich in Bewegung.
+          - left: Ein Toaster wird an der Steckdose heiß, obwohl die Elektronen nicht vorankommen.
+            right: Pendelnde Elektronen werden abgelenkt und geben dabei Energie ab.
+          - left: Im dünnen Stück einer Leitung zeigt das Amperemeter so viel wie im dicken.
+            right: Je Sekunde kommen überall gleich viele Elektronen vorbei, im dünnen schneller.
+          - left: Nach Wochen Betrieb ist der Draht immer noch so schwer wie vorher.
+            right: Die Elektronen wandern im Kreis, und die Atomrümpfe bleiben im Gitter.
+        distractors:
+          - Die Elektronen laufen so schnell wie das Licht von der Quelle zur Lampe.
+        explanation: Jede Beobachtung passt zu einem Satz der Seite. Elektronen sind überall im Draht, sie sind langsam, sie wandern im Kreis oder pendeln, und bei gleicher Stromstärke kommen an jeder Stelle gleich viele je Sekunde vorbei.
+      - type: generated
         id: einschalten-ablauf
-        text: Du schließt den Schalter einer Taschenlampe. Bringe die Schritte in die richtige Reihenfolge.
-        items:
-          - Der Stromkreis ist geschlossen.
-          - Alle Elektronen im Draht setzen sich gleichzeitig in Bewegung.
-          - Die Elektronen geben im Glühfaden Energie ab.
-          - Der Glühfaden glüht, die Lampe leuchtet.
-        explanation: Der Kreis wird geschlossen, dann wandern überall die Elektronen los. In der Lampe geben sie Energie ab, der Faden leuchtet.
+        given:
+          I: { oneOf: [0.2, 0.4, 0.8, 1.2, 1.6, 2, 2.4, 3.2, 4, 4.8] }
+        task:
+          text: "Durch einen Draht fließen {{I}} A. Wie viele Elektronen kommen in einer Sekunde an einer Stelle vorbei, in Trillionen ($10^{18}$)?"
+        answer: { value: "I * 6.25", compare: { number: { format: decimal, decimals: 2, unit: "Trillionen" } } }
+        mistakes:
+          - value: "I * 1.6"
+            message: Die Ladung eines Elektrons gehört in den Nenner. Wie oft passt sie in die Ladung, die in einer Sekunde vorbeikommt?
+          - value: "I / 1.6"
+            message: Prüfe die Zehnerpotenzen. 1 Trillion sind $10^{18}$, die Elementarladung hat $10^{-19}$.
+        hint: Wie viel Ladung kommt bei dieser Stromstärke in einer Sekunde vorbei? Die Ladung eines Elektrons steht auf Seite 1.
+        steps:
+          - "In 1 s kommen $Q = I \\cdot t = {{I}}\\,\\text{C}$ vorbei. $N = Q : e = {{I}}\\,\\text{C} : (1{,}6 \\cdot 10^{-19}\\,\\text{C}) = {{answer}} \\cdot 10^{18}$ Elektronen."
       - type: single-choice
         id: lampe-sofort
         text: Die Elektronen sind im Draht sehr langsam. Warum leuchtet die Lampe nach dem Einschalten trotzdem sofort?

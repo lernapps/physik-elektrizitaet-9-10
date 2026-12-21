@@ -5,6 +5,7 @@
 import { computed, ref, watch } from "vue";
 import Elektronenlupe from "./Elektronenlupe.vue";
 import { generate } from "./LupeAufgabe.ts";
+import { zahlLesen } from "./Strom.ts";
 
 const props = defineProps<{
   /** Welche Aufgabe: Richtung der Elektronen, technische Stromrichtung, Tempo in zwei Drähten. */
@@ -28,6 +29,13 @@ watch(
     if (ja) abspielen.value += 1;
   },
 );
+// bei zwei Drähten fließt immer 0,3 A: so bleibt das Tempo im Bild unter der Grenze der Lupe und das Verhältnis stimmt
+const spannung = computed(() => (props.art === "dicke" ? (3 * 0.1) / task.value.dicke : 3));
+const text = ref("");
+function eingabe(e: Event): void {
+  text.value = (e.target as HTMLInputElement).value;
+  emit("answer", zahlLesen(text.value));
+}
 function waehlen(i: number): void {
   gewaehlt.value = i;
   emit("answer", i);
@@ -48,7 +56,7 @@ const name = computed(() =>
       :key="seed"
       :name="name"
       modus="gleich"
-      :spannung="3"
+      :spannung="spannung"
       :pluspol="task.pluspol"
       :dicke="task.dicke"
       v-bind="task.dicke2 === undefined ? {} : { dicke2: task.dicke2 }"
@@ -57,7 +65,11 @@ const name = computed(() =>
       :ohne-knopf="ruhend && !checked"
     />
     <p class="legende">Ein Quadrat mit „+“ ist ein Atomrumpf (bleibt am Platz), ein Kreis mit „−“ ein Elektron.</p>
-    <fieldset class="wahl">
+    <label v-if="art === 'dicke'" class="zahl">
+      <span>Wie viel mal so schnell? Deine Antwort (Komma erlaubt)</span>
+      <input type="text" inputmode="decimal" autocomplete="off" :value="text" @input="eingabe" />
+    </label>
+    <fieldset v-else class="wahl">
       <legend>Wähle die Aussage, die stimmt.</legend>
       <label v-for="(o, i) in task.optionen" :key="i">
         <input type="radio" :name="`lupe-${seed}`" :checked="gewaehlt === i" @change="waehlen(i)" />
@@ -81,6 +93,14 @@ const name = computed(() =>
   border: 0;
   padding: 0;
   margin: 0;
+}
+.zahl {
+  display: grid;
+  gap: 0.25rem;
+}
+.zahl input {
+  max-width: 10rem;
+  min-height: 2.75rem;
 }
 .wahl label {
   display: flex;
