@@ -36,6 +36,7 @@ Runde 2 (Epic lernapps/apps#376, Issue #2): Die zwölf zurückgestellten Übunge
 - Checkpoints beantwortet der Orchestrator für den Owner.
 - Übungs-IDs bleiben, auch wenn die Art wechselt (Nachtrag des Orchestrators); geprüft wird, dass ein alter gespeicherter Stand die Seite nicht bricht.
 - Jede Falle lehrt die Seite vorher (Nachtrag des Orchestrators): Fehlt der Gedanke (z. B. P aus U und R, Tempo ∝ 1/Querschnitt als Faktor), kommt ein kurzer Block auf die Seite. Mehrere naive Löser je Generator, jeder ≥ 70 % falsch.
+- Zusatztest je Generator (Nachtrag des Orchestrators): keine konstante Antwort und nicht „die größte Zahl“ trifft bei mehr als 30 % der 67 Seeds; Aufgaben mit nur zwei möglichen Antworten vermeiden.
 
 ## Notes
 
