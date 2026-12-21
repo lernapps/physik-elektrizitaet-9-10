@@ -12,7 +12,7 @@ blocks:
           Ein geriebener Ballon hebt kleine Papierschnipsel hoch. Die Schnipsel sind neutral, und trotzdem zieht der Ballon sie
           an. Nach dieser Seite erklärst du das und auch den Funken an der Türklinke und den Blitz.
 
-          Ein „+“ ist ein Atomrumpf (fest), ein „−“ ein Elektron (beweglich). Das erste Bild zeigt den Ballon weit weg, das
+          Auf der Ladungsbühne ist ein „+“ ein Atomrumpf (fest), ein „−“ ein Elektron (beweglich). Das erste Bild zeigt den Ballon weit weg, das
           zweite nah am Schnipsel. Vergleiche, wo die „−“ im Schnipsel sitzen.
       - type: vue-component
         id: schnipsel-fern
@@ -57,6 +57,8 @@ blocks:
 
           **Funke und Blitz:** Hat sich viel Ladung getrennt, springen Elektronen durch die Luft zum Gegenpol. Das ist ein
           Ladungsausgleich über eine Strecke: bei der Türklinke ein kleiner Funke, im Gewitter ein Blitz zwischen Wolke und Erde.
+          Nähert sich deine geladene Hand der Klinke aus Metall, verschiebt die Influenz dort zuerst die Elektronen. Auf der
+          kurzen Strecke ist der Unterschied dann so groß, dass der Funke überspringt.
       - type: note
         title: Merke
         blocks:
@@ -113,13 +115,14 @@ blocks:
         explanation: Bei der Berührung gleicht sich Ladung aus. Der Schnipsel wird negativ wie der Ballon, und gleichnamige Ladungen stoßen sich ab.
       - type: ordering
         id: blitz-ablauf
-        text: Bringe die Schritte bei einem Blitz in die richtige Reihenfolge.
+        text: Du gehst über einen Teppich und fasst an die Türklinke aus Metall. Es funkt. Bringe die Schritte in die richtige Reihenfolge.
         items:
-          - In der Gewitterwolke trennen sich Ladungen.
-          - Zwischen Wolke und Erde wächst der Unterschied der Ladung.
-          - Die Luft hält die Ladungen nicht mehr getrennt, Elektronen springen.
-          - Die Ladungen gleichen sich aus, es blitzt.
-        explanation: Zuerst trennen sich Ladungen, dann baut sich ein Unterschied auf. Der Blitz gleicht ihn aus.
+          - Beim Gehen wandern Elektronen vom Teppich auf deine Schuhe und deinen Körper.
+          - Dein Körper trägt jetzt mehr „−“ als „+“, er ist negativ geladen.
+          - "Die Hand kommt nah an die Klinke: Dort werden Elektronen weggedrängt, die nahe Seite wird positiv."
+          - Elektronen springen durch die Luft von der Hand zur Klinke, du siehst einen Funken.
+          - Hand und Klinke haben ihre Ladung ausgeglichen, ein zweiter Griff funkt nicht.
+        explanation: "Zuerst trennt das Reiben Ladung. Die Nähe der Hand verschiebt Elektronen in der Klinke (Influenz). Erst dann ist der Unterschied auf der kurzen Strecke groß genug, Elektronen springen, und die Ladung gleicht sich aus."
       - type: single-choice
         id: blitz
         text: Was geschieht bei einem Blitz?

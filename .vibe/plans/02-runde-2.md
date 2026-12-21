@@ -34,6 +34,7 @@ Runde 2 (Epic lernapps/apps#376, Issue #2): Die zwölf zurückgestellten Übunge
 - Keine neuen Bausteine, keine neuen Seiten: Runde 2 ist eine Überarbeitung. Seiten-IDs, URLs und Tutorregeln bleiben.
 - Arbeit auf dem Branch `runde-2` (Auftrag des Orchestrators), nicht `increment/02-runde-2`.
 - Checkpoints beantwortet der Orchestrator für den Owner.
+- Kein `scope` in `src/app.yaml`, wie in Runde 1: keine `open-task`, kein eigenes Material.
 - Übungs-IDs bleiben, auch wenn die Art wechselt (Nachtrag des Orchestrators); geprüft wird, dass ein alter gespeicherter Stand die Seite nicht bricht.
 - Jede Falle lehrt die Seite vorher (Nachtrag des Orchestrators): Fehlt der Gedanke (z. B. P aus U und R, Tempo ∝ 1/Querschnitt als Faktor), kommt ein kurzer Block auf die Seite. Mehrere naive Löser je Generator, jeder ≥ 70 % falsch.
 - Zusatztest je Generator (Nachtrag des Orchestrators): keine konstante Antwort und nicht „die größte Zahl“ trifft bei mehr als 30 % der 67 Seeds; Aufgaben mit nur zwei möglichen Antworten vermeiden.
@@ -77,6 +78,8 @@ dieselben Bilder; ihre erste Aufgabe bekommt einen Satz, was das Bild zeigt.
 
 Gleich nutzen und nichts Ungenutztes (Auftrag 3 und 4): je Einsatz prüfen, ob jede Anzeige, jeder Regler und jede
 Größe auf der Seite vorkommt; Liste je Komponente in `.agents/skills/app-content/SKILL.md`.
+
+Ablauf: Die Aufgabe „Kapitel ladung“ wurde versehentlich mit einem doppelten `plan done` abgehakt, bevor sie erledigt war. Sie wird trotzdem zuerst und vollständig bearbeitet; der Commit des Kapitels sagt das.
 
 Umfang: In: 12 Übungen, Kurzschluss, Sicherungsarten, Einführungen, Liste der Komponenten, Laientest (je Kapitel nach
 der ersten überarbeiteten Seite) und Fachprüfung. Aus: neue Bausteine, neue Seiten, Englisch.
@@ -159,11 +162,11 @@ der ersten überarbeiteten Seite) und Fachprüfung. Aus: neue Bausteine, neue Se
 - [x] Load skill `lernapps-cli`. Update the app as its section "Update" says. Commit the update alone and fix its
       findings before any content. The update replaces the `lernapps-*` skills: read again those you use.
 - [x] Load skill `lernapps-explainer` and the content guide.
-- [ ] Load skill `lernapps-content-questions`. Read whole, with your file tool, each reference that "Read when" of
+- [x] Load skill `lernapps-content-questions`. Read whole, with your file tool, each reference that "Read when" of
       skill `lernapps-explainer` names for this app's content.
-- [ ] Decide whether the app needs `scope`, as "`scope`" in
+- [x] Decide whether the app needs `scope`, as "`scope`" in
       `.agents/skills/lernapps-explainer/references/structure.md` says. Write the choice under "Key decisions".
-- [ ] Kapitel ladung: Ladungsbühne mit Geschichte einführen; ion-abgabe (generated, Startladung), kern-beim-reiben (Kern bleibt), blitz-ablauf (Funke an der Türklinke mit Influenz) als Transfer; naive Löser; jeden Einsatz auf Ungenutztes prüfen; Laientest nach der ersten überarbeiteten Seite. Ich selbst, kein Sub-Agent.
+- [x] Kapitel ladung: Ladungsbühne mit Geschichte einführen; ion-abgabe (generated, Startladung), kern-beim-reiben (Kern bleibt), blitz-ablauf (Funke an der Türklinke mit Influenz) als Transfer; naive Löser; jeden Einsatz auf Ungenutztes prüfen; Laientest nach der ersten überarbeiteten Seite. Ich selbst, kein Sub-Agent.
 - [ ] Kapitel strom-im-draht: Elektronen-Lupe mit Geschichte und Übergang von „Strom“ (+ nach −) aus lernapps/elektrizitaet; tempo-im-duennen-draht (LupeAufgabe Faktor), begriffe-zuordnen (Beobachtung → Erklärung), einschalten-ablauf (generated Elektronen je Sekunde); Laientest. Ich selbst.
 - [ ] Kapitel widerstand: Messreihe mit Geschichte; material-pruefen (generated, zwei Drähte mit ρ), ohm-immer (generated aus Messreihen-Daten), reihe-groesser (generated, zweiter Widerstand in Reihe); Laientest. Ich selbst.
 - [ ] Kapitel haushalt: Haus mit Geschichte; Block Leistung und Widerstand; leistung-berechnen (P aus U und R), staerker-mehr-strom (Föhnstufen), kw-kwh (gleiche Energie, generated); Kurzschluss-Knopf im Haus, Text Schmelzsicherung gegen Leitungsschutzschalter; Laientest. Ich selbst.

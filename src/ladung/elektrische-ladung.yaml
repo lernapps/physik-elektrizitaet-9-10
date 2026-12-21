@@ -9,12 +9,17 @@ blocks:
     blocks:
       - type: text
         text: |
-          Du reibst zwei Ballons am Pulli und hältst sie nebeneinander: Sie stoßen sich ab. Nach dieser Seite sagst du,
-          was beim Reiben passiert und ob zwei Körper sich anziehen oder abstoßen.
+          Stell dir vor, du reibst einen Ballon kräftig an deinem Pulli. Dann hältst du ihn an einen zweiten, ebenso
+          geriebenen Ballon: Die beiden weichen einander aus. Nach dieser Seite sagst du, was beim Reiben passiert und
+          ob zwei Körper sich anziehen oder abstoßen.
 
-          Drücke **Reiben** und sieh hin. Jeder Körper besteht aus Atomen. Im Bild steht ein „+“ für einen Atomrumpf: Er
-          trägt positive Ladung und sitzt fest an seinem Platz. Ein „−“ ist ein Elektron mit negativer Ladung und kann
-          wandern. Welche Zeichen wandern, welche bleiben?
+          Das Bild darunter ist die **Ladungsbühne**. Sie zeigt Pulli und Ballon so, als könntest du in sie
+          hineinsehen. Jeder Körper besteht aus Atomen. Ein „+“ steht für einen Atomrumpf: Er trägt positive Ladung und
+          sitzt fest an seinem Platz. Ein „−“ ist ein Elektron mit negativer Ladung. Die farbig gezeichneten „−“ sind die,
+          die gleich wandern. Unter jedem Körper steht seine Ladung in $e$ (mehr dazu im nächsten Abschnitt).
+
+          Drücke **Reiben** und sieh hin: Welche Zeichen wandern, welche bleiben, und wie ändern sich die Zahlen unter
+          den Körpern?
       - type: vue-component
         id: ballon-reiben
         component: Ladungsbuehne

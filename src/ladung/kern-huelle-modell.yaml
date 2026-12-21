@@ -12,7 +12,7 @@ blocks:
           Auf der letzten Seite haben beim Reiben nur „−“ gewechselt, nie „+“. Warum? Nach dieser Seite kannst du ein Atom
           so beschreiben, dass du das erklärst.
 
-          Die Bilder zeigen zwei Atome. In der Mitte sitzt der **Kern**, der Kreis. Die Zahl darin ist seine Ladung in $e$.
+          Die Ladungsbühne zeigt diesmal zwei Atome. In der Mitte sitzt der **Kern**, der Kreis. Die Zahl darin ist seine Ladung in $e$.
           Auf dem gestrichelten Ring liegt die **Hülle**: Jedes „−“ ist ein Elektron. Vergleiche, wie viel Ladung im Kern
           ist und wie viele Elektronen in der Hülle sind.
       - type: vue-component
@@ -61,36 +61,38 @@ blocks:
         id: ion-abgabe
         given:
           k: { int: [5, 20] }
-          a: { int: [2, 4] }
-        where: ["k != 2 * a"]
+          q: { oneOf: [-3, -2, -1, 1, 2, 3] }
+          a: { int: [1, 4] }
+        where: ["q != 0 - 2 * a", "k - q - a >= 1"]
         task:
-          text: "Ein neutrales Atom hat im Kern {{k}} positive Elementarladungen. Es gibt {{a}} Elektronen ab. Welche Ladung hat das Atom danach, in e? Minus bei negativer Ladung."
-        answer: { value: "a", compare: { number: { format: integer, unit: e } } }
+          text: "Ein Ion hat im Kern {{k}} positive Elementarladungen und die Ladung {{q}} e. Beim Reiben gibt es {{a}} Elektronen ab. Welche Ladung hat es danach, in e? Minus bei negativer Ladung."
+        answer: { value: "q + a", compare: { number: { format: integer, unit: e } } }
         mistakes:
+          - value: "q - a"
+            message: Jedes Elektron trägt −1 e. Was geschieht mit der Ladung, wenn etwas Negatives weggeht?
           - value: "0 - a"
-            message: Überlege, was nach dem Abgeben überwiegt, die Ladung des Kerns oder die der Hülle.
-          - value: "k - a"
-            message: Das ist die Zahl der Elektronen, die übrig bleiben, nicht die Ladung.
-        hint: Zähle, wie viele Elektronen jetzt in der Hülle sind, und vergleiche mit der Ladung des Kerns.
+            message: Das Ion war vorher nicht neutral. Rechne von der Ladung vor der Abgabe aus.
+        hint: "Der Kern ändert sich nicht. Überlege, wie sich die Ladung ändert, wenn ein Elektron mit −1 e die Hülle verlässt."
         steps:
-          - "Vorher waren {{k}} Elektronen in der Hülle, jetzt sind es {{k}} − {{a}}. Der Kern hat +{{k}} e, die Hülle −({{k}} − {{a}}) e. Zusammen: +{{answer}} e."
+          - "Jedes abgegebene Elektron nimmt −1 e mit, die Ladung steigt also um 1 e je Elektron. Der Kern mit {{k}} e bleibt. Aus {{q}} e werden {{q}} + {{a}} = {{answer}} e."
       - type: generated
         id: ion-aufnahme
         given:
           k: { int: [5, 20] }
-          a: { int: [2, 4] }
-        where: ["k != 2 * a"]
+          n: { int: [3, 22] }
+          a: { int: [1, 4] }
+        where: ["k - n >= -2", "k - n <= 3", "k - n != 0"]
         task:
-          text: "Ein neutrales Atom hat im Kern {{k}} positive Elementarladungen. Es nimmt {{a}} Elektronen auf. Welche Ladung hat das Atom danach, in e? Minus bei negativer Ladung."
-        answer: { value: "0 - a", compare: { number: { format: integer, unit: e } } }
+          text: "Ein Teilchen hat im Kern {{k}} positive Elementarladungen und {{n}} Elektronen in der Hülle. Es nimmt {{a}} Elektronen auf. Welche Ladung hat es danach, in e? Minus bei negativer Ladung."
+        answer: { value: "k - n - a", compare: { number: { format: integer, unit: e } } }
         mistakes:
-          - value: "a"
-            message: Welche Ladung hat ein Elektron? Überwiegt sie jetzt in der Hülle oder im Kern?
-          - value: "k + a"
-            message: Das ist die Zahl der Elektronen in der Hülle, nicht die Ladung.
-        hint: Der Kern bleibt, die Hülle hat jetzt mehr Elektronen als der Kern Ladung hat.
+          - value: "0 - a"
+            message: Das Teilchen war vorher nicht neutral. Vergleiche zuerst Kern und Hülle.
+          - value: "k - n + a"
+            message: Prüfe das Vorzeichen. Welche Ladung bringt jedes Elektron mit?
+        hint: "Zähle die Elektronen nach der Aufnahme und vergleiche mit der Ladung des Kerns: q = Z − N."
         steps:
-          - "Die Hülle hat jetzt {{k}} + {{a}} Elektronen, der Kern +{{k}} e. Zusammen: {{k}} − ({{k}} + {{a}}) = {{answer}} e."
+          - "Nach der Aufnahme sind es {{n}} + {{a}} Elektronen. Mit $q = Z - N$: {{k}} − ({{n}} + {{a}}) = {{answer}} e."
       - type: generated
         id: ion-elektronen
         given:
@@ -107,18 +109,18 @@ blocks:
           - "Neutral wären es {{k}} Elektronen. Die Gesamtladung {{q}} e heißt: {{k}} − ({{q}}) = {{answer}} Elektronen."
       - type: single-choice
         id: kern-beim-reiben
-        text: "Warum wandern beim Reiben Elektronen, aber nie Kerne?"
+        text: "Ein Atom im Pulli hat einen Kern mit +6 e und ist neutral. Nach dem Reiben ist es ein Ion mit der Ladung +1 e. Welche Beschreibung des Ions ist möglich?"
         options:
-          - text: Kerne sind schwerer, aber sonst könnten auch sie genauso wandern.
+          - text: Kern mit +7 e, in der Hülle 6 Elektronen
             correct: false
-            info: Die Masse ist nicht der Grund. Kerne sind fest im Körper gebunden, so wie die Atome selbst.
-          - text: Weil Kerne negativ geladen sind und sich daher gegenseitig abstoßen.
+            info: "Die Ladung wäre +1 e. Dafür hätte aber der Kern Ladung bekommen müssen. Der Kern ändert sich beim Reiben nicht."
+          - text: Kern mit +5 e, in der Hülle 4 Elektronen
             correct: false
-            info: Kerne sind positiv, nicht negativ. Elektronen sind negativ.
-          - text: Es wandern beide, aber die Kerne wandern dabei deutlich langsamer.
-            correct: false
-            info: Beim Reiben wandern nur Elektronen. Kerne bleiben in ihrem Körper.
-          - text: Die Elektronen sitzen außen und lockerer als der Kern im Inneren.
+            info: "Die Ladung wäre +1 e. Dafür hätte der Kern Ladung abgeben müssen. Beim Reiben wechseln nur äußere Elektronen."
+          - text: Kern mit +6 e, in der Hülle 5 Elektronen
             correct: true
-            info: Die Kerne sitzen fest in der Mitte der Atome. Elektronen der äußeren Hülle lassen sich lösen.
-        explanation: Der Kern liegt tief im Atom und bleibt. Elektronen der äußeren Hülle können zu einem anderen Körper wechseln.
+            info: "q = Z − N = 6 − 5 = +1 e. Der Kern ist gleich geblieben, ein äußeres Elektron ist weg."
+          - text: Kern mit +6 e, in der Hülle 7 Elektronen
+            correct: false
+            info: "Mit q = Z − N wäre die Ladung 6 − 7 = −1 e. Das Ion hätte ein Elektron aufgenommen."
+        explanation: Beim Reiben bleibt der Kern, wie er ist. Nur die Zahl der Elektronen in der Hülle ändert sich.
