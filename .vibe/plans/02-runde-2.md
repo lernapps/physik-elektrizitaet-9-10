@@ -1,0 +1,210 @@
+---
+# Read by the hooks, the review, the evals. Schema: @lernapps/tooling/guidance/plan-front-matter.v1.schema.json
+# Written by `lernapps plan` and the hooks. Never change a key or a value by hand.
+# Archetype, as in the app's first plan. Allowed values: explainer, interactive, quiz.
+archetype: explainer
+# Current phase. Allowed values: explore, plan, code, commit.
+phase: explore
+# prePushFailures: failed pre-push runs of this increment, written by the hook.
+prePushFailures: 0
+# failedChecks: failed rules and runs, written by lernapps check and the hooks.
+failedChecks: {}
+---
+
+# Increment: runde-2
+
+<!--
+For you, the assistant. One increment of a published app: new competencies, chapters, pages, rounds, questions, or a
+correction. The process is in AGENTS.md; this plan holds the method.
+- `npx --no -- lernapps plan next` prints the task to do now, `plan done` ticks it and prints the next one.
+- You write only below Goal, Key decisions, Notes, Answers, Content method and Retrospective, in the creator's
+  language. Delete the comment of a section once the section is filled.
+- The first version's decisions stand: archetype, content method, content guide. Never change an earlier plan.
+- Work on the branch `increment/<NN>-<short name>`. Until Commit everything is local: push nothing.
+-->
+
+*Started 2026-12-21. Explore, Plan, Code, Commit.*
+
+## Goal
+
+Runde 2 (Epic lernapps/apps#376, Issue #2): Die zwölf zurückgestellten Übungen werden Transferaufgaben, die nur mit der Seite lösbar sind; jede interaktive Komponente wird beim ersten Einsatz mit einer kleinen Geschichte eingeführt und überall gleich bedient und beschriftet; die Sicherungsseite zeigt einen Kurzschluss und unterscheidet Schmelzsicherung und Leitungsschutzschalter.
+
+## Key decisions
+
+- Keine neuen Bausteine, keine neuen Seiten: Runde 2 ist eine Überarbeitung. Seiten-IDs, URLs und Tutorregeln bleiben.
+- Arbeit auf dem Branch `runde-2` (Auftrag des Orchestrators), nicht `increment/02-runde-2`.
+- Checkpoints beantwortet der Orchestrator für den Owner.
+- Übungs-IDs dürfen sich ändern, wo die Aufgabe eine andere wird (Name passt zum Inhalt). (guess)
+
+## Notes
+
+Keine neuen Bausteine. Die Bausteine bleiben: ladung (elektrische-ladung, kern-huelle-modell, elektrostatische-phaenomene),
+strom-im-draht (strom-als-ladungstransport), widerstand (widerstand-einflussgroessen, ohmsches-gesetz, gesamtwiderstand),
+haushalt (elektrische-leistung, elektrische-energie, hausinstallation-sicherungen).
+
+Quellen (geöffnet): `.vibe/laientest.md` (Fachprüfung Zeile 104 ff.), Issue #2, die 14 Seiten in `src/`, die vier
+Anzeigekomponenten im Browser (1000 px). Fachlich zusätzlich: Leitungsschutzschalter (Wikipedia, schon in `app.yaml`):
+thermischer Auslöser bei Überlast, magnetischer bei Kurzschluss, wieder einschaltbar; Schmelzsicherung: Draht schmilzt,
+muss ersetzt werden.
+
+### Didaktischer Ansatz je Übung (Transfer statt Wiedergabe)
+
+| Übung (alt) | Neu | Braucht von der Seite | Naive Antwort (falsch) |
+|---|---|---|---|
+| `ion-abgabe` | generated: Ion mit Startladung ±1 bis ±3 gibt Elektronen ab | q = Z − N, Elektron −1 e | „Abgabe heißt Minus“: q − a |
+| `kern-beim-reiben` | Ein Atom (Kern +6 e) ist nach dem Reiben +1 e: welche Beschreibung ist möglich? | Kern ändert sich nicht | +7/6 oder +5/4 (ebenfalls +1) |
+| `blitz-ablauf` | Reihenfolge Funke an der Türklinke (Teppich, Überschuss, Influenz in der Klinke, Sprung) | Influenz, Ausgleich | Influenz-Schritt falsch eingeordnet |
+| `tempo-im-duennen-draht` | LupeAufgabe neue Art: wie viel mal schneller im dünnen Draht (Querschnitte im Bild) | gleiche Stromstärke, Tempo ∝ 1/A | „gleich schnell“ oder „dicker schneller“ |
+| `begriffe-zuordnen` | Matching Beobachtung → Erklärung mit Elektronen | Elektronenbild | – (Laientest) |
+| `einschalten-ablauf` | generated: Elektronen je Sekunde bei I A (in Trillionen) | I = Q/t, e = 1,6 · 10⁻¹⁹ C | Ampere als Anzahl |
+| `material-pruefen` | Vier Drähte (Material, Länge, Querschnitt): welcher hat den größten Widerstand? | ρ-Tabelle, R = ρ·l/A | längster, dünnster, Konstantan |
+| `ohm-immer` | Vier Messreihen als Tabelle: welche gehört zu einem ohmschen Bauteil? | Gerade durch den Ursprung | gleichmäßig steigend, aber nicht proportional |
+| `reihe-groesser` | generated: zweiter Widerstand in Reihe, Strom sinkt von I₁ auf I₂ mA: wie groß ist er? | R_ges = R₁ + R₂, R = U/I | k-mal Strom weniger → k-mal R |
+| `leistung-berechnen` | generated: Heizdraht R Ω an U V, Leistung? | I = U/R und P = U·I | U·R, U/R |
+| `staerker-mehr-strom` | Föhn mit zwei Stufen: in welcher ist der Heizdraht-Widerstand kleiner? | P = U·I, I = U/R | „mehr Leistung, mehr Widerstand“ |
+| `kw-kwh` | 1500 W für 4 min gegen 100 W für 1 h: wer wandelt mehr Energie um? | E = P·t in Wh | größere Leistung |
+
+Sicherungsseite: Das Haus-Bild bekommt einen Knopf „Kurzschluss“ (die Drähte der Leitung berühren sich): Zeiger über
+dem Ende der Skala, Sicherung löst sofort aus. Text: Schmelzsicherung (Draht schmilzt, wird ersetzt) gegen
+Leitungsschutzschalter (schaltet ab, wird wieder eingeschaltet; Überlast verzögert, Kurzschluss sofort).
+
+Komponenten einführen (Auftrag 2): Geschichte vor der Beschreibung beim ersten Einsatz: Ladungsbühne (Seite 1, Ballon
+und Pulli), Elektronen-Lupe (Seite 4, „Stell dir vor, du könntest einen Draht milliardenfach vergrößern …“), Messreihe
+(Seite 5, Physikraum mit Netzgerät), Haus (Seite 8, Küche mit Steckdosenleiste). Die Aufgabenkomponenten zeigen
+dieselben Bilder; ihre erste Aufgabe bekommt einen Satz, was das Bild zeigt.
+
+Gleich nutzen und nichts Ungenutztes (Auftrag 3 und 4): je Einsatz prüfen, ob jede Anzeige, jeder Regler und jede
+Größe auf der Seite vorkommt; Liste je Komponente in `.agents/skills/app-content/SKILL.md`.
+
+Umfang: In: 12 Übungen, Kurzschluss, Sicherungsarten, Einführungen, Liste der Komponenten, Laientest (je Kapitel nach
+der ersten überarbeiteten Seite) und Fachprüfung. Aus: neue Bausteine, neue Seiten, Englisch.
+
+## Explore
+
+<!--
+- All content questions belong here; Plan maps the answers onto the app. Ask; write no code.
+- Skip what earlier answers or the app already tell. At most 2 questions per message, one topic each.
+-->
+
+### Tasks
+
+- [x] Read the README of the archetype's template (its path is in skill `lernapps-app`): what the app can do now.
+      Tell the creator what is new, if it matters for this increment.
+- [x] Load the content guide `.agents/skills/app-content/SKILL.md` and read the earlier plans in `.vibe/plans/`: what
+      the app teaches, how its content is made, what is open.
+- [x] Interview, one topic per question, the creator's words under "Answers": which competencies, chapters or rounds,
+      for which school years; hurdles and examples; the amount; any change of look and feel or of terms. No answer:
+      ask once more, then write your assumption with "(guess)".
+- [x] Load skill `lernapps-content-research`. Research what the content guide does not cover. Write under "Notes":
+      the new competencies by chapter with their ids, the sources you opened.
+- [x] Write under "Notes" the didactic approach per competency and the scope (in, out, data range).
+- [x] (skipped: keine neue Art von Inhalt: vorhandene Muster und Komponenten) The increment needs a kind of content the guide does not cover (a new page structure, screen, component or kind
+      of exercise): load skills `lernapps-explainer-design` and `lernapps-exercise-patterns`. Else skip this task.
+- [ ] **Checkpoint:** research. Show in plain words: the new competencies by chapter, the didactic approach, the
+      scope, every "(guess)", the sources and what is unchecked. Stop and wait. Changes: change them, then ask again.
+
+### Answers
+
+- Auftrag des Orchestrators (für den Owner): Runde 2 nach Issue #2 und den gemeinsamen Regeln: schwerere Übungen,
+  Komponenten mit Geschichte einführen, gleich nutzen, nichts Ungenutztes, fremder Laientest und Fachprüfung.
+  Autonom arbeiten, Checkpoints an den Orchestrator. (Orchestrator)
+
+## Plan
+
+<!--
+- Map the new content onto the app with the guide's patterns. The creator confirms the plan in one read.
+- After the yes you work on your own.
+-->
+
+### Tasks
+
+- [ ] Load skill `lernapps-content-growth`. Add the tasks of Code as slices, one per competency, in the guide's
+      order, one call each: `npx --no -- lernapps plan add --at slices "<task>"`. Say in each which sub-agent may
+      write it in parallel, if any.
+- [ ] Write "Content method": the guide's patterns, figures and components per slice. Anything new: map it as skill
+      `lernapps-explainer-design` says, and say why the guide's patterns do not fit.
+- [ ] Draw a sketch of each new component or interactive exercise, in `.vibe/sketches/`.
+- [ ] Show the creator, short: goal, new competencies by chapter, slices; in plain words what learners see and do and
+      what is new. At most 2 questions.
+- [ ] **Checkpoint:** confirm the plan and the content method. Stop and wait for an explicit yes. Changes: change
+      them, then ask again.
+
+### Content method
+
+<!-- One line each: the guide's patterns, figures and components used, and where; anything new, what it does and
+cannot. Something new goes into the guide in the slice that adds it. -->
+<!-- An explainer: per figure, model and component its learning action in two to four sentences
+(`explainer-representation-explained`); per page its prerequisites the app does not practise, and which get a recap
+page, which a link. -->
+
+## Code
+
+<!--
+- Build locally on the branch, on your own. After each task: `plan done`, then one commit with the work and this
+  plan. The hooks check each commit; a failing check is fixed from its message, as skill `lernapps-cli` says.
+- What you cannot decide: choose, write it under "Key decisions" with "(guess)", go on.
+- The creator asks for a change: say your reading in one sentence first.
+-->
+
+### Tasks
+
+- [ ] `git switch -c increment/<NN>-<short name>` from `main`. Commit this plan on it.
+- [ ] Load skill `lernapps-cli`. Update the app as its section "Update" says. Commit the update alone and fix its
+      findings before any content. The update replaces the `lernapps-*` skills: read again those you use.
+- [ ] Load skill `lernapps-explainer` and the content guide.
+- [ ] Load skill `lernapps-content-questions`. Read whole, with your file tool, each reference that "Read when" of
+      skill `lernapps-explainer` names for this app's content.
+- [ ] Decide whether the app needs `scope`, as "`scope`" in
+      `.agents/skills/lernapps-explainer/references/structure.md` says. Write the choice under "Key decisions".
+<!-- tasks: slices: one per competency, as written in Plan -->
+- [ ] A new pattern: load skill `lernapps-learner-check`, do its learner check on the page. Fix what it finds.
+- [ ] A new pattern: do the subject check of skill `lernapps-learner-check` on the page. Fix what it finds.
+- [ ] **Checkpoint:** the pattern page, after the first slice. Show it to the creator. A new pattern: ask whether
+      the others may follow it, and wait.
+- [ ] Update the content guide so that it describes the app as it is now (`app-content-matches`).
+- [ ] Run `npx --no -- lernapps check` until it passes.
+- [ ] Look at every changed screen, at 360 px and on a desktop, as "Look at the app" of skill `lernapps-cli` says.
+
+## Commit
+
+<!--
+- Publish with the creator's yes. A push to `main` publishes.
+- Open the pull requests (to `main`, to the catalog) without asking: they publish nothing.
+-->
+
+### Tasks
+
+- [ ] If pages or exercises changed, load skill `lernapps-explainer-self-assessment` and update the self-assessment
+      as it says. Commit.
+- [ ] Load skill `lernapps-github`. Push the branch, open the preview pull request and see its checks to green, as it
+      says.
+- [ ] **Checkpoint:** publish. Show what the increment adds and the preview link. Ask whether it may go online. Stop
+      and wait for the yes.
+- [ ] Load skill `lernapps-commit`. Publish as skill `lernapps-github` says: the pull request squash-merged into
+      `main`, the run of `Pages` watched to its end.
+- [ ] Open the address the job `deploy` printed and confirm the new content. Never use a derived address.
+- [ ] The app is listed and its entry changes (school years, summary): load skill `lernapps-listing` and write the
+      changed entry. Else skip this task.
+- [ ] Fill the retrospective.
+- [ ] Commit this plan on `main` and push it. A push of only `.vibe/` publishes nothing.
+- [ ] The entry changed: open the pull request to the catalog as skill `lernapps-listing` says, without asking first,
+      and see it to "bestanden". Else skip this task: `npx --no -- lernapps plan skip "entry unchanged"`.
+- [ ] **Checkpoint:** list. Tell the creator the result: the pull request and its result, or, when the entry did not
+      change, that the catalog takes over the app by itself. Tick it with their reply.
+- [ ] If the plan changed since its last push, commit it on `main` and push again.
+
+## Retrospective
+
+<!-- At the end of Commit. Facts, short, no names. Read by review and evals. -->
+
+### Phases reached
+
+<!-- Last phase completed, checkpoints passed. E.g. "commit; confirmed, published". -->
+
+### Creator turns after the plan
+
+<!-- Number of creator messages after the confirmation, topic of each. Target: at most 3. -->
+
+### Where I had to guess
+
+<!-- Each gap in plan, skills, content guide, messages or answers, and your choice. "None" if none. -->
