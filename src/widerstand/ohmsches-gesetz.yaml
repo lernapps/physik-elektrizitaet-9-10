@@ -95,20 +95,33 @@ blocks:
             message: Das ist der Widerstand bei 12 V allein. Gefragt ist der Unterschied zu dem bei 4 V.
         explanation: "Bei 4 V: R = 4 V : 0,25 A = 16 Ω. Bei 12 V: R = 12 V : 0,5 A = 24 Ω. Der Widerstand wächst, weil der Glühfaden heißer wird."
         hint: "Rechne R = U : I für beide Messpunkte getrennt."
-      - type: single-choice
+      - type: generated
         id: ohm-immer
-        text: Ein Schüler sagt, das ohmsche Gesetz gelte für jedes Bauteil. Was erwiderst du?
+        given:
+          e: { pick: 1, from: { data: messpunkte } }
+        task:
+          text: "Ein Bauteil wird gemessen: Bei {{e.u1}} V fließen {{e.i1}} mA, bei {{e.u3}} V fließen {{e.i3}} mA. Um wie viel Ω ist sein Widerstand bei {{e.u3}} V größer als bei {{e.u1}} V? Gilt das ohmsche Gesetz, ist die Antwort 0; ist er kleiner, gib die Zahl mit Minus an."
+        answer: { value: "e.d", compare: { number: { format: integer, unit: "Ω" } } }
+        mistakes:
+          - value: "e.u3 * 1000 / e.i3"
+            message: Das ist der Widerstand bei der zweiten Spannung allein. Gefragt ist der Unterschied zum ersten Messpunkt.
+        hint: "Rechne $R = U : I$ für jeden Messpunkt einzeln, mit der Stromstärke in Ampere."
+        steps:
+          - "$R_1 = {{e.u1}}\\,\\text{V} : ({{e.i1}} : 1000)\\,\\text{A}$ und $R_2 = {{e.u3}}\\,\\text{V} : ({{e.i3}} : 1000)\\,\\text{A}$. Der Unterschied $R_2 - R_1$ ist {{answer}} Ω."
+      - type: single-choice
+        id: lampe-einschalten
+        text: Eine Glühlampe hängt an 12 V. Wann fließt durch ihren Glühfaden die größte Stromstärke?
         options:
-          - text: Es gilt immer, aber erst bei sehr hoher Spannung am Bauteil selbst.
+          - text: Wenn sie hell leuchtet, denn der heiße Faden leitet besser.
             correct: false
-            info: Die Höhe der Spannung entscheidet nicht. Es kommt auf die Temperatur und das Bauteil an.
-          - text: Es gilt nur für Kupfer, nicht aber für Eisen oder andere Metalle.
+            info: Ein heißer Metallfaden lenkt die Elektronen öfter ab. Sein Widerstand ist größer, nicht kleiner.
+          - text: Immer gleich viel, denn die Spannung bleibt ja bei 12 V.
             correct: false
-            info: Es gilt für alle Metalldrähte bei gleicher Temperatur, nicht nur für Kupfer.
-          - text: Bei der Glühlampe nicht, denn ihr Widerstand ändert sich mit der Wärme.
+            info: Bei gleicher Spannung hängt die Stromstärke vom Widerstand ab, und der ändert sich mit der Temperatur.
+          - text: Erst nach einer Minute, wenn die Lampe ganz warm ist.
+            correct: false
+            info: Warm heißt bei einem Metallfaden mehr Widerstand. Die Stromstärke wird dann kleiner.
+          - text: Beim Einschalten, denn der kalte Faden hat weniger Widerstand.
             correct: true
-            info: "Die Kennlinie der Lampe ist gekrümmt. Das Verhältnis U : I ist nicht überall gleich."
-          - text: Es gilt nur für Gleichstrom aus einer Batterie, nicht für Steckdosen.
-            correct: false
-            info: Für Metalldrähte gilt es auch bei Wechselspannung, solange die Temperatur gleich bleibt.
-        explanation: Das ohmsche Gesetz gilt für Metalldrähte bei gleicher Temperatur, nicht für jedes Bauteil.
+            info: "Kalt ist der Widerstand des Fadens klein. Mit I = U : R fließt dann kurz ein großer Strom, bis der Faden heiß ist."
+        explanation: Der Widerstand eines Metallfadens wächst mit der Temperatur. Darum ist die Kennlinie der Lampe gekrümmt, und beim Einschalten fließt kurz der größte Strom.

@@ -127,23 +127,21 @@ blocks:
             correct: false
             info: Der kleine Widerstand ändert viel. Fast der ganze Strom fließt durch ihn.
         explanation: Parallel gilt $R_{\text{ges}} < R_{\text{kleinster}}$. Hier etwa 0,99 Ω.
-      - type: single-choice
+      - type: generated
         id: reihe-groesser
-        text: Eine Lichterkette hat viele gleiche Lampen in Reihe. Was passiert mit dem Gesamtwiderstand, wenn eine Lampe mehr dazukommt?
-        options:
-          - text: Er wird kleiner, denn mehr Lampen bedeuten mehr Wege für den Strom.
-            correct: false
-            info: Mehr Wege hintereinander sind nicht mehr Wege nebeneinander. Das wäre die Parallelschaltung.
-          - text: Er bleibt gleich, denn alle Lampen der Kette sind gleich gebaut.
-            correct: false
-            info: Jede zusätzliche Lampe hemmt den Strom zusätzlich.
-          - text: Er wird größer, denn die Elektronen müssen durch noch eine Lampe.
-            correct: true
-            info: In der Reihenschaltung addieren sich die Widerstände, der Gesamtwiderstand wächst.
-          - text: Er hängt nur von der Batterie ab und nicht von den Lampen darin.
-            correct: false
-            info: Der Widerstand gehört zu den Bauteilen. Die Batterie bestimmt die Spannung, nicht den Widerstand.
-        explanation: "Reihe: Widerstände addieren sich, der Gesamtwiderstand wächst mit jeder Lampe."
+        given:
+          e: { pick: 1, from: { data: reihenfaelle } }
+        task:
+          text: "An {{e.u}} V liegt ein Widerstand mit {{e.r1}} Ω, es fließen {{e.i1}} mA. Ein zweiter Widerstand wird in Reihe dazugeschaltet. Jetzt fließen nur noch {{e.i2}} mA. Wie groß ist der zweite Widerstand, in Ω?"
+        answer: { value: "e.r2", compare: { number: { format: integer, unit: "Ω" } } }
+        mistakes:
+          - value: "e.u * 1000 / e.i2"
+            message: Das ist der Gesamtwiderstand beider Widerstände zusammen. Gefragt ist nur der zweite.
+          - value: "e.u * 1000 / (e.i1 - e.i2)"
+            message: In der Reihe gibt es keinen eigenen Strom für den zweiten Widerstand. Durch beide fließt dieselbe Stromstärke. Rechne mit dem Gesamtwiderstand.
+        hint: Berechne aus der Spannung und der neuen Stromstärke den Gesamtwiderstand. Wie setzt er sich in der Reihe zusammen?
+        steps:
+          - "$R_{\\text{ges}} = {{e.u}}\\,\\text{V} : ({{e.i2}} : 1000)\\,\\text{A}$. In Reihe gilt $R_{\\text{ges}} = R_1 + R_2$, also $R_2 = R_{\\text{ges}} - {{e.r1}}\\,\\Omega = {{answer}}\\,\\Omega$."
   - type: section
     id: rueckblick
     title: Rückblick auf das Kapitel Widerstand und Schaltungen
