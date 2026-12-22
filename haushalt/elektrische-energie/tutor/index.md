@@ -56,19 +56,19 @@ Die elektrische Energie eines Geräts aus Leistung und Zeit berechnen und in Kil
 Auf der Stromrechnung steht keine Leistung, sondern eine Zahl in kWh (Kilowattstunden, die Einheit der Energie, die der Zähler zählt). Nach dieser Seite berechnest du aus Leistung und
 Betriebszeit die Energie eines Geräts, gibst sie in Kilowattstunden an und rechnest die Kosten aus.
 
-Stelle im Bild mit den Reglern ein, wie viele Stunden pro Tag jedes Gerät läuft. Neben jedem Regler steht die Energie
+Stelle im Bild mit den Reglern ein, wie viele Stunden pro Tag jedes Gerät läuft. Über jedem Regler steht die Energie
 des Geräts in 30 Tagen. Welches Gerät braucht die meiste Energie, obwohl es nur kurz läuft, und welches wenig, obwohl es lange läuft?
 
 Interaktiv: Vier Geräte mit ihrer Leistung und ihrer Betriebszeit pro Tag: Leselampe 60 W, 4 h. Fernseher 150 W, 3 h. Kühlschrank 120 W, 8 h (höchstens 8 h einstellbar). Wasserkocher 2000 W, 0,5 h. In 30 Tagen sind das 60 · 4 + 150 · 3 + 120 · 8 + 2000 · 0,5 Wattstunden pro Tag mal 30, also 79,5 kWh. Bei 0,35 € je kWh kostet das etwa 27,83 €.
 
 ### Energie ist Leistung mal Zeit
 
-Ein Gerät mit der Leistung $P$ wandelt in der Zeit $t$ die elektrische Energie $E$ um. Das ist die Leistung von der
-letzten Seite, nach der Energie umgestellt:
+Ein Gerät mit der Leistung $P$ wandelt in der Zeit $t$ die elektrische Energie $E$ um. Das ist $P = E : t$ von der
+Wiederholung am Anfang des Kapitels, nach der Energie umgestellt:
 
 $E = P \cdot t$
 
-Im Haushalt rechnet man in **Kilowattstunden** (kWh): Ein Gerät mit 1 kW läuft 1 Stunde. Dazu nimmst du die
+Im Haushalt rechnet man in **Kilowattstunden** (kWh): 1 kWh ist die Energie, die ein Gerät mit 1 kW in 1 Stunde umwandelt. Dazu nimmst du die
 Leistung in kW ($1\,\text{kW} = 1000\,\text{W}$) und die Zeit in Stunden. Ein Wasserkocher mit 2000 W, eine halbe
 Stunde am Tag, braucht $2\,\text{kW} \cdot 0{,}5\,\text{h} = 1\,\text{kWh}$ am Tag. Der Stromzähler zählt diese kWh,
 und die Kosten sind die Energie mal der Preis je kWh.
@@ -92,15 +92,17 @@ elektrische Energie in andere Energie umgewandelt wurde, in Wärme, Licht oder B
 
 - Aufgabe `kw-kwh` (unten)
 
+- Aufgabe `router-foehn` (unten)
+
 ### Aufgabe kosten-berechnen
 
-- Was zu tun ist: Mehrere Geräte mit Typenschild laufen gleichzeitig an einer Leitung mit 16-A-Sicherung. Das Kind wählt, ob die Sicherung auslöst (eine von vier Aussagen). Danach schalten die Geräte der Reihe nach ein. Oder: Geräte mit Typenschild laufen gleichzeitig an 230 V. Das Kind gibt die Gesamtstromstärke in A an. Oder: Ein Gerät mit Leistung, Betriebsdauer pro Tag, Tagen und Preis je kWh. Das Kind gibt die Kosten in € an.
-- Aufgabe: „Berechne die Kosten für den ganzen Zeitraum, in Euro. {angaben}“
-- Antwortformat: Eine Zahl (Komma oder Punkt) oder die gewählte Aussage; danach „Prüfen“.
-- Was als richtig zählt: Richtig ist I = P : U für jedes Gerät und die Summe der Stromstärken (Vergleich mit 16 A), und bei den Kosten Energie in kWh mal Preis, auf Cent gerundet.
+- Was zu tun ist: Mehrere Geräte mit Typenschild laufen gleichzeitig an einer Leitung mit 16-A-Sicherung. Das Kind gibt an, um wie viel Ampere die Stromstärke über 16 A liegt (Minus, wenn darunter); daran sieht es, ob die Sicherung auslöst. Danach schalten die Geräte der Reihe nach ein. Oder: Geräte mit Typenschild laufen gleichzeitig an 230 V. Das Kind gibt die Gesamtstromstärke in A an. Oder: Ein Gerät mit Leistung, Betriebsdauer pro Tag, Tagen und Preis je kWh. Das Kind gibt die Kosten in € an.
+- Aufgabe: „Berechne die Kosten für den ganzen Zeitraum, in Euro, auf den Cent genau. {angaben}“
+- Antwortformat: Eine Zahl (Komma oder Punkt, Minus erlaubt); danach „Prüfen“.
+- Was als richtig zählt: Richtig ist I = P : U für jedes Gerät und die Summe der Stromstärken, minus 16 A, und bei den Kosten Energie in kWh mal Preis, auf Cent gerundet.
 - Typische Fehler (die Meldung der App passt zu einem davon):
-  - F1: Die Watt-Zahlen addiert und mit den 16 A verglichen, obwohl Watt und Ampere verschiedene Größen sind.
-  - F2: Jedes Gerät einzeln betrachtet: Die Stromstärken der parallelen Geräte addieren sich in der Leitung.
+  - F1: Die Watt-Zahlen addiert und 16 abgezogen, obwohl Watt und Ampere verschiedene Größen sind.
+  - F2: Die Stromstärke in der Leitung angegeben, ohne sie mit den 16 A der Sicherung zu vergleichen.
   - F3: Die Watt-Zahl durch 1000 geteilt und für die Stromstärke in A gehalten (Kilowatt sind keine Ampere).
   - F4: Nur das stärkste Gerät gezählt: Alle laufenden Geräte ziehen Strom, die Stromstärken addieren sich.
   - F5: Die Leistung in W nicht durch 1000 geteilt: Der Preis gilt je kWh, nicht je Wh.
@@ -183,7 +185,7 @@ Nr. | angaben | Lösung | F5 | F6
 
 - Aufgabe: „Ein Gerät mit {p} W läuft {t} Minuten. Wie viel Energie braucht es, in kWh?“
 - Antwortformat: eine Zahl eintippen (kWh)
-- Tipp der App: „Welche Einheiten braucht die Kilowattstunde? Das steht im Abschnitt „Erklärung“.“
+- Tipp der App: „Welche Einheiten braucht die Kilowattstunde? Das steht im Abschnitt „Energie ist Leistung mal Zeit“.“
 - Lösungsweg:
   - $E = P \cdot t = ({p} : 1000)\,\text{kW} \cdot ({t} : 60)\,\text{h} = {answer}\,\text{kWh}$.
 - Typische Fehler und was die App sagt:
@@ -248,7 +250,7 @@ Nr. | p | t | Lösung | F1 | F2
 
 - Aufgabe: „Ein Gerät hat {p} W. Wie viele Stunden kann es mit einer Kilowattstunde laufen?“
 - Antwortformat: eine Zahl eintippen (h)
-- Tipp der App: „Die Formel für die Energie steht im Abschnitt „Erklärung“. Stelle sie nach der Zeit um.“
+- Tipp der App: „Die Formel für die Energie steht im Abschnitt „Energie ist Leistung mal Zeit“. Stelle sie nach der Zeit um.“
 - Lösungsweg:
   - 1 kWh sind 1000 Wh. $t = E : P = 1000\,\text{Wh} : {p}\,\text{W} = {answer}\,\text{h}$.
 - Typische Fehler und was die App sagt:
@@ -276,7 +278,7 @@ Nr. | p | Lösung | F1
 - Antwortformat: eine Zahl eintippen (Wh)
 - Lösung: 100 Wh
 - Erklärung: 3 Minuten sind 0,05 Stunden, also 2000 W · 0,05 h = 100 Wh.
-- Tipp der App: Rechne die drei Minuten in Stunden um. Die Formel für die Energie steht im Abschnitt „Erklärung“.
+- Tipp der App: Rechne die drei Minuten in Stunden um. Die Formel für die Energie steht im Abschnitt „Energie ist Leistung mal Zeit“.
 - Typische Fehler und was die App sagt:
   - 6000: Du hast die Minuten nicht in Stunden umgerechnet. Die Einheit Wattstunde braucht die Zeit in Stunden.
   - 2000: Das ist die Leistung. Gefragt ist die Energie in drei Minuten, nicht in einer Stunde.
@@ -284,13 +286,97 @@ Nr. | p | Lösung | F1
 
 ### Aufgabe kw-kwh
 
-- Aufgabe: Auf der Stromrechnung steht „1520 kWh“. Was ist das?
+- Aufgabe: „Ein Wasserkocher mit {p1} W läuft {t1} Minuten. Wie viele Minuten muss eine Lampe mit {p2} W leuchten, damit sie dieselbe Energie umwandelt?“
+- Antwortformat: eine Zahl eintippen (min)
+- Tipp der App: „Rechne die Energie des Wasserkochers aus, $E = P \cdot t$. Dieselbe Energie soll die Lampe umwandeln.“
+- Lösungsweg:
+  - $E = {p1}\,\text{W} \cdot {t1}\,\text{min}$. Für die Lampe: $t = E : P = {p1} \cdot {t1} : {p2} = {answer}$ Minuten.
+- Typische Fehler und was die App sagt:
+  - F1: „Gleich lange heißt nicht gleich viel Energie. Die Energie hängt auch von der Leistung ab.“
+  - F2: „Prüfe die Richtung. Braucht das Gerät mit der kleineren Leistung mehr oder weniger Zeit für dieselbe Energie?“
+- Link zu Nummer n: `../?kw-kwh=n&via=tutor#kw-kwh`
+- Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
+
+```
+Nr. | p1 | t1 | p2 | Lösung | F1 | F2
+1 | 1200 | 3 | 200 | 18 min | 3 | 0,5
+2 | 1500 | 6 | 60 | 150 min | 6 | 0,24
+3 | 1200 | 4 | 50 | 96 min | 4 | 0,166667
+4 | 2000 | 5 | 200 | 50 min | 5 | 0,5
+5 | 1500 | 10 | 50 | 300 min | 10 | 0,333333
+6 | 1500 | 5 | 100 | 75 min | 5 | 0,333333
+7 | 1000 | 4 | 50 | 80 min | 4 | 0,2
+8 | 1200 | 4 | 200 | 24 min | 4 | 0,666667
+9 | 800 | 3 | 50 | 48 min | 3 | 0,1875
+10 | 2000 | 6 | 200 | 60 min | 6 | 0,6
+11 | 800 | 4 | 50 | 64 min | 4 | 0,25
+12 | 800 | 4 | 200 | 16 min | 4 | 1
+13 | 2000 | 5 | 100 | 100 min | 5 | 0,25
+14 | 1000 | 3 | 100 | 30 min | 3 | 0,3
+15 | 800 | 6 | 40 | 120 min | 6 | 0,3
+16 | 800 | 3 | 60 | 40 min | 3 | 0,225
+17 | 800 | 6 | 200 | 24 min | 6 | 1,5
+18 | 2000 | 6 | 100 | 120 min | 6 | 0,3
+19 | 1500 | 4 | 60 | 100 min | 4 | 0,16
+20 | 1000 | 4 | 40 | 100 min | 4 | 0,16
+21 | 1200 | 12 | 100 | 144 min | 12 | 1
+22 | 1000 | 12 | 200 | 60 min | 12 | 2,4
+23 | 1500 | 12 | 200 | 90 min | 12 | 1,6
+24 | 1500 | 10 | 150 | 100 min | 10 | 1
+25 | 800 | 12 | 50 | 192 min | 12 | 0,75
+26 | 1200 | 10 | 150 | 80 min | 10 | 1,25
+27 | 1200 | 10 | 200 | 60 min | 10 | 1,666667
+28 | 1500 | 4 | 40 | 150 min | 4 | 0,106667
+29 | 1500 | 4 | 200 | 30 min | 4 | 0,533333
+30 | 1200 | 3 | 100 | 36 min | 3 | 0,25
+31 | 1000 | 4 | 200 | 20 min | 4 | 0,8
+32 | 800 | 5 | 100 | 40 min | 5 | 0,625
+33 | 800 | 3 | 150 | 16 min | 3 | 0,5625
+34 | 1500 | 5 | 150 | 50 min | 5 | 0,5
+35 | 2000 | 4 | 40 | 200 min | 4 | 0,08
+36 | 1200 | 3 | 60 | 60 min | 3 | 0,15
+37 | 1000 | 6 | 150 | 40 min | 6 | 0,9
+38 | 1500 | 3 | 50 | 90 min | 3 | 0,1
+39 | 1500 | 12 | 150 | 120 min | 12 | 1,2
+40 | 800 | 4 | 100 | 32 min | 4 | 0,5
+41 | 1500 | 6 | 40 | 225 min | 6 | 0,16
+42 | 1000 | 12 | 40 | 300 min | 12 | 0,48
+43 | 1500 | 3 | 150 | 30 min | 3 | 0,3
+44 | 2000 | 6 | 150 | 80 min | 6 | 0,45
+45 | 1500 | 10 | 200 | 75 min | 10 | 1,333333
+46 | 2000 | 10 | 200 | 100 min | 10 | 1
+47 | 800 | 5 | 40 | 100 min | 5 | 0,25
+48 | 800 | 4 | 40 | 80 min | 4 | 0,2
+49 | 1000 | 10 | 40 | 250 min | 10 | 0,4
+50 | 1200 | 10 | 60 | 200 min | 10 | 0,5
+51 | 1000 | 3 | 50 | 60 min | 3 | 0,15
+52 | 800 | 3 | 40 | 60 min | 3 | 0,15
+53 | 2000 | 3 | 40 | 150 min | 3 | 0,06
+54 | 1500 | 3 | 40 | 112,5 min | 3 | 0,08
+55 | 1200 | 5 | 100 | 60 min | 5 | 0,416667
+56 | 1000 | 6 | 50 | 120 min | 6 | 0,3
+57 | 800 | 6 | 150 | 32 min | 6 | 1,125
+58 | 1500 | 5 | 200 | 37,5 min | 5 | 0,666667
+59 | 1200 | 10 | 100 | 120 min | 10 | 0,833333
+60 | 1000 | 3 | 200 | 15 min | 3 | 0,6
+61 | 800 | 3 | 200 | 12 min | 3 | 0,75
+62 | 1000 | 3 | 150 | 20 min | 3 | 0,45
+63 | 1200 | 5 | 40 | 150 min | 5 | 0,166667
+64 | 1500 | 5 | 50 | 150 min | 5 | 0,166667
+65 | 1200 | 4 | 100 | 48 min | 4 | 0,333333
+66 | 1200 | 3 | 40 | 90 min | 3 | 0,1
+67 | 1200 | 5 | 50 | 120 min | 5 | 0,208333
+```
+
+### Aufgabe router-foehn
+
+- Aufgabe: Ein WLAN-Router mit 10 W läuft Tag und Nacht. Ein Föhn mit 2000 W läuft jeden Tag 5 Minuten. Welches Gerät wandelt in einem Jahr mehr Energie um?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Die Leistung, mit der der Haushalt in einem Jahr Strom bezog. – Leistung wird in W oder kW gemessen, nicht in kWh.
-  - ✗ Die Stromstärke, mit der der Haushalt das Netz belastet hat. – Die Stromstärke wird in A gemessen. Eine kWh ist Leistung mal Zeit.
-  - ✓ Die Energie, die der Haushalt in einem Jahr umgewandelt hat. – Kilowattstunden sind eine Einheit der Energie, so wie Joule.
-  - ✗ Die Menge Strom, die im Haus verbraucht und nicht mehr da ist. – Strom wird nicht verbraucht. Die Elektronen bleiben im Draht, die Energie wird umgewandelt.
-- Lösung: Die Energie, die der Haushalt in einem Jahr umgewandelt hat.
-- Erklärung: Eine kWh ist Energie, nämlich ein Kilowatt, eine Stunde lang.
-- Link: [../?via=tutor#kw-kwh](../?via=tutor#kw-kwh)
+  - ✗ Der Föhn, denn seine Leistung ist viel größer. – Die Leistung allein sagt nichts über die Energie. Es kommt auch darauf an, wie lange ein Gerät läuft.
+  - ✗ Beide gleich viel, denn beide laufen jeden Tag. – Jeden Tag laufen heißt nicht gleich lange laufen. Rechne für beide Geräte E = P · t für einen Tag.
+  - ✓ Der Router, denn er läuft viel länger am Tag. – Am Tag: Router 10 W · 24 h = 240 Wh, Föhn 2000 W · 1/12 h ≈ 167 Wh. Übers Jahr gilt dasselbe Verhältnis.
+  - ✗ Das lässt sich ohne den Strompreis nicht entscheiden. – Der Preis ändert die Kosten, nicht die Energie. Die Energie folgt aus Leistung und Zeit.
+- Lösung: Der Router, denn er läuft viel länger am Tag.
+- Erklärung: Energie ist Leistung mal Zeit. Der Router hat wenig Leistung, läuft aber 24 Stunden; der Föhn viel Leistung, aber nur 5 Minuten.
+- Link: [../?via=tutor#router-foehn](../?via=tutor#router-foehn)

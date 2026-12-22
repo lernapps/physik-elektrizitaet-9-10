@@ -103,39 +103,40 @@ Schaltungen berechnen. Als Nächstes geht es um das Haus: Leistung, Energie und 
 
 - Aufgabe: „Zwei Widerstände mit {a} Ω und {b} Ω sind parallel geschaltet. Wie groß ist der Gesamtwiderstand, in Ω?“
 - Antwortformat: eine Zahl eintippen (Ω)
-- Tipp der App: „Die Formel für parallele Widerstände steht im Abschnitt „Erklärung“.“
+- Tipp der App: „Die Formel für parallele Widerstände steht im Abschnitt „Reihe und parallel“.“
 - Lösungsweg:
   - $R_{\text{ges}} = \frac{{a} \cdot {b}}{{a} + {b}} = {answer}\,\Omega$.
 - Typische Fehler und was die App sagt:
   - F1: „Du hast die Widerstände addiert. Das gilt nur in der Reihenschaltung. Parallel ist der Gesamtwiderstand kleiner als jeder einzelne.“
-  - F2: „Du hast den Mittelwert genommen. Der Gesamtwiderstand parallel ist kleiner als der kleinste Einzelwiderstand.“
+  - F2: „Das ist der Kehrwert 1 durch R. Der Gesamtwiderstand ist davon noch einmal der Kehrwert.“
+  - F3: „Du hast den Mittelwert genommen. Der Gesamtwiderstand parallel ist kleiner als der kleinste Einzelwiderstand.“
 - Link zu Nummer n: `../?parallel-gesamt=n&via=tutor#parallel-gesamt`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
 
 ```
-Nr. | a | b | Lösung | F1 | F2
-1 | 10 | 40 | 8 Ω | 50 | 25
-2 | 60 | 20 | 15 Ω | 80 | 40
-3 | 20 | 60 | 15 Ω | 80 | 40
-4 | 30 | 120 | 24 Ω | 150 | 75
-5 | 60 | 120 | 40 Ω | 180 | 90
-6 | 60 | 40 | 24 Ω | 100 | 50
-7 | 30 | 60 | 20 Ω | 90 | 45
-8 | 15 | 60 | 12 Ω | 75 | 37,5
-9 | 30 | 20 | 12 Ω | 50 | 25
-10 | 15 | 30 | 10 Ω | 45 | 22,5
-11 | 30 | 15 | 10 Ω | 45 | 22,5
-12 | 120 | 30 | 24 Ω | 150 | 75
-13 | 120 | 40 | 30 Ω | 160 | 80
-14 | 40 | 60 | 24 Ω | 100 | 50
-15 | 40 | 120 | 30 Ω | 160 | 80
-16 | 120 | 60 | 40 Ω | 180 | 90
-17 | 60 | 15 | 12 Ω | 75 | 37,5
-18 | 40 | 10 | 8 Ω | 50 | 25
-19 | 15 | 10 | 6 Ω | 25 | 12,5
-20 | 20 | 30 | 12 Ω | 50 | 25
-21 | 60 | 30 | 20 Ω | 90 | 45
-22 | 10 | 15 | 6 Ω | 25 | 12,5
+Nr. | a | b | Lösung | F1 | F2 | F3
+1 | 10 | 40 | 8 Ω | 50 | 0,125 | 25
+2 | 60 | 20 | 15 Ω | 80 | 0,066667 | 40
+3 | 20 | 60 | 15 Ω | 80 | 0,066667 | 40
+4 | 30 | 120 | 24 Ω | 150 | 0,041667 | 75
+5 | 60 | 120 | 40 Ω | 180 | 0,025 | 90
+6 | 60 | 40 | 24 Ω | 100 | 0,041667 | 50
+7 | 30 | 60 | 20 Ω | 90 | 0,05 | 45
+8 | 15 | 60 | 12 Ω | 75 | 0,083333 | 37,5
+9 | 30 | 20 | 12 Ω | 50 | 0,083333 | 25
+10 | 15 | 30 | 10 Ω | 45 | 0,1 | 22,5
+11 | 30 | 15 | 10 Ω | 45 | 0,1 | 22,5
+12 | 120 | 30 | 24 Ω | 150 | 0,041667 | 75
+13 | 120 | 40 | 30 Ω | 160 | 0,033333 | 80
+14 | 40 | 60 | 24 Ω | 100 | 0,041667 | 50
+15 | 40 | 120 | 30 Ω | 160 | 0,033333 | 80
+16 | 120 | 60 | 40 Ω | 180 | 0,025 | 90
+17 | 60 | 15 | 12 Ω | 75 | 0,083333 | 37,5
+18 | 40 | 10 | 8 Ω | 50 | 0,125 | 25
+19 | 15 | 10 | 6 Ω | 25 | 0,166667 | 12,5
+20 | 20 | 30 | 12 Ω | 50 | 0,083333 | 25
+21 | 60 | 30 | 20 Ω | 90 | 0,05 | 45
+22 | 10 | 15 | 6 Ω | 25 | 0,166667 | 12,5
 ```
 
 ### Aufgabe reihe-parallel
@@ -297,13 +298,84 @@ Nr. | e.u | e.r1 | e.i | Lösung | F1 | F2
 
 ### Aufgabe reihe-groesser
 
-- Aufgabe: Eine Lichterkette hat viele gleiche Lampen in Reihe. Was passiert mit dem Gesamtwiderstand, wenn eine Lampe mehr dazukommt?
-- Antwortformat: eine Antwort wählen
-- Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Er wird kleiner, denn mehr Lampen bedeuten mehr Wege für den Strom. – Mehr Wege hintereinander sind nicht mehr Wege nebeneinander. Das wäre die Parallelschaltung.
-  - ✗ Er bleibt gleich, denn alle Lampen der Kette sind gleich gebaut. – Jede zusätzliche Lampe hemmt den Strom zusätzlich.
-  - ✓ Er wird größer, denn die Elektronen müssen durch noch eine Lampe. – In der Reihenschaltung addieren sich die Widerstände, der Gesamtwiderstand wächst.
-  - ✗ Er hängt nur von der Batterie ab und nicht von den Lampen darin. – Der Widerstand gehört zu den Bauteilen. Die Batterie bestimmt die Spannung, nicht den Widerstand.
-- Lösung: Er wird größer, denn die Elektronen müssen durch noch eine Lampe.
-- Erklärung: Reihe: Widerstände addieren sich, der Gesamtwiderstand wächst mit jeder Lampe.
-- Link: [../?via=tutor#reihe-groesser](../?via=tutor#reihe-groesser)
+- Aufgabe: „An {e.u} V liegt ein Widerstand mit {e.r1} Ω, es fließen {e.i1} mA. Ein zweiter Widerstand wird in Reihe dazugeschaltet. Jetzt fließen nur noch {e.i2} mA. Wie groß ist der zweite Widerstand, in Ω?“
+- Antwortformat: eine Zahl eintippen (Ω)
+- Tipp der App: „Berechne aus der Spannung und der neuen Stromstärke den Gesamtwiderstand. Wie setzt er sich in der Reihe zusammen?“
+- Lösungsweg:
+  - $R_{\text{ges}} = {e.u}\,\text{V} : ({e.i2} : 1000)\,\text{A}$. In Reihe gilt $R_{\text{ges}} = R_1 + R_2$, also $R_2 = R_{\text{ges}} - {e.r1}\,\Omega = {answer}\,\Omega$.
+- Typische Fehler und was die App sagt:
+  - F1: „Das ist der Gesamtwiderstand beider Widerstände zusammen. Gefragt ist nur der zweite.“
+  - F2: „In der Reihe gibt es keinen eigenen Strom für den zweiten Widerstand. Durch beide fließt dieselbe Stromstärke. Rechne mit dem Gesamtwiderstand.“
+- Link zu Nummer n: `../?reihe-groesser=n&via=tutor#reihe-groesser`
+- Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
+
+```
+Nr. | e.u | e.r1 | e.i1 | e.i2 | Lösung | F1 | F2
+1 | 6 | 50 | 120 | 80 | 25 Ω | 75 | 150
+2 | 6 | 40 | 150 | 30 | 160 Ω | 200 | 50
+3 | 9 | 150 | 60 | 15 | 450 Ω | 600 | 200
+4 | 12 | 80 | 150 | 30 | 320 Ω | 400 | 100
+5 | 9 | 150 | 60 | 24 | 225 Ω | 375 | 250
+6 | 9 | 200 | 45 | 18 | 300 Ω | 500 | 333,333333
+7 | 12 | 100 | 120 | 80 | 50 Ω | 150 | 300
+8 | 6 | 80 | 75 | 30 | 120 Ω | 200 | 133,333333
+9 | 12 | 50 | 240 | 48 | 200 Ω | 250 | 62,5
+10 | 12 | 20 | 600 | 150 | 60 Ω | 80 | 26,666667
+11 | 9 | 120 | 75 | 50 | 60 Ω | 180 | 360
+12 | 6 | 50 | 120 | 24 | 200 Ω | 250 | 62,5
+13 | 6 | 20 | 300 | 75 | 60 Ω | 80 | 26,666667
+14 | 9 | 200 | 45 | 9 | 800 Ω | 1000 | 250
+15 | 12 | 100 | 120 | 40 | 200 Ω | 300 | 150
+16 | 12 | 200 | 60 | 12 | 800 Ω | 1000 | 250
+17 | 9 | 40 | 225 | 150 | 20 Ω | 60 | 120
+18 | 12 | 120 | 100 | 25 | 360 Ω | 480 | 160
+19 | 12 | 20 | 600 | 240 | 30 Ω | 50 | 33,333333
+20 | 6 | 200 | 30 | 12 | 300 Ω | 500 | 333,333333
+21 | 6 | 30 | 200 | 50 | 90 Ω | 120 | 40
+22 | 6 | 100 | 60 | 12 | 400 Ω | 500 | 125
+23 | 6 | 150 | 40 | 10 | 450 Ω | 600 | 200
+24 | 12 | 100 | 120 | 30 | 300 Ω | 400 | 133,333333
+25 | 9 | 120 | 75 | 30 | 180 Ω | 300 | 200
+26 | 9 | 150 | 60 | 20 | 300 Ω | 450 | 225
+27 | 6 | 60 | 100 | 20 | 240 Ω | 300 | 75
+28 | 12 | 50 | 240 | 160 | 25 Ω | 75 | 150
+29 | 12 | 30 | 400 | 80 | 120 Ω | 150 | 37,5
+30 | 12 | 200 | 60 | 40 | 100 Ω | 300 | 600
+31 | 9 | 60 | 150 | 30 | 240 Ω | 300 | 75
+32 | 6 | 100 | 60 | 24 | 150 Ω | 250 | 166,666667
+33 | 6 | 75 | 80 | 20 | 225 Ω | 300 | 100
+34 | 12 | 60 | 200 | 80 | 90 Ω | 150 | 100
+35 | 9 | 100 | 90 | 36 | 150 Ω | 250 | 166,666667
+36 | 6 | 60 | 100 | 25 | 180 Ω | 240 | 80
+37 | 6 | 40 | 150 | 60 | 60 Ω | 100 | 66,666667
+38 | 6 | 40 | 150 | 100 | 20 Ω | 60 | 120
+39 | 12 | 40 | 300 | 60 | 160 Ω | 200 | 50
+40 | 6 | 150 | 40 | 16 | 225 Ω | 375 | 250
+41 | 12 | 80 | 150 | 60 | 120 Ω | 200 | 133,333333
+42 | 12 | 40 | 300 | 120 | 60 Ω | 100 | 66,666667
+43 | 6 | 30 | 200 | 40 | 120 Ω | 150 | 37,5
+44 | 12 | 150 | 80 | 32 | 225 Ω | 375 | 250
+45 | 12 | 40 | 300 | 75 | 120 Ω | 160 | 53,333333
+46 | 6 | 75 | 80 | 16 | 300 Ω | 375 | 93,75
+47 | 6 | 100 | 60 | 20 | 200 Ω | 300 | 150
+48 | 9 | 120 | 75 | 15 | 480 Ω | 600 | 150
+49 | 6 | 50 | 120 | 48 | 75 Ω | 125 | 83,333333
+50 | 12 | 40 | 300 | 100 | 80 Ω | 120 | 60
+51 | 6 | 120 | 50 | 10 | 480 Ω | 600 | 150
+52 | 12 | 50 | 240 | 96 | 75 Ω | 125 | 83,333333
+53 | 9 | 30 | 300 | 120 | 45 Ω | 75 | 50
+54 | 6 | 100 | 60 | 40 | 50 Ω | 150 | 300
+55 | 9 | 40 | 225 | 90 | 60 Ω | 100 | 66,666667
+56 | 6 | 80 | 75 | 50 | 40 Ω | 120 | 240
+57 | 6 | 40 | 150 | 50 | 80 Ω | 120 | 60
+58 | 12 | 30 | 400 | 100 | 90 Ω | 120 | 40
+59 | 6 | 200 | 30 | 6 | 800 Ω | 1000 | 250
+60 | 6 | 80 | 75 | 15 | 320 Ω | 400 | 100
+61 | 9 | 20 | 450 | 300 | 10 Ω | 30 | 60
+62 | 9 | 75 | 120 | 30 | 225 Ω | 300 | 100
+63 | 9 | 20 | 450 | 180 | 30 Ω | 50 | 33,333333
+64 | 9 | 20 | 450 | 90 | 80 Ω | 100 | 25
+65 | 12 | 120 | 100 | 40 | 180 Ω | 300 | 200
+66 | 12 | 120 | 100 | 20 | 480 Ω | 600 | 150
+67 | 9 | 75 | 120 | 24 | 300 Ω | 375 | 93,75
+```

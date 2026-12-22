@@ -56,7 +56,7 @@ Ein Atom vereinfacht als Kern mit positiver Ladung und Hülle aus Elektronen bes
 Auf der letzten Seite haben beim Reiben nur „−“ gewechselt, nie „+“. Warum? Nach dieser Seite kannst du ein Atom
 so beschreiben, dass du das erklärst.
 
-Die Bilder zeigen zwei Atome. In der Mitte sitzt der **Kern**, der Kreis. Die Zahl darin ist seine Ladung in $e$.
+Die Ladungsbühne zeigt diesmal zwei Atome. In der Mitte sitzt der **Kern**, der Kreis. Die Zahl darin ist seine Ladung in $e$.
 Auf dem gestrichelten Ring liegt die **Hülle**: Jedes „−“ ist ein Elektron. Vergleiche, wie viel Ladung im Kern
 ist und wie viele Elektronen in der Hülle sind.
 
@@ -69,7 +69,7 @@ aus **Elektronen**, jedes mit der Ladung $-1\,e$. Das ist ein Modell: Die Elektr
 einem Ring. Der Ring im Bild zeigt nur, dass sie außen um den Kern liegen.
 
 Ein Atom ist **neutral**, wenn seine Hülle so viele Elektronen hat, wie die Kernladung in $e$ angibt. Der Kern liegt
-tief im Inneren und bleibt, wo er ist. Auf der Seite davor stand ein „+“ für einen Atomrumpf: der Kern mit den inneren Elektronen, ohne die äußeren. Die äußeren Elektronen sitzen locker und können weggehen oder dazukommen. Ein
+tief im Inneren und bleibt, wo er ist. Auf der Seite davor stand ein „+“ für einen Atomrumpf: der Kern mit den inneren Elektronen, ohne das äußere. Im Bild dort fehlt jedem Atomrumpf genau ein Elektron, darum zählt er +1 e. So passt $q = N_{+} - N_{-}$ von dort zu der Formel unten. Die äußeren Elektronen sitzen locker und können weggehen oder dazukommen. Ein
 Atom mit Überschuss oder Mangel an Elektronen heißt **Ion**. Mit $Z$ als Kernladung in $e$ und $N$ als Zahl der
 Elektronen gilt für die Ladung in $e$:
 
@@ -79,7 +79,8 @@ $q = Z - N$
 
 **Merke: Merke**
 
-Wer Elektronen abgibt, wird positiv. Wer sie aufnimmt, wird negativ. Der Kern ändert sich dabei nicht.
+Beim Reiben bleibt der Kern, wie er ist: $Z$ ändert sich nicht. Nur die Zahl $N$ der Elektronen in der Hülle
+ändert sich, und mit ihr die Ladung $q$.
 
 ### Übung
 
@@ -93,128 +94,170 @@ Wer Elektronen abgibt, wird positiv. Wer sie aufnimmt, wird negativ. Der Kern ä
 
 ### Aufgabe ion-abgabe
 
-- Aufgabe: „Ein neutrales Atom hat im Kern {k} positive Elementarladungen. Es gibt {a} Elektronen ab. Welche Ladung hat das Atom danach, in e? Minus bei negativer Ladung.“
+- Aufgabe: „Ein Ion hat im Kern {k} positive Elementarladungen und die Ladung {q} e (ohne Minus heißt positiv). Beim Reiben gibt es {a} Elektronen ab. Welche Ladung hat es danach, in e? Minus bei negativer Ladung.“
 - Antwortformat: eine Zahl eintippen (e)
-- Tipp der App: „Zähle, wie viele Elektronen jetzt in der Hülle sind, und vergleiche mit der Ladung des Kerns.“
+- Tipp der App: „Der Kern ändert sich nicht. Überlege, wie sich die Ladung ändert, wenn ein Elektron mit −1 e die Hülle verlässt.“
 - Lösungsweg:
-  - Vorher waren {k} Elektronen in der Hülle, jetzt sind es {k} − {a}. Der Kern hat +{k} e, die Hülle −({k} − {a}) e. Zusammen: +{answer} e.
+  - Jedes abgegebene Elektron nimmt −1 e mit, die Ladung steigt also um 1 e je Elektron. Der Kern mit {k} e bleibt. Aus {q} e werden {q} + {a} = {answer} e.
 - Typische Fehler und was die App sagt:
-  - F1: „Überlege, was nach dem Abgeben überwiegt, die Ladung des Kerns oder die der Hülle.“
-  - F2: „Das ist die Zahl der Elektronen, die übrig bleiben, nicht die Ladung.“
+  - F1: „Jedes Elektron trägt −1 e. Was geschieht mit der Ladung, wenn etwas Negatives weggeht?“
+  - F2: „Das Ion war vorher nicht neutral. Rechne von der Ladung vor der Abgabe aus.“
 - Link zu Nummer n: `../?ion-abgabe=n&via=tutor#ion-abgabe`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
 
 ```
-Nr. | k | a | Lösung | F1 | F2
-1 | 12 | 3 | 3 e | −3 | 9
-2 | 11 | 3 | 3 e | −3 | 8
-3 | 7 | 2 | 2 e | −2 | 5
-4 | 11 | 2 | 2 e | −2 | 9
-5 | 7 | 4 | 4 e | −4 | 3
-6 | 6 | 2 | 2 e | −2 | 4
-7 | 8 | 2 | 2 e | −2 | 6
-8 | 10 | 4 | 4 e | −4 | 6
-9 | 7 | 3 | 3 e | −3 | 4
-10 | 10 | 3 | 3 e | −3 | 7
-11 | 9 | 3 | 3 e | −3 | 6
-12 | 20 | 2 | 2 e | −2 | 18
-13 | 13 | 4 | 4 e | −4 | 9
-14 | 17 | 3 | 3 e | −3 | 14
-15 | 6 | 4 | 4 e | −4 | 2
-16 | 16 | 2 | 2 e | −2 | 14
-17 | 20 | 4 | 4 e | −4 | 16
-18 | 14 | 4 | 4 e | −4 | 10
-19 | 13 | 3 | 3 e | −3 | 10
-20 | 19 | 3 | 3 e | −3 | 16
-21 | 17 | 4 | 4 e | −4 | 13
-22 | 11 | 4 | 4 e | −4 | 7
-23 | 5 | 2 | 2 e | −2 | 3
-24 | 18 | 4 | 4 e | −4 | 14
-25 | 20 | 3 | 3 e | −3 | 17
-26 | 17 | 2 | 2 e | −2 | 15
-27 | 16 | 4 | 4 e | −4 | 12
-28 | 19 | 2 | 2 e | −2 | 17
-29 | 15 | 4 | 4 e | −4 | 11
-30 | 18 | 3 | 3 e | −3 | 15
-31 | 15 | 2 | 2 e | −2 | 13
-32 | 12 | 2 | 2 e | −2 | 10
-33 | 14 | 3 | 3 e | −3 | 11
-34 | 14 | 2 | 2 e | −2 | 12
-35 | 5 | 4 | 4 e | −4 | 1
-36 | 8 | 3 | 3 e | −3 | 5
-37 | 5 | 3 | 3 e | −3 | 2
-38 | 19 | 4 | 4 e | −4 | 15
-39 | 9 | 4 | 4 e | −4 | 5
-40 | 16 | 3 | 3 e | −3 | 13
-41 | 18 | 2 | 2 e | −2 | 16
-42 | 13 | 2 | 2 e | −2 | 11
-43 | 9 | 2 | 2 e | −2 | 7
-44 | 15 | 3 | 3 e | −3 | 12
-45 | 10 | 2 | 2 e | −2 | 8
-46 | 12 | 4 | 4 e | −4 | 8
+Nr. | k | q | a | Lösung | F1 | F2
+1 | 12 | −1 | 4 | 3 e | −5 | −4
+2 | 11 | 1 | 4 | 5 e | −3 | −4
+3 | 7 | −2 | 5 | 3 e | −7 | −5
+4 | 11 | −2 | 5 | 3 e | −7 | −5
+5 | 7 | 2 | 3 | 5 e | −1 | −3
+6 | 6 | −2 | 3 | 1 e | −5 | −3
+7 | 8 | −3 | 2 | −1 e | −5 | −2
+8 | 10 | 3 | 2 | 5 e | 1 | −2
+9 | 7 | −1 | 5 | 4 e | −6 | −5
+10 | 10 | 1 | 2 | 3 e | −1 | −2
+11 | 9 | 1 | 4 | 5 e | −3 | −4
+12 | 20 | −2 | 3 | 1 e | −5 | −3
+13 | 13 | 3 | 2 | 5 e | 1 | −2
+14 | 7 | −2 | 4 | 2 e | −6 | −4
+15 | 17 | −1 | 2 | 1 e | −3 | −2
+16 | 20 | 3 | 4 | 7 e | −1 | −4
+17 | 8 | 2 | 3 | 5 e | −1 | −3
+18 | 20 | 3 | 2 | 5 e | 1 | −2
+19 | 9 | 1 | 3 | 4 e | −2 | −3
+20 | 7 | 1 | 2 | 3 e | −1 | −2
+21 | 14 | 2 | 5 | 7 e | −3 | −5
+22 | 13 | 1 | 3 | 4 e | −2 | −3
+23 | 20 | −3 | 5 | 2 e | −8 | −5
+24 | 19 | 1 | 4 | 5 e | −3 | −4
+25 | 12 | −1 | 3 | 2 e | −4 | −3
+26 | 17 | 2 | 4 | 6 e | −2 | −4
+27 | 11 | 2 | 4 | 6 e | −2 | −4
+28 | 19 | −1 | 3 | 2 e | −4 | −3
+29 | 5 | −3 | 3 | 0 e | −6 | −3
+30 | 18 | 2 | 5 | 7 e | −3 | −5
+31 | 20 | −1 | 5 | 4 e | −6 | −5
+32 | 17 | −2 | 2 | 0 e | −4 | −2
+33 | 16 | 3 | 5 | 8 e | −2 | −5
+34 | 10 | 3 | 4 | 7 e | −1 | −4
+35 | 19 | −2 | 5 | 3 e | −7 | −5
+36 | 15 | 2 | 3 | 5 e | −1 | −3
+37 | 11 | 1 | 5 | 6 e | −4 | −5
+38 | 18 | −1 | 4 | 3 e | −5 | −4
+39 | 8 | 3 | 3 | 6 e | 0 | −3
+40 | 12 | −3 | 4 | 1 e | −7 | −4
+41 | 13 | −1 | 2 | 1 e | −3 | −2
+42 | 14 | −1 | 3 | 2 e | −4 | −3
+43 | 19 | −3 | 5 | 2 e | −8 | −5
+44 | 15 | −3 | 5 | 2 e | −8 | −5
+45 | 14 | −3 | 3 | 0 e | −6 | −3
+46 | 15 | −3 | 3 | 0 e | −6 | −3
+47 | 10 | 3 | 3 | 6 e | 0 | −3
+48 | 11 | 1 | 3 | 4 e | −2 | −3
+49 | 8 | −2 | 3 | 1 e | −5 | −3
+50 | 20 | 1 | 2 | 3 e | −1 | −2
+51 | 11 | −3 | 2 | −1 e | −5 | −2
+52 | 12 | 1 | 4 | 5 e | −3 | −4
+53 | 12 | 1 | 3 | 4 e | −2 | −3
+54 | 13 | 1 | 2 | 3 e | −1 | −2
+55 | 20 | 2 | 3 | 5 e | −1 | −3
+56 | 8 | −1 | 2 | 1 e | −3 | −2
+57 | 19 | −3 | 3 | 0 e | −6 | −3
+58 | 17 | 1 | 5 | 6 e | −4 | −5
+59 | 14 | −1 | 4 | 3 e | −5 | −4
+60 | 18 | 2 | 3 | 5 e | −1 | −3
+61 | 14 | 1 | 2 | 3 e | −1 | −2
+62 | 18 | −1 | 5 | 4 e | −6 | −5
+63 | 13 | 2 | 5 | 7 e | −3 | −5
+64 | 5 | −1 | 5 | 4 e | −6 | −5
+65 | 19 | 2 | 3 | 5 e | −1 | −3
+66 | 5 | −2 | 5 | 3 e | −7 | −5
+67 | 19 | −1 | 2 | 1 e | −3 | −2
 ```
 
 ### Aufgabe ion-aufnahme
 
-- Aufgabe: „Ein neutrales Atom hat im Kern {k} positive Elementarladungen. Es nimmt {a} Elektronen auf. Welche Ladung hat das Atom danach, in e? Minus bei negativer Ladung.“
+- Aufgabe: „Ein Teilchen hat im Kern {k} positive Elementarladungen und {n} Elektronen in der Hülle. Es nimmt {a} Elektronen auf. Welche Ladung hat es danach, in e? Minus bei negativer Ladung.“
 - Antwortformat: eine Zahl eintippen (e)
-- Tipp der App: „Der Kern bleibt, die Hülle hat jetzt mehr Elektronen als der Kern Ladung hat.“
+- Tipp der App: „Zähle die Elektronen nach der Aufnahme und vergleiche mit der Ladung des Kerns: q = Z − N.“
 - Lösungsweg:
-  - Die Hülle hat jetzt {k} + {a} Elektronen, der Kern +{k} e. Zusammen: {k} − ({k} + {a}) = {answer} e.
+  - Nach der Aufnahme sind es {n} + {a} Elektronen. Mit $q = Z - N$: {k} − ({n} + {a}) = {answer} e.
 - Typische Fehler und was die App sagt:
-  - F1: „Welche Ladung hat ein Elektron? Überwiegt sie jetzt in der Hülle oder im Kern?“
-  - F2: „Das ist die Zahl der Elektronen in der Hülle, nicht die Ladung.“
+  - F1: „Das Teilchen war vorher nicht neutral. Vergleiche zuerst Kern und Hülle.“
+  - F2: „Prüfe das Vorzeichen. Welche Ladung bringt jedes Elektron mit?“
 - Link zu Nummer n: `../?ion-aufnahme=n&via=tutor#ion-aufnahme`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
 
 ```
-Nr. | k | a | Lösung | F1 | F2
-1 | 20 | 2 | −2 e | 2 | 22
-2 | 12 | 3 | −3 e | 3 | 15
-3 | 13 | 2 | −2 e | 2 | 15
-4 | 19 | 2 | −2 e | 2 | 21
-5 | 19 | 3 | −3 e | 3 | 22
-6 | 8 | 2 | −2 e | 2 | 10
-7 | 12 | 2 | −2 e | 2 | 14
-8 | 13 | 3 | −3 e | 3 | 16
-9 | 17 | 3 | −3 e | 3 | 20
-10 | 13 | 4 | −4 e | 4 | 17
-11 | 18 | 3 | −3 e | 3 | 21
-12 | 7 | 3 | −3 e | 3 | 10
-13 | 7 | 2 | −2 e | 2 | 9
-14 | 5 | 3 | −3 e | 3 | 8
-15 | 10 | 3 | −3 e | 3 | 13
-16 | 19 | 4 | −4 e | 4 | 23
-17 | 18 | 2 | −2 e | 2 | 20
-18 | 9 | 3 | −3 e | 3 | 12
-19 | 16 | 4 | −4 e | 4 | 20
-20 | 9 | 4 | −4 e | 4 | 13
-21 | 18 | 4 | −4 e | 4 | 22
-22 | 15 | 3 | −3 e | 3 | 18
-23 | 6 | 4 | −4 e | 4 | 10
-24 | 11 | 4 | −4 e | 4 | 15
-25 | 9 | 2 | −2 e | 2 | 11
-26 | 16 | 2 | −2 e | 2 | 18
-27 | 5 | 4 | −4 e | 4 | 9
-28 | 20 | 3 | −3 e | 3 | 23
-29 | 10 | 2 | −2 e | 2 | 12
-30 | 5 | 2 | −2 e | 2 | 7
-31 | 11 | 3 | −3 e | 3 | 14
-32 | 14 | 3 | −3 e | 3 | 17
-33 | 14 | 4 | −4 e | 4 | 18
-34 | 8 | 3 | −3 e | 3 | 11
-35 | 17 | 4 | −4 e | 4 | 21
-36 | 7 | 4 | −4 e | 4 | 11
-37 | 16 | 3 | −3 e | 3 | 19
-38 | 12 | 4 | −4 e | 4 | 16
-39 | 20 | 4 | −4 e | 4 | 24
-40 | 15 | 4 | −4 e | 4 | 19
-41 | 6 | 2 | −2 e | 2 | 8
-42 | 15 | 2 | −2 e | 2 | 17
-43 | 14 | 2 | −2 e | 2 | 16
-44 | 11 | 2 | −2 e | 2 | 13
-45 | 17 | 2 | −2 e | 2 | 19
-46 | 10 | 4 | −4 e | 4 | 14
+Nr. | k | n | a | Lösung | F1 | F2
+1 | 6 | 3 | 4 | −1 e | −4 | 7
+2 | 13 | 11 | 4 | −2 e | −4 | 6
+3 | 13 | 14 | 5 | −6 e | −5 | 4
+4 | 17 | 19 | 3 | −5 e | −3 | 1
+5 | 17 | 15 | 4 | −2 e | −4 | 6
+6 | 20 | 17 | 3 | 0 e | −3 | 6
+7 | 19 | 18 | 4 | −3 e | −4 | 5
+8 | 8 | 7 | 4 | −3 e | −4 | 5
+9 | 13 | 10 | 5 | −2 e | −5 | 8
+10 | 9 | 7 | 2 | 0 e | −2 | 4
+11 | 8 | 5 | 4 | −1 e | −4 | 7
+12 | 6 | 7 | 4 | −5 e | −4 | 3
+13 | 5 | 4 | 3 | −2 e | −3 | 4
+14 | 7 | 4 | 2 | 1 e | −2 | 5
+15 | 8 | 7 | 2 | −1 e | −2 | 3
+16 | 10 | 12 | 3 | −5 e | −3 | 1
+17 | 19 | 21 | 2 | −4 e | −2 | 0
+18 | 18 | 19 | 4 | −5 e | −4 | 3
+19 | 5 | 3 | 3 | −1 e | −3 | 5
+20 | 17 | 14 | 3 | 0 e | −3 | 6
+21 | 5 | 7 | 2 | −4 e | −2 | 0
+22 | 18 | 19 | 2 | −3 e | −2 | 1
+23 | 19 | 18 | 5 | −4 e | −5 | 6
+24 | 12 | 10 | 2 | 0 e | −2 | 4
+25 | 16 | 14 | 5 | −3 e | −5 | 7
+26 | 18 | 20 | 5 | −7 e | −5 | 3
+27 | 13 | 14 | 3 | −4 e | −3 | 2
+28 | 14 | 15 | 3 | −4 e | −3 | 2
+29 | 19 | 21 | 4 | −6 e | −4 | 2
+30 | 20 | 18 | 2 | 0 e | −2 | 4
+31 | 13 | 12 | 5 | −4 e | −5 | 6
+32 | 19 | 20 | 2 | −3 e | −2 | 1
+33 | 9 | 6 | 4 | −1 e | −4 | 7
+34 | 19 | 20 | 4 | −5 e | −4 | 3
+35 | 6 | 8 | 2 | −4 e | −2 | 0
+36 | 17 | 14 | 4 | −1 e | −4 | 7
+37 | 6 | 3 | 2 | 1 e | −2 | 5
+38 | 15 | 14 | 3 | −2 e | −3 | 4
+39 | 14 | 12 | 4 | −2 e | −4 | 6
+40 | 13 | 14 | 4 | −5 e | −4 | 3
+41 | 19 | 16 | 4 | −1 e | −4 | 7
+42 | 18 | 17 | 5 | −4 e | −5 | 6
+43 | 12 | 10 | 3 | −1 e | −3 | 5
+44 | 12 | 10 | 5 | −3 e | −5 | 7
+45 | 20 | 17 | 2 | 1 e | −2 | 5
+46 | 5 | 6 | 4 | −5 e | −4 | 3
+47 | 11 | 10 | 2 | −1 e | −2 | 3
+48 | 14 | 12 | 2 | 0 e | −2 | 4
+49 | 13 | 15 | 4 | −6 e | −4 | 2
+50 | 6 | 7 | 3 | −4 e | −3 | 2
+51 | 8 | 6 | 4 | −2 e | −4 | 6
+52 | 18 | 20 | 2 | −4 e | −2 | 0
+53 | 7 | 9 | 4 | −6 e | −4 | 2
+54 | 17 | 19 | 4 | −6 e | −4 | 2
+55 | 16 | 14 | 4 | −2 e | −4 | 6
+56 | 17 | 16 | 2 | −1 e | −2 | 3
+57 | 8 | 10 | 2 | −4 e | −2 | 0
+58 | 13 | 14 | 2 | −3 e | −2 | 1
+59 | 7 | 4 | 4 | −1 e | −4 | 7
+60 | 16 | 17 | 5 | −6 e | −5 | 4
+61 | 15 | 13 | 5 | −3 e | −5 | 7
+62 | 19 | 16 | 3 | 0 e | −3 | 6
+63 | 20 | 19 | 2 | −1 e | −2 | 3
+64 | 8 | 9 | 5 | −6 e | −5 | 4
+65 | 20 | 21 | 4 | −5 e | −4 | 3
+66 | 15 | 14 | 2 | −1 e | −2 | 3
+67 | 10 | 7 | 2 | 1 e | −2 | 5
 ```
 
 ### Aufgabe ion-elektronen
@@ -302,13 +345,13 @@ Nr. | k | q | Lösung | F1
 
 ### Aufgabe kern-beim-reiben
 
-- Aufgabe: Warum wandern beim Reiben Elektronen, aber nie Kerne?
+- Aufgabe: Ein Atom im Pulli hat einen Kern mit +6 e und ist neutral. Nach dem Reiben ist es ein Ion mit der Ladung +1 e. Welche Beschreibung des Ions ist möglich?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Kerne sind schwerer, aber sonst könnten auch sie genauso wandern. – Die Masse ist nicht der Grund. Kerne sind fest im Körper gebunden, so wie die Atome selbst.
-  - ✗ Weil Kerne negativ geladen sind und sich daher gegenseitig abstoßen. – Kerne sind positiv, nicht negativ. Elektronen sind negativ.
-  - ✗ Es wandern beide, aber die Kerne wandern dabei deutlich langsamer. – Beim Reiben wandern nur Elektronen. Kerne bleiben in ihrem Körper.
-  - ✓ Die Elektronen sitzen außen und lockerer als der Kern im Inneren. – Die Kerne sitzen fest in der Mitte der Atome. Elektronen der äußeren Hülle lassen sich lösen.
-- Lösung: Die Elektronen sitzen außen und lockerer als der Kern im Inneren.
-- Erklärung: Der Kern liegt tief im Atom und bleibt. Elektronen der äußeren Hülle können zu einem anderen Körper wechseln.
+  - ✗ Kern mit +7 e, in der Hülle 6 Elektronen – Die Ladung wäre +1 e. Dafür hätte aber der Kern Ladung bekommen müssen. Der Kern ändert sich beim Reiben nicht.
+  - ✗ Kern mit +5 e, in der Hülle 4 Elektronen – Die Ladung wäre +1 e. Dafür hätte der Kern Ladung abgeben müssen. Beim Reiben wechseln nur äußere Elektronen.
+  - ✓ Kern mit +6 e, in der Hülle 5 Elektronen – q = Z − N = 6 − 5 = +1 e. Der Kern ist gleich geblieben, ein äußeres Elektron ist weg.
+  - ✗ Kern mit +6 e, in der Hülle 7 Elektronen – Mit q = Z − N wäre die Ladung 6 − 7 = −1 e. Das Ion hätte ein Elektron aufgenommen.
+- Lösung: Kern mit +6 e, in der Hülle 5 Elektronen
+- Erklärung: Beim Reiben bleibt der Kern, wie er ist. Nur die Zahl der Elektronen in der Hülle ändert sich.
 - Link: [../?via=tutor#kern-beim-reiben](../?via=tutor#kern-beim-reiben)

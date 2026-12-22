@@ -51,13 +51,13 @@ Diese Seite ist eine Wiederholung: Sie wiederholt etwas, das das Kind schon kön
 
 Kurz wiederholt: Stromstärke, Spannung und Gleich- und Wechselstrom aus der Mittelstufe.
 
-Diese drei Dinge kennst du aus den Klassen 5 bis 8 (die App „Elektrizität“, Teil A: [lernapps.net/elektrizitaet](http://lernapps.net/elektrizitaet/)). Prüfe kurz, ob sie noch sitzen:
+Diese drei Dinge kennst du aus den Klassen 5 bis 8 (die App „Elektrizität“, Teil A: [lernapps.net/elektrizitaet](https://lernapps.net/elektrizitaet/)). Prüfe kurz, ob sie noch sitzen:
 
 - **Stromstärke:** Ich kann die Stromstärke als Maß dafür erklären, wie viel Strom fließt, und sie in Ampere angeben.
 - **Spannung:** Ich kann die Spannung als Antrieb des Stroms erklären und sie in Volt angeben.
 - **Gleich- und Wechselstrom:** Ich kann die Unterschiede von Gleich- und Wechselstrom benennen und Beispiele für beide nennen.
 
 Kurztest: Eine Batterie liefert Gleichstrom, die Steckdose Wechselstrom. Was ist der Unterschied?
-- Gleichstrom ist stärker als Wechselstrom.: Die Stärke hat damit nichts zu tun. Der Unterschied liegt in der Richtung.
+- Gleichstrom ist stärker als Wechselstrom.: Es geht nicht um die Stärke. Lies in der App Elektrizität nach, was die beiden Stromarten unterscheidet.
 - Wechselstrom gibt es nur in Kraftwerken, Gleichstrom nur in Batterien.: Wechselstrom kommt aus jeder Steckdose, nicht nur im Kraftwerk.
 - Bei Gleichstrom bleibt die Richtung des Stroms gleich, bei Wechselstrom wechselt sie ständig. ✓: Genau. Die Batterie hat einen festen Pluspol und Minuspol, bei der Steckdose wechseln die Pole im Takt.

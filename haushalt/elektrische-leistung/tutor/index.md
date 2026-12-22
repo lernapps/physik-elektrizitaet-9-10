@@ -53,11 +53,14 @@ Die elektrische Leistung aus Spannung und Stromstärke berechnen; 230 V als Effe
 
 ### Wie viel Strom zieht ein Gerät?
 
-Auf jedem Gerät steht eine Wattzahl. Die Steckdose liefert Wechselspannung mit 230 V (ein Effektivwert, mehr dazu im Merke-Kasten). Die Leitung ist das Kabel in der Wand, das die Steckdose speist. Nach dieser Seite rechnest du aus Spannung und Stromstärke
-die Leistung und sagst, wie viel Strom ein Gerät aus der Steckdose zieht.
+Stell dir vor, du stehst morgens in der Küche: Leselampe, Fernseher und Toaster hängen an derselben Steckdose.
+Auf jedem Gerät steht eine Wattzahl. Die Steckdose liefert Wechselspannung mit 230 V (ein Effektivwert, mehr dazu
+im Merke-Kasten). Die **Leitung** ist das Kabel in der Wand, das die Steckdose speist. Nach dieser Seite rechnest
+du aus Spannung und Stromstärke die Leistung und sagst, wie viel Strom ein Gerät aus der Steckdose zieht.
 
-Schalte im Bild die Geräte einzeln ein und aus und lies am Amperemeter ab, wie die Stromstärke wächst. Vergleiche mit
-der Wattzahl, die neben jedem Gerät steht (auf dem Typenschild des Geräts).
+Das Bild darunter heißt in dieser App das **Haus**, denn es zeigt die Leitung eines Hauses: links ein Amperemeter mit Zeiger und Skala, es misst die Stromstärke in der
+Leitung. Darunter steht jedes Gerät mit der Wattzahl von seinem Typenschild. Tippe auf ein Gerät, um es ein- oder
+auszuschalten, und lies am Amperemeter ab, wie die Stromstärke wächst. Vergleiche mit den Wattzahlen.
 
 Interaktiv: Drei Geräte hängen parallel an einer Steckdose mit 230 V: Leselampe (60 W), Fernseher (150 W) und Toaster (800 W). Ein Amperemeter zeigt die Gesamtstromstärke. Der Toaster allein zieht 3,5 A, die Leselampe 0,26 A, der Fernseher 0,65 A. Laufen mehrere Geräte, addieren sich die Stromstärken.
 
@@ -71,6 +74,11 @@ $P = U \cdot I$
 
 Die Einheit ist das Watt: $1\,\text{W} = 1\,\text{V} \cdot 1\,\text{A}$. Stellt man die Formel um, bekommt man den Strom,
 den ein Gerät zieht: $I = P : U$. Ein Toaster mit 800 W an 230 V zieht $800 : 230 \approx 3{,}5\,\text{A}$.
+
+**Leistung und Widerstand:** Ein Heizdraht mit dem Widerstand $R$ an der Spannung $U$ lässt $I = U : R$ fließen.
+Setzt du das in $P = U \cdot I$ ein, bekommst du die Leistung. Ein Föhn mit zwei Stufen hat in der stärkeren
+Stufe den **kleineren** Widerstand: Bei gleicher Spannung fließt dann mehr Strom. Doppelte Leistung heißt bei
+gleicher Spannung halber Widerstand.
 
 **Merke: Merke**
 
@@ -92,13 +100,13 @@ Höchstwert der Spannung ist mit etwa 325 V größer.
 
 ### Aufgabe strom-der-geraete
 
-- Was zu tun ist: Mehrere Geräte mit Typenschild laufen gleichzeitig an einer Leitung mit 16-A-Sicherung. Das Kind wählt, ob die Sicherung auslöst (eine von vier Aussagen). Danach schalten die Geräte der Reihe nach ein. Oder: Geräte mit Typenschild laufen gleichzeitig an 230 V. Das Kind gibt die Gesamtstromstärke in A an. Oder: Ein Gerät mit Leistung, Betriebsdauer pro Tag, Tagen und Preis je kWh. Das Kind gibt die Kosten in € an.
-- Aufgabe: „Alle Geräte der Liste laufen gleichzeitig an der Steckdose. Wie groß ist die Stromstärke in der Leitung? {angaben}“
-- Antwortformat: Eine Zahl (Komma oder Punkt) oder die gewählte Aussage; danach „Prüfen“.
-- Was als richtig zählt: Richtig ist I = P : U für jedes Gerät und die Summe der Stromstärken (Vergleich mit 16 A), und bei den Kosten Energie in kWh mal Preis, auf Cent gerundet.
+- Was zu tun ist: Mehrere Geräte mit Typenschild laufen gleichzeitig an einer Leitung mit 16-A-Sicherung. Das Kind gibt an, um wie viel Ampere die Stromstärke über 16 A liegt (Minus, wenn darunter); daran sieht es, ob die Sicherung auslöst. Danach schalten die Geräte der Reihe nach ein. Oder: Geräte mit Typenschild laufen gleichzeitig an 230 V. Das Kind gibt die Gesamtstromstärke in A an. Oder: Ein Gerät mit Leistung, Betriebsdauer pro Tag, Tagen und Preis je kWh. Das Kind gibt die Kosten in € an.
+- Aufgabe: „Alle Geräte der Liste laufen gleichzeitig an der Steckdose mit 230 V. Wie groß ist die Stromstärke in der Leitung, auf eine Stelle nach dem Komma? {angaben}“
+- Antwortformat: Eine Zahl (Komma oder Punkt, Minus erlaubt); danach „Prüfen“.
+- Was als richtig zählt: Richtig ist I = P : U für jedes Gerät und die Summe der Stromstärken, minus 16 A, und bei den Kosten Energie in kWh mal Preis, auf Cent gerundet.
 - Typische Fehler (die Meldung der App passt zu einem davon):
-  - F1: Die Watt-Zahlen addiert und mit den 16 A verglichen, obwohl Watt und Ampere verschiedene Größen sind.
-  - F2: Jedes Gerät einzeln betrachtet: Die Stromstärken der parallelen Geräte addieren sich in der Leitung.
+  - F1: Die Watt-Zahlen addiert und 16 abgezogen, obwohl Watt und Ampere verschiedene Größen sind.
+  - F2: Die Stromstärke in der Leitung angegeben, ohne sie mit den 16 A der Sicherung zu vergleichen.
   - F3: Die Watt-Zahl durch 1000 geteilt und für die Stromstärke in A gehalten (Kilowatt sind keine Ampere).
   - F4: Nur das stärkste Gerät gezählt: Alle laufenden Geräte ziehen Strom, die Stromstärken addieren sich.
   - F5: Die Leistung in W nicht durch 1000 geteilt: Der Preis gilt je kWh, nicht je Wh.
@@ -179,59 +187,45 @@ Nr. | angaben | Lösung | F3 | F4
 
 ### Aufgabe leistung-berechnen
 
-- Aufgabe: „Ein Gerät liegt an {u} V, und es fließen {i} A. Welche Leistung hat es, in W?“
+- Aufgabe: „Ein Heizdraht hat den Widerstand {r} Ω und liegt an {u} V. Welche Leistung hat er, in W?“
 - Antwortformat: eine Zahl eintippen (W)
-- Tipp der App: „Die Formel für die Leistung steht im Abschnitt „Erklärung“.“
+- Tipp der App: „Rechne zuerst die Stromstärke aus. Wie hängen Leistung, Spannung und Stromstärke zusammen? Das steht im Abschnitt „P gleich U mal I“.“
 - Lösungsweg:
-  - $P = U \cdot I = {u}\,\text{V} \cdot {i}\,\text{A} = {answer}\,\text{W}$.
+  - $I = U : R = {u}\,\text{V} : {r}\,\Omega$. Dann $P = U \cdot I = {answer}\,\text{W}$.
 - Typische Fehler und was die App sagt:
-  - F1: „Du hast geteilt. Das wäre ein Widerstand. Die Leistung ist Spannung mal Stromstärke.“
-  - F2: „Spannung und Stromstärke zählt man nicht zusammen. Die Leistung ist ihr Produkt.“
+  - F1: „Das ist eine Stromstärke, keine Leistung. Lies nach, wie die Leistung mit der Stromstärke zusammenhängt.“
+  - F2: „Spannung mal Widerstand ist keine Größe der Seite. Rechne zuerst die Stromstärke aus, Spannung geteilt durch Widerstand.“
 - Link zu Nummer n: `../?leistung-berechnen=n&via=tutor#leistung-berechnen`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
 
 ```
-Nr. | u | i | Lösung | F1 | F2
-1 | 12 | 2,5 | 30 W | 4,8 | 14,5
-2 | 6 | 2 | 12 W | 3 | 8
-3 | 6 | 2,5 | 15 W | 2,4 | 8,5
-4 | 230 | 4 | 920 W | 57,5 | 234
-5 | 12 | 2 | 24 W | 6 | 14
-6 | 230 | 0,5 | 115 W | 460 | 230,5
-7 | 230 | 1,5 | 345 W | 153,333333 | 231,5
-8 | 24 | 4 | 96 W | 6 | 28
-9 | 4,5 | 2 | 9 W | 2,25 | 6,5
-10 | 12 | 4 | 48 W | 3 | 16
-11 | 12 | 0,2 | 2,4 W | 60 | 12,2
-12 | 230 | 2,5 | 575 W | 92 | 232,5
-13 | 9 | 0,5 | 4,5 W | 18 | 9,5
-14 | 24 | 2,5 | 60 W | 9,6 | 26,5
-15 | 9 | 0,2 | 1,8 W | 45 | 9,2
-16 | 9 | 1,5 | 13,5 W | 6 | 10,5
-17 | 230 | 0,2 | 46 W | 1150 | 230,2
-18 | 24 | 1,5 | 36 W | 16 | 25,5
-19 | 12 | 0,5 | 6 W | 24 | 12,5
-20 | 6 | 1,5 | 9 W | 4 | 7,5
-21 | 24 | 0,2 | 4,8 W | 120 | 24,2
-22 | 24 | 2 | 48 W | 12 | 26
-23 | 12 | 1,5 | 18 W | 8 | 13,5
-24 | 24 | 0,5 | 12 W | 48 | 24,5
-25 | 9 | 2 | 18 W | 4,5 | 11
-26 | 4,5 | 4 | 18 W | 1,125 | 8,5
-27 | 230 | 2 | 460 W | 115 | 232
-28 | 6 | 0,2 | 1,2 W | 30 | 6,2
-29 | 4,5 | 0,2 | 0,9 W | 22,5 | 4,7
-30 | 6 | 4 | 24 W | 1,5 | 10
-31 | 6 | 0,5 | 3 W | 12 | 6,5
-32 | 9 | 4 | 36 W | 2,25 | 13
-33 | 9 | 2,5 | 22,5 W | 3,6 | 11,5
+Nr. | r | u | Lösung | F1 | F2
+1 | 48 | 24 | 12 W | 0,5 | 1152
+2 | 36 | 24 | 16 W | 0,666667 | 864
+3 | 36 | 12 | 4 W | 0,333333 | 432
+4 | 230 | 230 | 230 W | 1 | 52 900
+5 | 48 | 12 | 3 W | 0,25 | 576
+6 | 12 | 12 | 12 W | 1 | 144
+7 | 16 | 24 | 36 W | 1,5 | 384
+8 | 23 | 230 | 2300 W | 10 | 5290
+9 | 115 | 230 | 460 W | 2 | 26 450
+10 | 8 | 24 | 72 W | 3 | 192
+11 | 6 | 24 | 96 W | 4 | 144
+12 | 92 | 230 | 575 W | 2,5 | 21 160
+13 | 46 | 230 | 1150 W | 5 | 10 580
+14 | 8 | 12 | 18 W | 1,5 | 96
+15 | 4 | 24 | 144 W | 6 | 96
+16 | 12 | 24 | 48 W | 2 | 288
+17 | 16 | 12 | 9 W | 0,75 | 192
+18 | 6 | 12 | 24 W | 2 | 72
+19 | 4 | 12 | 36 W | 3 | 48
 ```
 
 ### Aufgabe strom-aus-typenschild
 
 - Aufgabe: „Auf einem Gerät steht {p} W. Es hängt an 230 V. Wie groß ist die Stromstärke, in A?“
 - Antwortformat: eine Zahl eintippen (A)
-- Tipp der App: „Die Formel für die Leistung steht im Abschnitt „Erklärung“. Stelle sie um.“
+- Tipp der App: „Die Formel für die Leistung steht im Abschnitt „P gleich U mal I“. Stelle sie um.“
 - Lösungsweg:
   - $I = P : U = {p}\,\text{W} : 230\,\text{V} = {answer}\,\text{A}$.
 - Typische Fehler und was die App sagt:
@@ -296,26 +290,60 @@ Nr. | p | Lösung | F1 | F2
 
 ### Aufgabe effektivwert
 
-- Aufgabe: Auf der Steckdose steht 230 V. Was bedeutet das bei Wechselspannung?
+- Aufgabe: Ein Bauteil in einem Netzteil hält höchstens 300 V aus, sonst geht es kaputt. Darf es direkt an die Steckdose mit 230 V?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✓ Der Effektivwert, also die Gleichspannung mit gleicher Leistung. – Der Höchstwert der Wechselspannung ist größer, etwa 325 V. Für die Leistung zählt der Effektivwert.
-  - ✗ Der höchste Wert, den die Spannung bei jeder Schwingung erreicht. – Der Höchstwert liegt bei etwa 325 V, nicht bei 230 V.
-  - ✗ Der Mittelwert über eine Schwingung, positiv und negativ gemeinsam. – Der Mittelwert der Spannung ist null, weil sie positiv und negativ gleich oft ist. Der Effektivwert ist etwas anderes.
-  - ✗ Die Spannung, die gerade anliegt, sie bleibt immer gleich. – Bei Wechselspannung ändert sich der Wert ständig. 230 V ist ein Kennwert dafür.
-- Lösung: Der Effektivwert, also die Gleichspannung mit gleicher Leistung.
-- Erklärung: Der Effektivwert 230 V ist die Gleichspannung, die dieselbe Leistung ergäbe.
+  - ✗ Ja, denn 230 V liegen deutlich unter den 300 V. – 230 V sind ein Effektivwert. Lies im Merke-Kasten nach, welchen Wert die Spannung dabei wirklich erreicht.
+  - ✗ Ja, denn im Mittel ist die Wechselspannung null. – Im Mittel ist sie null, aber das Bauteil muss jeden einzelnen Augenblick aushalten.
+  - ✓ Nein, denn der Höchstwert liegt über den 300 V. – Der Höchstwert der Wechselspannung an der Steckdose liegt bei etwa 325 V, über den 300 V.
+  - ✗ Nein, denn Wechselspannung ist immer höher als 300 V. – Wechselspannung schwingt zwischen null und ihrem Höchstwert. Wie hoch der ist, steht im Merke-Kasten.
+- Lösung: Nein, denn der Höchstwert liegt über den 300 V.
+- Erklärung: Für die Leistung zählt der Effektivwert 230 V. Ein Bauteil muss aber den Höchstwert von etwa 325 V aushalten.
 - Link: [../?via=tutor#effektivwert](../?via=tutor#effektivwert)
 
 ### Aufgabe staerker-mehr-strom
 
-- Aufgabe: Zwei Geräte hängen an 230 V. Gerät A hat 100 W, Gerät B hat 1000 W. Welche Aussage über den Strom stimmt?
-- Antwortformat: eine Antwort wählen
-- Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Durch beide fließt gleich viel Strom, denn die Steckdose liefert immer dasselbe. – Die Steckdose liefert dieselbe Spannung, aber die Geräte ziehen verschieden viel Strom.
-  - ✗ Durch A fließt mehr Strom, denn es hat die kleinere Leistung und ist schwächer. – Eine kleinere Leistung heißt bei gleicher Spannung weniger Strom, nicht mehr.
-  - ✗ Durch B fließt zehnmal so viel Spannung, denn die Leistung ist größer. – Die Spannung ist an beiden Geräten dieselbe. Es ist die Stromstärke, die sich unterscheidet.
-  - ✓ Durch B fließt zehnmal so viel Strom wie durch A, denn die Spannung ist gleich. – Bei gleicher Spannung verhalten sich die Stromstärken wie die Leistungen, I = P : U.
-- Lösung: Durch B fließt zehnmal so viel Strom wie durch A, denn die Spannung ist gleich.
-- Erklärung: I = P : U. Bei gleicher Spannung ist die Stromstärke proportional zur Leistung.
-- Link: [../?via=tutor#staerker-mehr-strom](../?via=tutor#staerker-mehr-strom)
+- Aufgabe: „Ein Föhn hängt an 230 V. In Stufe 1 hat er {s1.p} W, sein Heizdraht hat dann {s1.r} Ω. In Stufe 2 hat er {s2.p} W. Wie groß ist der Widerstand des Heizdrahts in Stufe 2, in Ω?“
+- Antwortformat: eine Zahl eintippen (Ω)
+- Tipp der App: „Rechne aus der Leistung von Stufe 2 die Stromstärke aus, dann den Widerstand. Oder nutze den Absatz „Leistung und Widerstand“.“
+- Lösungsweg:
+  - In Stufe 2: $I = P : U = {s2.p}\,\text{W} : 230\,\text{V}$ und $R = U : I$, das sind {answer} Ω.
+- Typische Fehler und was die App sagt:
+  - F1: „Bei gleicher Spannung hängen Leistung, Stromstärke und Widerstand zusammen. Lies den Absatz „Leistung und Widerstand“.“
+  - F2: „Der Föhn schaltet in der anderen Stufe einen anderen Heizdraht. Sein Widerstand ist ein anderer.“
+- Link zu Nummer n: `../?staerker-mehr-strom=n&via=tutor#staerker-mehr-strom`
+- Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
+
+```
+Nr. | s1.p | s1.r | s2.p | Lösung | F1 | F2
+1 | 1840 | 28,75 | 460 | 115 Ω | 7,1875 | 28,75
+2 | 1150 | 46 | 460 | 115 Ω | 18,4 | 46
+3 | 920 | 57,5 | 575 | 92 Ω | 35,9375 | 57,5
+4 | 920 | 57,5 | 1150 | 46 Ω | 71,875 | 57,5
+5 | 575 | 92 | 1150 | 46 Ω | 184 | 92
+6 | 920 | 57,5 | 1840 | 28,75 Ω | 115 | 57,5
+7 | 575 | 92 | 920 | 57,5 Ω | 147,2 | 92
+8 | 575 | 92 | 460 | 115 Ω | 73,6 | 92
+9 | 1150 | 46 | 920 | 57,5 Ω | 36,8 | 46
+10 | 460 | 115 | 1840 | 28,75 Ω | 460 | 115
+11 | 460 | 115 | 920 | 57,5 Ω | 230 | 115
+12 | 460 | 115 | 1150 | 46 Ω | 287,5 | 115
+13 | 2300 | 23 | 460 | 115 Ω | 4,6 | 23
+14 | 1840 | 28,75 | 575 | 92 Ω | 8,984375 | 28,75
+15 | 575 | 92 | 2300 | 23 Ω | 368 | 92
+16 | 460 | 115 | 575 | 92 Ω | 143,75 | 115
+17 | 920 | 57,5 | 460 | 115 Ω | 28,75 | 57,5
+18 | 1150 | 46 | 2300 | 23 Ω | 92 | 46
+19 | 1840 | 28,75 | 920 | 57,5 Ω | 14,375 | 28,75
+20 | 1150 | 46 | 575 | 92 Ω | 23 | 46
+21 | 460 | 115 | 2300 | 23 Ω | 575 | 115
+22 | 1150 | 46 | 1840 | 28,75 Ω | 73,6 | 46
+23 | 575 | 92 | 1840 | 28,75 Ω | 294,4 | 92
+24 | 920 | 57,5 | 2300 | 23 Ω | 143,75 | 57,5
+25 | 2300 | 23 | 1150 | 46 Ω | 11,5 | 23
+26 | 1840 | 28,75 | 1150 | 46 Ω | 17,96875 | 28,75
+27 | 2300 | 23 | 1840 | 28,75 Ω | 18,4 | 23
+28 | 1840 | 28,75 | 2300 | 23 Ω | 35,9375 | 28,75
+29 | 2300 | 23 | 575 | 92 Ω | 5,75 | 23
+30 | 2300 | 23 | 920 | 57,5 Ω | 9,2 | 23
+```

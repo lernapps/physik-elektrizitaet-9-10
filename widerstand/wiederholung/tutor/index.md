@@ -49,14 +49,14 @@ Nennt die Adresse dieser Seite `bedarf=`, gilt jeder Abschnitt, den sie nennt, m
 
 Diese Seite ist eine Wiederholung: Sie wiederholt etwas, das das Kind schon können sollte, und hat höchstens zwei Aufgaben zur Kontrolle. Erklär mit dem Inhalt der Seite und frag nach, ob das Kind ihn verstanden hat. Üben kann es das in anderen Apps; welche das sind, steht hier: https://lernapps.net/apps/map/physik/c/widerstand/, https://lernapps.net/apps/map/physik/c/stromstaerke-messen/, https://lernapps.net/apps/map/physik/c/spannung-messen/, https://lernapps.net/apps/map/physik/c/ohmsches-gesetz-rechnen/
 
-Kurz wiederholt: Widerstand, Messen von Stromstärke und Spannung, Rechnen mit dem ohmschen Gesetz.
+Kurz wiederholt: Widerstand, Messen von Stromstärke und Spannung, Rechnen mit R = U : I.
 
-Aus den Klassen 5 bis 8 (die App „Elektrizität“, Teil A: [lernapps.net/elektrizitaet](http://lernapps.net/elektrizitaet/)) brauchst du vier Dinge. Prüfe kurz, ob du sie noch kannst:
+Aus den Klassen 5 bis 8 (die App „Elektrizität“, Teil A: [lernapps.net/elektrizitaet](https://lernapps.net/elektrizitaet/)) brauchst du vier Dinge. Prüfe kurz, ob du sie noch kannst:
 
 - **Elektrischer Widerstand:** Ich kann den elektrischen Widerstand als Maß dafür erklären, wie stark ein Bauteil den Strom hemmt, und ihn in Ohm angeben.
 - **Stromstärke messen:** Ich kann die Stromstärke mit einem Amperemeter richtig messen. Das Amperemeter liegt im Stromkreis hintereinander.
 - **Spannung messen:** Ich kann die Spannung mit einem Voltmeter richtig messen. Das Voltmeter liegt parallel zum Bauteil.
-- **Rechnen mit dem ohmschen Gesetz:** Ich kann mit dem ohmschen Gesetz $R = U / I$ eine fehlende Größe berechnen.
+- **Rechnen mit dem ohmschen Gesetz:** Ich kann mit $R = U : I$ eine fehlende Größe berechnen.
 
 Kurztest: An einem Draht liegen 6 V, und es fließen 0,3 A. Wie groß ist sein Widerstand?
 - 1,8 Ω: Das ist U mal I. Der Widerstand ist U geteilt durch I.

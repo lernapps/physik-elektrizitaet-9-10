@@ -67,21 +67,22 @@ Interaktiv: Eine Messreihe mit Voltmeter und Amperemeter (Zeiger und Skala) und 
 
 Die Linie durch die Messpunkte heißt **Kennlinie**. Bei einem Metalldraht ist sie eine **Gerade durch den Ursprung**: Die
 Stromstärke ist proportional zur Spannung: doppelte Spannung, doppelte Stromstärke. Der Quotient aus Spannung und Stromstärke ist immer gleich, es
-ist der Widerstand. Das ist das **ohmsche Gesetz**, es gilt für einen Metalldraht bei gleicher Temperatur. Kleine Stromstärken gibt man in Milliampere (mA) an: 1000 mA sind 1 A.
+ist der Widerstand. Das ist das **ohmsche Gesetz**. Kleine Stromstärken gibt man in Milliampere (mA) an: 1000 mA sind 1 A.
 
 $R = \frac{U}{I} = \text{konstant}$
 
 Im Elektronenbild: Mit der doppelten Spannung wandern die Elektronen doppelt so schnell. Es kommen doppelt so viele
-pro Sekunde vorbei, die Stromstärke verdoppelt sich. Der Draht stellt sich dabei nicht anders ein.
+pro Sekunde vorbei, die Stromstärke verdoppelt sich. Der Widerstand des Drahtes bleibt dabei gleich.
 
 **Grenze des Gesetzes:** Es gilt für Metalldrähte bei **gleicher Temperatur**. Eine Glühlampe wird mit der Spannung heißer.
 Die Atomrümpfe schwingen stärker und lenken die Elektronen öfter ab. Der Widerstand wächst, die Kennlinie ist **gekrümmt**.
-Das ohmsche Gesetz $R = U / I$ als Rechnung bleibt richtig, aber $R$ ist dann nicht mehr konstant.
+$R = U : I$ gilt als Festlegung des Widerstands für jedes Bauteil. Das ohmsche Gesetz sagt mehr: dass $R$ dabei gleich bleibt. Bei der Lampe ist $R$ nicht konstant, sie folgt dem ohmschen Gesetz nicht.
 
 **Merke: Merke**
 
 Ein Bauteil heißt **ohmsch**, wenn seine Kennlinie eine Gerade durch den Ursprung ist. Ein steilerer Verlauf heißt
-kleinerer Widerstand: bei gleicher Spannung fließt mehr Strom.
+kleinerer Widerstand: bei gleicher Spannung fließt mehr Strom. Vergleichen kannst du das nur im selben Diagramm
+mit derselben Achse.
 
 ### Übung
 
@@ -93,10 +94,12 @@ kleinerer Widerstand: bei gleicher Spannung fließt mehr Strom.
 
 - Aufgabe `ohm-immer` (unten)
 
+- Aufgabe `lampe-einschalten` (unten)
+
 ### Aufgabe lampe-finden
 
 - Was zu tun ist: Ein U-I-Diagramm mit fünf Messpunkten an einem Draht, Stromstärke in mA. Das Kind gibt den Widerstand in Ω an. Oder: Zwei Drähte aus demselben Material, der Widerstand des ersten steht an der Skizze, Länge und Querschnitt des zweiten ändern sich. Das Kind gibt den Widerstand des zweiten in Ω an. Oder: Drei Messreihen A, B, C im Diagramm: zwei Drähte und eine Glühlampe. Das Kind wählt, welche Reihe zur Lampe gehört (oder keine).
-- Aufgabe: „Drei Bauteile wurden gemessen, zwei Drähte und eine Glühlampe. Welche Messreihe gehört zur Glühlampe? {angaben}“
+- Aufgabe: „Drei Bauteile wurden gemessen. Höchstens eines davon ist eine Glühlampe, die anderen sind Drähte. Welche Messreihe gehört zur Glühlampe? {angaben}“
 - Antwortformat: Eine Zahl in Ω (Komma oder Punkt) oder die gewählte Aussage; danach „Prüfen“.
 - Was als richtig zählt: Richtig ist R = U : I mit der Stromstärke in A, bei den Drähten R ∝ l : A, und bei der Kennlinie die Reihe, die keine Gerade durch den Ursprung ist.
 - Typische Fehler (die Meldung der App passt zu einem davon):
@@ -183,7 +186,7 @@ Nr. | angaben | Lösung | F5 | F6
 ### Aufgabe widerstand-aus-diagramm
 
 - Was zu tun ist: Ein U-I-Diagramm mit fünf Messpunkten an einem Draht, Stromstärke in mA. Das Kind gibt den Widerstand in Ω an. Oder: Zwei Drähte aus demselben Material, der Widerstand des ersten steht an der Skizze, Länge und Querschnitt des zweiten ändern sich. Das Kind gibt den Widerstand des zweiten in Ω an. Oder: Drei Messreihen A, B, C im Diagramm: zwei Drähte und eine Glühlampe. Das Kind wählt, welche Reihe zur Lampe gehört (oder keine).
-- Aufgabe: „Lies im Diagramm einen Messpunkt ab und berechne daraus den Widerstand des Drahtes. {angaben}“
+- Aufgabe: „Lies im Diagramm einen Messpunkt ab, der genau auf einem Teilstrich liegt, und berechne daraus den Widerstand des Drahtes. {angaben}“
 - Antwortformat: Eine Zahl in Ω (Komma oder Punkt) oder die gewählte Aussage; danach „Prüfen“.
 - Was als richtig zählt: Richtig ist R = U : I mit der Stromstärke in A, bei den Drähten R ∝ l : A, und bei der Kennlinie die Reihe, die keine Gerade durch den Ursprung ist.
 - Typische Fehler (die Meldung der App passt zu einem davon):
@@ -281,13 +284,96 @@ Nr. | angaben | Lösung | F1 | F2
 
 ### Aufgabe ohm-immer
 
-- Aufgabe: Ein Schüler sagt, das ohmsche Gesetz gelte für jedes Bauteil. Was erwiderst du?
+- Aufgabe: „Ein Bauteil wird gemessen: Bei {e.u1} V fließen {e.i1} mA, bei {e.u3} V fließen {e.i3} mA. Um wie viel Ω ist sein Widerstand bei {e.u3} V größer als bei {e.u1} V? Gilt das ohmsche Gesetz, ist die Antwort 0; ist er kleiner, gib die Zahl mit Minus an.“
+- Antwortformat: eine Zahl eintippen (Ω)
+- Tipp der App: „Rechne $R = U : I$ für jeden Messpunkt einzeln, mit der Stromstärke in Ampere.“
+- Lösungsweg:
+  - $R_1 = {e.u1}\,\text{V} : ({e.i1} : 1000)\,\text{A}$ und $R_2 = {e.u3}\,\text{V} : ({e.i3} : 1000)\,\text{A}$. Der Unterschied $R_2 - R_1$ ist {answer} Ω.
+- Typische Fehler und was die App sagt:
+  - F1: „Das ist der Widerstand bei der zweiten Spannung allein. Gefragt ist der Unterschied zum ersten Messpunkt.“
+- Link zu Nummer n: `../?ohm-immer=n&via=tutor#ohm-immer`
+- Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
+
+```
+Nr. | e.u1 | e.i1 | e.u3 | e.i3 | Lösung | F1
+1 | 4 | 50 | 12 | 75 | 80 Ω | 160
+2 | 3 | 30 | 9 | 45 | 100 Ω | 200
+3 | 2 | 100 | 8 | 320 | 5 Ω | 25
+4 | 2 | 40 | 6 | 80 | 25 Ω | 75
+5 | 4 | 100 | 12 | 240 | 10 Ω | 50
+6 | 2 | 100 | 6 | 200 | 10 Ω | 30
+7 | 3 | 30 | 9 | 60 | 50 Ω | 150
+8 | 4 | 40 | 12 | 80 | 50 Ω | 150
+9 | 2 | 20 | 8 | 40 | 100 Ω | 200
+10 | 2 | 40 | 6 | 120 | 0 Ω | 50
+11 | 3 | 75 | 12 | 150 | 40 Ω | 80
+12 | 2 | 20 | 6 | 48 | 25 Ω | 125
+13 | 2 | 20 | 8 | 64 | 25 Ω | 125
+14 | 4 | 80 | 12 | 240 | 0 Ω | 50
+15 | 3 | 60 | 9 | 180 | 0 Ω | 50
+16 | 2 | 50 | 8 | 160 | 10 Ω | 50
+17 | 4 | 50 | 12 | 150 | 0 Ω | 80
+18 | 2 | 100 | 10 | 400 | 5 Ω | 25
+19 | 3 | 10 | 12 | 100 | −180 Ω | 120
+20 | 2 | 40 | 10 | 100 | 50 Ω | 100
+21 | 4 | 40 | 12 | 60 | 100 Ω | 200
+22 | 3 | 150 | 9 | 450 | 0 Ω | 20
+23 | 3 | 60 | 12 | 120 | 50 Ω | 100
+24 | 4 | 100 | 12 | 300 | 0 Ω | 40
+25 | 2 | 20 | 6 | 100 | −40 Ω | 60
+26 | 3 | 75 | 12 | 240 | 10 Ω | 50
+27 | 4 | 100 | 12 | 150 | 40 Ω | 80
+28 | 2 | 100 | 10 | 500 | 0 Ω | 20
+29 | 4 | 80 | 12 | 160 | 25 Ω | 75
+30 | 4 | 200 | 12 | 480 | 5 Ω | 25
+31 | 2 | 25 | 8 | 80 | 20 Ω | 100
+32 | 3 | 150 | 9 | 225 | 20 Ω | 40
+33 | 3 | 75 | 9 | 225 | 0 Ω | 40
+34 | 2 | 10 | 6 | 50 | −80 Ω | 120
+35 | 4 | 20 | 12 | 60 | 0 Ω | 200
+36 | 4 | 40 | 12 | 96 | 25 Ω | 125
+37 | 2 | 20 | 6 | 40 | 50 Ω | 150
+38 | 3 | 150 | 9 | 360 | 5 Ω | 25
+39 | 2 | 100 | 6 | 240 | 5 Ω | 25
+40 | 2 | 100 | 8 | 200 | 20 Ω | 40
+41 | 3 | 75 | 9 | 150 | 20 Ω | 60
+42 | 2 | 50 | 10 | 200 | 10 Ω | 50
+43 | 3 | 150 | 12 | 300 | 20 Ω | 40
+44 | 2 | 20 | 10 | 100 | 0 Ω | 100
+45 | 2 | 50 | 6 | 120 | 10 Ω | 50
+46 | 3 | 150 | 9 | 300 | 10 Ω | 30
+47 | 3 | 30 | 12 | 80 | 50 Ω | 150
+48 | 3 | 75 | 12 | 200 | 20 Ω | 60
+49 | 4 | 50 | 12 | 120 | 20 Ω | 100
+50 | 2 | 40 | 8 | 80 | 50 Ω | 100
+51 | 3 | 30 | 9 | 72 | 25 Ω | 125
+52 | 3 | 60 | 9 | 90 | 50 Ω | 100
+53 | 2 | 50 | 6 | 100 | 20 Ω | 60
+54 | 2 | 25 | 6 | 50 | 40 Ω | 120
+55 | 2 | 40 | 10 | 200 | 0 Ω | 50
+56 | 4 | 50 | 12 | 100 | 40 Ω | 120
+57 | 2 | 50 | 10 | 125 | 40 Ω | 80
+58 | 3 | 60 | 12 | 160 | 25 Ω | 75
+59 | 3 | 150 | 12 | 400 | 10 Ω | 30
+60 | 2 | 100 | 6 | 300 | 0 Ω | 20
+61 | 4 | 20 | 12 | 100 | −80 Ω | 120
+62 | 2 | 40 | 6 | 60 | 50 Ω | 100
+63 | 4 | 200 | 12 | 600 | 0 Ω | 20
+64 | 4 | 200 | 12 | 400 | 10 Ω | 30
+65 | 3 | 75 | 9 | 180 | 10 Ω | 50
+66 | 2 | 50 | 8 | 100 | 40 Ω | 80
+67 | 2 | 25 | 8 | 50 | 80 Ω | 160
+```
+
+### Aufgabe lampe-einschalten
+
+- Aufgabe: Eine Glühlampe hängt an 12 V. Wann fließt durch ihren Glühfaden die größte Stromstärke?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Es gilt immer, aber erst bei sehr hoher Spannung am Bauteil selbst. – Die Höhe der Spannung entscheidet nicht. Es kommt auf die Temperatur und das Bauteil an.
-  - ✗ Es gilt nur für Kupfer, nicht aber für Eisen oder andere Metalle. – Es gilt für alle Metalldrähte bei gleicher Temperatur, nicht nur für Kupfer.
-  - ✓ Bei der Glühlampe nicht, denn ihr Widerstand ändert sich mit der Wärme. – Die Kennlinie der Lampe ist gekrümmt. Das Verhältnis U : I ist nicht überall gleich.
-  - ✗ Es gilt nur für Gleichstrom aus einer Batterie, nicht für Steckdosen. – Für Metalldrähte gilt es auch bei Wechselspannung, solange die Temperatur gleich bleibt.
-- Lösung: Bei der Glühlampe nicht, denn ihr Widerstand ändert sich mit der Wärme.
-- Erklärung: Das ohmsche Gesetz gilt für Metalldrähte bei gleicher Temperatur, nicht für jedes Bauteil.
-- Link: [../?via=tutor#ohm-immer](../?via=tutor#ohm-immer)
+  - ✗ Wenn sie hell leuchtet, denn der heiße Faden leitet besser. – Lies nach, wie sich der Widerstand eines Metallfadens mit der Temperatur ändert.
+  - ✗ Immer gleich viel, denn die Spannung bleibt ja bei 12 V. – Bei gleicher Spannung hängt die Stromstärke vom Widerstand ab, und der ändert sich mit der Temperatur.
+  - ✗ Erst nach einer Minute, wenn die Lampe ganz warm ist. – Überlege, wie sich der Widerstand des Fadens beim Warmwerden ändert, und was das bei gleicher Spannung für die Stromstärke heißt.
+  - ✓ Beim Einschalten, denn der kalte Faden hat weniger Widerstand. – Kalt ist der Widerstand des Fadens klein. Mit I = U : R fließt dann kurz ein großer Strom, bis der Faden heiß ist.
+- Lösung: Beim Einschalten, denn der kalte Faden hat weniger Widerstand.
+- Erklärung: Der Widerstand eines Metallfadens wächst mit der Temperatur. Darum ist die Kennlinie der Lampe gekrümmt, und beim Einschalten fließt kurz der größte Strom.
+- Link: [../?via=tutor#lampe-einschalten](../?via=tutor#lampe-einschalten)

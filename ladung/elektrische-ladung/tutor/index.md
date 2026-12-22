@@ -53,12 +53,19 @@ Was beim Reiben passiert: Elektronen wandern, Ladung bleibt erhalten, gleiche La
 
 ### Ein Ballon wird gerieben
 
-Du reibst zwei Ballons am Pulli und hältst sie nebeneinander: Sie stoßen sich ab. Nach dieser Seite sagst du,
-was beim Reiben passiert und ob zwei Körper sich anziehen oder abstoßen.
+Stell dir vor, du reibst einen Ballon kräftig an deinem Pulli und hältst ihn dann über deinen Kopf: Deine Haare
+stehen ab und folgen dem Ballon. Nach dieser Seite sagst du, was beim Reiben passiert und ob zwei Körper sich
+anziehen oder abstoßen.
 
-Drücke **Reiben** und sieh hin. Jeder Körper besteht aus Atomen. Im Bild steht ein „+“ für einen Atomrumpf: Er
-trägt positive Ladung und sitzt fest an seinem Platz. Ein „−“ ist ein Elektron mit negativer Ladung und kann
-wandern. Welche Zeichen wandern, welche bleiben?
+Das Bild darunter ist die **Ladungsbühne**. Sie zeigt Pulli und Ballon so, als könntest du in sie
+hineinsehen. Jeder Körper besteht aus winzigen Atomen. Ein „+“ steht für einen **Atomrumpf**: ein Atom, dem
+sein äußeres Elektron fehlt. Er trägt positive Ladung und sitzt fest an seinem Platz (mehr dazu auf der
+nächsten Seite). Ein „−“ ist ein **Elektron** mit negativer Ladung. Die farbig und unterstrichen gezeichneten „−“
+sind die, die gleich wandern. Unter jedem Körper steht seine Ladung: Jedes „+“ zählt plus 1, jedes „−“ minus 1.
+Das Zeichen $e$ dahinter ist die Ladung eines Elektrons, die Elementarladung; der nächste Abschnitt sagt, wie groß sie ist.
+
+Drücke **Reiben** und sieh hin: Welche Zeichen wandern, welche bleiben, und wie ändern sich die Zahlen unter
+den Körpern?
 
 Interaktiv: Das Bild zeigt einen Pulli mit 8 „+“ und 8 „−“ und einen Ballon mit 6 „+“ und 6 „−“. Beide sind neutral. Beim Reiben wandern drei „−“ (Elektronen) vom Pulli zum Ballon, eines nach dem anderen. Danach hat der Pulli 8 „+“ und 5 „−“, der Ballon 6 „+“ und 9 „−“. Die „+“ bleiben am Platz.
 
@@ -72,6 +79,11 @@ $q = N_{+} - N_{-}$
 $N_{+}$ ist die Zahl der „+“, $N_{-}$ die der „−“, jedes zählt $1\,e$. Gemessen wird $q$ in Elementarladungen **e**: Ein Körper mit
 drei „−“ mehr als „+“ hat $q = -3\,e$. In Coulomb (C) ist $e = 1{,}6 \cdot 10^{-19}\,\text{C}$.
 
+Echte Körper haben unvorstellbar viele Elektronen. Darum gibt man ihre Ladung in Nanocoulomb (nC) an,
+$1\,\text{nC} = 10^{-9}\,\text{C}$. Beispiel: Ein Ballon mit $-3{,}2\,\text{nC}$ hat
+$3{,}2 \cdot 10^{-9}\,\text{C} : (1{,}6 \cdot 10^{-19}\,\text{C}) = 2 \cdot 10^{10}$ Elektronen zu viel, das
+sind 20 Milliarden.
+
 Beim Reiben wandern nur Elektronen. Der Ballon nimmt „−“ auf und ist danach **negativ geladen**. Dem Pulli fehlen
 genau so viele „−“: Er ist **positiv geladen**. Ladung entsteht nicht neu, sie wird nur verschoben. Das Bild ist
 vereinfacht: Ballon und Pulli leiten schlecht, die übertragenen Elektronen bleiben dort sitzen, wo sie landen.
@@ -83,14 +95,6 @@ für Körper als Ganze nach ihrer Ladung $q$.
 
 - **Elementarladung**: Die kleinste frei vorkommende Ladung. Ein Elektron trägt $-1\,e$. 1 nC (Nanocoulomb) sind $10^{-9}\,\text{C}$.
 
-### Zwei Paare geladener Kugeln
-
-Die beiden Bilder zeigen je zwei geladene Kugeln. Unter dem Bild steht, wie sie sich verhalten.
-
-Interaktiv: Kugel 1 hat 6 „+“ und 8 „−“, also $q = -2\,e$. Kugel 2 hat 6 „+“ und 4 „−“, also $q = +2\,e$. Verschiedene Vorzeichen: Sie ziehen sich an.
-
-Interaktiv: Kugel 1 hat 6 „+“ und 8 „−“, also $q = -2\,e$. Kugel 2 hat 6 „+“ und 9 „−“, also $q = -3\,e$. Gleiches Vorzeichen: Sie stoßen sich ab.
-
 ### Übung
 
 - Aufgabe `zaehlung-nach-reiben` (unten)
@@ -98,6 +102,10 @@ Interaktiv: Kugel 1 hat 6 „+“ und 8 „−“, also $q = -2\,e$. Kugel 2 hat
 - Aufgabe `pulli-ladung` (unten)
 
 - Aufgabe `elektronen-zahl` (unten)
+
+Interaktiv: Kugel A hat 6 „+“ und 8 „−“, Kugel B 6 „+“ und 4 „−“, Kugel C 6 „+“ und 9 „−“.
+
+- Aufgabe `drei-kugeln-kraefte` (unten)
 
 - Aufgabe `bens-fehler` (unten)
 
@@ -109,24 +117,24 @@ Interaktiv: Kugel 1 hat 6 „+“ und 8 „−“, also $q = -2\,e$. Kugel 2 hat
   - ✓ 40 „+“ und 34 „−“ – Nur die Elektronen wandern. Die „+“ bleiben, also hat der Pulli 6 „−“ weniger und ist positiv.
   - ✗ 34 „+“ und 34 „−“ – Das wäre ein neutraler Pulli. Die „+“ sitzen aber fest und nehmen nicht ab.
   - ✗ 46 „+“ und 40 „−“ – Positive Ladungen kommen nicht hinzu. Der Pulli ist positiv, weil ihm Elektronen fehlen.
-  - ✗ 34 „+“ und 40 „−“ – Dann hätte der Pulli 6 „+“ abgegeben. Nur Elektronen wandern, die „+“ bleiben am Platz.
+  - ✗ 34 „+“ und 40 „−“ – Dann hätte der Pulli 6 „+“ abgegeben und alle seine „−“ behalten.
 - Lösung: 40 „+“ und 34 „−“
 - Erklärung: Nur Elektronen wandern. Die „+“ bleiben, es fehlen 6 „−“.
 - Link: [../?via=tutor#zaehlung-nach-reiben](../?via=tutor#zaehlung-nach-reiben)
 
 ### Aufgabe pulli-ladung
 
-- Was zu tun ist: Zwei gleich große Metallkugeln aus „+“ und „−“, jede anders geladen. Sie werden berührt und wieder getrennt. Das Kind gibt die Ladung jeder Kugel danach in e an (Zahl, Minus bei negativer Ladung). Oder: Zwei Ballons, die am selben neutralen Pulli gerieben wurden, mit ihren „+“ und „−“. Das Kind gibt die Ladung des Pullis in e an (Zahl, Minus bei negativer Ladung). Oder: Ein geladener Ballon nähert sich einem neutralen Papierschnipsel. Das Kind wählt, wohin sich die Elektronen im Schnipsel verschieben (eine von vier Aussagen).
+- Was zu tun ist: Zwei gleich große Metallkugeln aus „+“ und „−“, jede anders geladen. Sie werden berührt und wieder getrennt. Das Kind gibt die Ladung jeder Kugel danach in e an (Zahl, Minus bei negativer Ladung). Oder: Zwei Ballons, die am selben neutralen Pulli gerieben wurden, mit ihren „+“ und „−“. Das Kind gibt die Ladung des Pullis in e an (Zahl, Minus bei negativer Ladung). Oder: Ein Ballon (negativ, positiv oder ungeladen; nah oder berührend) kommt an einen neutralen Papierschnipsel. Das Kind wählt, was mit den Elektronen im Schnipsel geschieht (eine von vier Aussagen).
 - Aufgabe: „Zwei Ballons wurden am selben Pulli gerieben. Ballons und Pulli waren vorher neutral. Welche Ladung hat der Pulli jetzt? {angaben}“
 - Antwortformat: Eine Zahl in e (Komma oder Punkt; Minus bei negativer Ladung) oder die gewählte Aussage; danach „Prüfen“.
-- Was als richtig zählt: Richtig ist die Ladung nach der Regel „Ladung = Zahl der + minus Zahl der −“, mit Erhaltung der Gesamtladung; bei der Influenz die Verschiebung, die zum Vorzeichen des Ballons passt.
+- Was als richtig zählt: Richtig ist die Ladung nach der Regel „Ladung = Zahl der + minus Zahl der −“, mit Erhaltung der Gesamtladung; bei der Influenz die Verschiebung, die zum Vorzeichen des Ballons passt; ungeladen: nichts; Berührung: Elektronen gehen über.
 - Typische Fehler (die Meldung der App passt zu einem davon):
   - F1: Plus und Minus heben sich auf: Beide Kugeln sind danach ungeladen.
   - F2: Die ganze Ladung beider Kugeln auf eine gerechnet: Summe statt Hälfte.
   - F3: Nur einen Ballon gezählt: der Pulli hat an beide Ballons Elektronen abgegeben.
   - F4: Das Vorzeichen vertauscht: dem Pulli fehlen Elektronen, seine Ladung ist positiv.
   - F5: Der Schnipsel ist neutral, also passiert nichts: Die Elektronen bleiben gleichmäßig verteilt.
-  - F6: Das Vorzeichen des Ballons nicht beachtet: Die Elektronen weichen dem negativen Ballon nicht aus, sie gehen auf seine Seite.
+  - F6: „Ballon zieht an“: Die Elektronen gehen immer auf die Seite zum Ballon, gleich wie er geladen ist.
 - Link zu Nummer n: `../?pulli-ladung=n&via=tutor#pulli-ladung`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.
 
@@ -205,7 +213,7 @@ Nr. | angaben | Lösung | F3 | F4
 
 - Aufgabe: „Ein Ballon trägt nach dem Reiben die Ladung −{q} nC. Wie viele Elektronen hat er mehr als „+“, in Milliarden?“
 - Antwortformat: eine Zahl eintippen (Milliarden)
-- Tipp der App: „Wie viele Elektronen gehören zu der Ladung? Die Ladung eines Elektrons steht im Abschnitt „Erklärung“.“
+- Tipp der App: „Wie viele Elektronen gehören zu der Ladung? Die Ladung eines Elektrons steht im Abschnitt „Zwei Arten von Ladung“.“
 - Lösungsweg:
   - $N = Q / e = {q} \cdot 10^{-9}\,\text{C} : (1{,}6 \cdot 10^{-19}\,\text{C})$, das sind {answer} Milliarden Elektronen.
 - Typische Fehler und was die App sagt:
@@ -230,13 +238,26 @@ Nr. | q | Lösung | F1 | F2
 12 | 6,4 | 40 Milliarden | 4 | 102,4
 ```
 
+### Aufgabe drei-kugeln-kraefte
+
+- Aufgabe: Sieh dir die drei Kugeln im Bild darüber an. Welche Aussage über die Kräfte zwischen ihnen stimmt?
+- Antwortformat: eine Antwort wählen
+- Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
+  - ✗ A und B stoßen sich ab, C zieht beide an. – Zähle bei A und B die „+“ und „−“. Haben die beiden dasselbe Vorzeichen?
+  - ✗ B und C stoßen sich ab, A zieht beide an. – Zähle bei B und C die „+“ und „−“. Haben die beiden dasselbe Vorzeichen?
+  - ✓ A und C stoßen sich ab, B zieht beide an. – A hat −2 e, C hat −3 e: gleichnamig. B hat +2 e: ungleichnamig zu beiden.
+  - ✗ Alle drei ziehen sich an, jede hat „+“ und „−“. – Es zählt die Ladung des ganzen Körpers, nicht, dass er beide Zeichen trägt.
+- Lösung: A und C stoßen sich ab, B zieht beide an.
+- Erklärung: Für jede Kugel zählt $q = N_{+} - N_{-}$. Gleiches Vorzeichen stößt ab, verschiedenes zieht an.
+- Link: [../?via=tutor#drei-kugeln-kraefte](../?via=tutor#drei-kugeln-kraefte)
+
 ### Aufgabe bens-fehler
 
 - Aufgabe: Ballon (−3 e) und Pulli (+3 e) waren vor dem Reiben neutral. Ben sagt: „3 e und 3 e sind zusammen 6 e. Beim Reiben ist also neue Ladung entstanden.“ Wo liegt sein Fehler?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ Er hat vergessen, dass auch der Pulli Ladung verliert. – Er rechnet beide Körper. Sein Fehler liegt in der Rechnung.
-  - ✗ Er hätte Elektronen und „+“ getrennt zählen müssen. – Getrennt zählen ändert die Summe nicht. Entscheidend ist, dass die Vorzeichen mitrechnen.
+  - ✗ Die Elektronen auf dem Ballon sind beim Reiben neu entstanden. – Die Elektronen waren vorher im Pulli. Beim Reiben wechseln sie nur den Körper.
+  - ✗ Er hätte Elektronen und „+“ getrennt zählen müssen. – Getrennt zählen ändert an der Summe nichts. Ben hätte trotzdem 6 e heraus.
   - ✓ Er rechnet die Beträge zusammen und lässt die Vorzeichen weg. – Ladungen addiert man mit Vorzeichen. −3 e und +3 e geben zusammen 0 e, genau wie vorher.
   - ✗ Es ist doch neue Ladung entstanden, nur weniger als er sagt. – Beim Reiben entsteht keine Ladung. Die Gesamtladung bleibt 0 e.
 - Lösung: Er rechnet die Beträge zusammen und lässt die Vorzeichen weg.
