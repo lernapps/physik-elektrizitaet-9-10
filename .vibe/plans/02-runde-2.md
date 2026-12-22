@@ -114,6 +114,7 @@ der ersten überarbeiteten Seite) und Fachprüfung. Aus: neue Bausteine, neue Se
 - Auftrag des Orchestrators (für den Owner): Runde 2 nach Issue #2 und den gemeinsamen Regeln: schwerere Übungen,
   Komponenten mit Geschichte einführen, gleich nutzen, nichts Ungenutztes, fremder Laientest und Fachprüfung.
   Autonom arbeiten, Checkpoints an den Orchestrator. (Orchestrator)
+- Veröffentlichen: „Den Merge gibt der Owner frei; ich lege ihm PR #4 vor. Nicht mergen; beende deine Arbeit.“ (Orchestrator) Der Checkpoint bleibt offen, bis der Owner entscheidet.
 - Musterseite (ladung/elektrische-ladung): „Ja, die übrigen Kapitel folgen diesem Muster.“ Kleinigkeit: e gleich beim ersten Auftreten in einem halben Satz erklären. Rest ion-*/kugeln-beruehren so begründet in Ordnung. (Orchestrator)
 
 ## Plan
@@ -216,12 +217,17 @@ der ersten überarbeiteten Seite) und Fachprüfung. Aus: neue Bausteine, neue Se
 
 ### Phases reached
 
-<!-- Last phase completed, checkpoints passed. E.g. "commit; confirmed, published". -->
+commit bis zum Checkpoint „Veröffentlichen“; Recherche, Plan und Musterseite bestätigt (Orchestrator); PR #4 offen, Checks grün, nicht gemergt.
 
 ### Creator turns after the plan
 
-<!-- Number of creator messages after the confirmation, topic of each. Target: at most 3. -->
+Keine Nachricht des Owners selbst; Orchestrator: 1 Antwort zur Musterseite, 1 zum Veröffentlichen, dazu Regel-Nachträge an alle Apps (Feedback ohne Gegenantwort, 4 gleich oft richtige Antworten, Zuordnung bei 360 px, Bildschirmleser, Sperren nur bei richtiger Antwort, Fortsetzen nach Nutzungslimit).
 
 ### Where I had to guess
 
-<!-- Each gap in plan, skills, content guide, messages or answers, and your choice. "None" if none. -->
+- Branch `runde-2` statt `increment/02-runde-2` (Auftrag).
+- Aufgabe „Kapitel ladung“ und die Selbsteinschätzung wurden versehentlich zu früh abgehakt; Ladung wurde trotzdem ganz bearbeitet, eine Selbsteinschätzung gibt es weiter nicht (Entscheidung Runde 1).
+- Bild der Lupe: Wanderung schneller, Pendeln langsamer als in Wirklichkeit, im Text genannt; Sicherung im Bild nach 2 s (Modell), echte Zeiten im Text.
+- Text für Bildschirmleser nennt Zeigerstände, die Sehende ablesen (Regel `accessible` vor „Werte nur in der Zeichnung“).
+- Hinweise von `lernapps check` (Textmenge auf drei Seiten, Seitenvielfalt) gelassen.
+- Kein abschließender Laientest über die ganze App (Orchestrator: nicht nötig); acht fremde Sub-Agenten prüften je Kapitel.
