@@ -125,3 +125,16 @@ test("Lupe: gleiche Stromstärke heißt gleich viele Elektronen am Zählstrich, 
   // die Zahl am Strich folgt der Stromstärke, nicht der Dicke: Zeilen mal Tempo ist gleich
   expect(Math.abs(gesamt(dick) - gesamt(duenn))).toBeLessThanOrEqual(8);
 });
+
+test("zahlLesen: Einheit, Vorzeichen und Komma", async () => {
+  const { zahlLesen } = await import("./Strom.ts");
+  expect(zahlLesen("6e")).toBe(6);
+  expect(zahlLesen("+6 e")).toBe(6);
+  expect(zahlLesen("−2 e")).toBe(-2);
+  expect(zahlLesen("7,84 €")).toBe(7.84);
+  expect(zahlLesen("125 Ω")).toBe(125);
+  expect(zahlLesen("13.3")).toBe(13.3);
+  expect(zahlLesen("")).toBeUndefined();
+  expect(zahlLesen("abc")).toBeUndefined();
+  expect(zahlLesen("2-3")).toBeUndefined();
+});

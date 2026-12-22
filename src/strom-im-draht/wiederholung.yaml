@@ -5,7 +5,7 @@ recap: [physik/stromstaerke, physik/spannung, physik/gleich-wechselstrom]
 blocks:
   - type: text
     text: |
-      Diese drei Dinge kennst du aus den Klassen 5 bis 8 (die App „Elektrizität“, Teil A: [lernapps.net/elektrizitaet](http://lernapps.net/elektrizitaet/)). Prüfe kurz, ob sie noch sitzen:
+      Diese drei Dinge kennst du aus den Klassen 5 bis 8 (die App „Elektrizität“, Teil A: [lernapps.net/elektrizitaet](https://lernapps.net/elektrizitaet/)). Prüfe kurz, ob sie noch sitzen:
 
       - **Stromstärke:** Ich kann die Stromstärke als Maß dafür erklären, wie viel Strom fließt, und sie in Ampere angeben.
       - **Spannung:** Ich kann die Spannung als Antrieb des Stroms erklären und sie in Volt angeben.
@@ -15,7 +15,7 @@ blocks:
     options:
       - text: Gleichstrom ist stärker als Wechselstrom.
         correct: false
-        info: Die Stärke hat damit nichts zu tun. Der Unterschied liegt in der Richtung.
+        info: Es geht nicht um die Stärke. Lies in der App Elektrizität nach, was die beiden Stromarten unterscheidet.
       - text: Wechselstrom gibt es nur in Kraftwerken, Gleichstrom nur in Batterien.
         correct: false
         info: Wechselstrom kommt aus jeder Steckdose, nicht nur im Kraftwerk.

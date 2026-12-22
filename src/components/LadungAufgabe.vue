@@ -4,8 +4,8 @@
 // Nach „Prüfen“ zeigt die Influenz-Aufgabe, wohin die Elektronen im Schnipsel wandern.
 import { computed, ref } from "vue";
 import Ladungsbuehne from "./Ladungsbuehne.vue";
-import { generate } from "./LadungAufgabe.ts";
-import { influenz } from "./Strom.ts";
+import { check, angaben, generate } from "./LadungAufgabe.ts";
+import { influenz, zahlLesen } from "./Strom.ts";
 
 const props = defineProps<{
   /** Welche Aufgabe: Kugeln berühren, Pulli und Ballons, Schnipsel und Ballon. */
@@ -22,12 +22,19 @@ const emit = defineEmits<{ answer: [number | undefined] }>();
 const task = computed(() => generate(props.seed, props));
 const text = ref("");
 const gewaehlt = ref<number | undefined>(undefined);
+const aktuell = ref<number | undefined>(undefined);
+// erst nach einer richtigen Antwort zeigt das Bild den Zustand danach: nach einer falschen verriete es die Lösung
+const geloest = computed(() => props.checked && check(task.value, aktuell.value));
 
 // nach „Prüfen“ steht die Lösung im Bild: bei der Influenz sind die Elektronen im Schnipsel verschoben
 const koerper = computed(() =>
   task.value.koerper.map((k) => {
-    if (k.form !== "schnipsel" || !props.checked) return k;
+    if (!geloest.value) return k;
     const q = Number(task.value.daten["q"]);
+    // berührt: zwei Elektronen sind vom Ballon auf den Schnipsel übergegangen
+    if (task.value.daten["fall"] === "negativ-beruehrt")
+      return k.form === "schnipsel" ? { ...k, minus: k.minus + 2 } : { ...k, minus: k.minus - 2 };
+    if (k.form !== "schnipsel") return k;
     // der Schnipsel steht rechts vom Ballon: „nah“ heißt zum Ballon hin
     return { ...k, versch: influenz(q) };
   }),
@@ -35,11 +42,12 @@ const koerper = computed(() =>
 
 function eingabe(e: Event): void {
   text.value = (e.target as HTMLInputElement).value;
-  const n = Number(text.value.trim().replace(",", ".").replace("−", "-"));
-  emit("answer", text.value.trim() === "" || Number.isNaN(n) ? undefined : n);
+  aktuell.value = zahlLesen(text.value);
+  emit("answer", aktuell.value);
 }
 function waehlen(i: number): void {
   gewaehlt.value = i;
+  aktuell.value = i;
   emit("answer", i);
 }
 </script>
@@ -47,12 +55,13 @@ function waehlen(i: number): void {
 <template>
   <div class="ladung-aufgabe">
     <p>{{ frage }}</p>
+    <p class="nur-vorlesen">{{ angaben(task) }}</p>
     <Ladungsbuehne
       :name="`Körper aus Zeichen: ein „+“ ist ein Atomrumpf, ein „−“ ein Elektron. ${task.koerper.map((k) => k.name).join(', ')}.`"
       :koerper="koerper"
       ohne-knopf
     />
-    <p class="legende">Ein „+“ ist ein Atomrumpf (bleibt am Platz), ein „−“ ein Elektron (kann wandern).</p>
+    <p class="legende">Ein „+“ ist ein Atomrumpf (bleibt am Platz), ein „−“ ein Elektron (beweglich).</p>
     <fieldset v-if="task.optionen.length > 0" class="wahl">
       <legend>Wähle die Aussage, die stimmt.</legend>
       <label v-for="(o, i) in task.optionen" :key="i">
@@ -68,6 +77,14 @@ function waehlen(i: number): void {
 </template>
 
 <style scoped>
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 .ladung-aufgabe {
   display: grid;
   gap: 0.75rem;

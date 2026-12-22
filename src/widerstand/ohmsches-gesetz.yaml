@@ -23,9 +23,10 @@ blocks:
           name: Eine Messreihe mit Voltmeter, Amperemeter und U-I-Diagramm. Du wählst einen Draht oder eine Glühlampe.
           quelle: draht
           material: konstantan
-          laenge: 2
-          dicke: 0.2
+          laenge: 4
+          dicke: 0.1
           stellbar: [quelle]
+          stromSkala: 1
         nojs: |
           Eine Messreihe mit Voltmeter und Amperemeter (Zeiger und Skala) und einem U-I-Diagramm. Bei einem Draht liegen die
           Punkte auf einer Geraden durch den Ursprung: Doppelte Spannung, doppelte Stromstärke. Bei einer Glühlampe liegen
@@ -38,24 +39,25 @@ blocks:
         text: |
           Die Linie durch die Messpunkte heißt **Kennlinie**. Bei einem Metalldraht ist sie eine **Gerade durch den Ursprung**: Die
           Stromstärke ist proportional zur Spannung: doppelte Spannung, doppelte Stromstärke. Der Quotient aus Spannung und Stromstärke ist immer gleich, es
-          ist der Widerstand. Das ist das **ohmsche Gesetz**, es gilt für einen Metalldraht bei gleicher Temperatur. Kleine Stromstärken gibt man in Milliampere (mA) an: 1000 mA sind 1 A.
+          ist der Widerstand. Das ist das **ohmsche Gesetz**. Kleine Stromstärken gibt man in Milliampere (mA) an: 1000 mA sind 1 A.
       - type: formula
         formula: 'R = \frac{U}{I} = \text{konstant}'
       - type: text
         text: |
           Im Elektronenbild: Mit der doppelten Spannung wandern die Elektronen doppelt so schnell. Es kommen doppelt so viele
-          pro Sekunde vorbei, die Stromstärke verdoppelt sich. Der Draht stellt sich dabei nicht anders ein.
+          pro Sekunde vorbei, die Stromstärke verdoppelt sich. Der Widerstand des Drahtes bleibt dabei gleich.
 
           **Grenze des Gesetzes:** Es gilt für Metalldrähte bei **gleicher Temperatur**. Eine Glühlampe wird mit der Spannung heißer.
           Die Atomrümpfe schwingen stärker und lenken die Elektronen öfter ab. Der Widerstand wächst, die Kennlinie ist **gekrümmt**.
-          Das ohmsche Gesetz $R = U / I$ als Rechnung bleibt richtig, aber $R$ ist dann nicht mehr konstant.
+          $R = U : I$ gilt als Festlegung des Widerstands für jedes Bauteil. Das ohmsche Gesetz sagt mehr: dass $R$ dabei gleich bleibt. Bei der Lampe ist $R$ nicht konstant, sie folgt dem ohmschen Gesetz nicht.
       - type: note
         title: Merke
         blocks:
           - type: text
             text: |
               Ein Bauteil heißt **ohmsch**, wenn seine Kennlinie eine Gerade durch den Ursprung ist. Ein steilerer Verlauf heißt
-              kleinerer Widerstand: bei gleicher Spannung fließt mehr Strom.
+              kleinerer Widerstand: bei gleicher Spannung fließt mehr Strom. Vergleichen kannst du das nur im selben Diagramm
+              mit derselben Achse.
   - type: section
     id: uebung
     title: Übung
@@ -65,7 +67,7 @@ blocks:
         component: MessreiheAufgabe
         props:
           art: kennlinie
-          frage: Drei Bauteile wurden gemessen, zwei Drähte und eine Glühlampe. Welche Messreihe gehört zur Glühlampe?
+          frage: Drei Bauteile wurden gemessen. Höchstens eines davon ist eine Glühlampe, die anderen sind Drähte. Welche Messreihe gehört zur Glühlampe?
         examples:
           accepted:
             - { answer: 1, seed: 1 }
@@ -76,7 +78,7 @@ blocks:
         component: MessreiheAufgabe
         props:
           art: widerstand
-          frage: Lies im Diagramm einen Messpunkt ab und berechne daraus den Widerstand des Drahtes.
+          frage: Lies im Diagramm einen Messpunkt ab, der genau auf einem Teilstrich liegt, und berechne daraus den Widerstand des Drahtes.
         examples:
           accepted:
             - { answer: 125, seed: 1 }
@@ -95,20 +97,33 @@ blocks:
             message: Das ist der Widerstand bei 12 V allein. Gefragt ist der Unterschied zu dem bei 4 V.
         explanation: "Bei 4 V: R = 4 V : 0,25 A = 16 Ω. Bei 12 V: R = 12 V : 0,5 A = 24 Ω. Der Widerstand wächst, weil der Glühfaden heißer wird."
         hint: "Rechne R = U : I für beide Messpunkte getrennt."
-      - type: single-choice
+      - type: generated
         id: ohm-immer
-        text: Ein Schüler sagt, das ohmsche Gesetz gelte für jedes Bauteil. Was erwiderst du?
+        given:
+          e: { pick: 1, from: { data: messpunkte } }
+        task:
+          text: "Ein Bauteil wird gemessen: Bei {{e.u1}} V fließen {{e.i1}} mA, bei {{e.u3}} V fließen {{e.i3}} mA. Um wie viel Ω ist sein Widerstand bei {{e.u3}} V größer als bei {{e.u1}} V? Gilt das ohmsche Gesetz, ist die Antwort 0; ist er kleiner, gib die Zahl mit Minus an."
+        answer: { value: "e.d", compare: { number: { format: integer, unit: "Ω" } } }
+        mistakes:
+          - value: "e.u3 * 1000 / e.i3"
+            message: Das ist der Widerstand bei der zweiten Spannung allein. Gefragt ist der Unterschied zum ersten Messpunkt.
+        hint: "Rechne $R = U : I$ für jeden Messpunkt einzeln, mit der Stromstärke in Ampere."
+        steps:
+          - "$R_1 = {{e.u1}}\\,\\text{V} : ({{e.i1}} : 1000)\\,\\text{A}$ und $R_2 = {{e.u3}}\\,\\text{V} : ({{e.i3}} : 1000)\\,\\text{A}$. Der Unterschied $R_2 - R_1$ ist {{answer}} Ω."
+      - type: single-choice
+        id: lampe-einschalten
+        text: Eine Glühlampe hängt an 12 V. Wann fließt durch ihren Glühfaden die größte Stromstärke?
         options:
-          - text: Es gilt immer, aber erst bei sehr hoher Spannung am Bauteil selbst.
+          - text: Wenn sie hell leuchtet, denn der heiße Faden leitet besser.
             correct: false
-            info: Die Höhe der Spannung entscheidet nicht. Es kommt auf die Temperatur und das Bauteil an.
-          - text: Es gilt nur für Kupfer, nicht aber für Eisen oder andere Metalle.
+            info: Lies nach, wie sich der Widerstand eines Metallfadens mit der Temperatur ändert.
+          - text: Immer gleich viel, denn die Spannung bleibt ja bei 12 V.
             correct: false
-            info: Es gilt für alle Metalldrähte bei gleicher Temperatur, nicht nur für Kupfer.
-          - text: Bei der Glühlampe nicht, denn ihr Widerstand ändert sich mit der Wärme.
+            info: Bei gleicher Spannung hängt die Stromstärke vom Widerstand ab, und der ändert sich mit der Temperatur.
+          - text: Erst nach einer Minute, wenn die Lampe ganz warm ist.
+            correct: false
+            info: Überlege, wie sich der Widerstand des Fadens beim Warmwerden ändert, und was das bei gleicher Spannung für die Stromstärke heißt.
+          - text: Beim Einschalten, denn der kalte Faden hat weniger Widerstand.
             correct: true
-            info: "Die Kennlinie der Lampe ist gekrümmt. Das Verhältnis U : I ist nicht überall gleich."
-          - text: Es gilt nur für Gleichstrom aus einer Batterie, nicht für Steckdosen.
-            correct: false
-            info: Für Metalldrähte gilt es auch bei Wechselspannung, solange die Temperatur gleich bleibt.
-        explanation: Das ohmsche Gesetz gilt für Metalldrähte bei gleicher Temperatur, nicht für jedes Bauteil.
+            info: "Kalt ist der Widerstand des Fadens klein. Mit I = U : R fließt dann kurz ein großer Strom, bis der Faden heiß ist."
+        explanation: Der Widerstand eines Metallfadens wächst mit der Temperatur. Darum ist die Kennlinie der Lampe gekrümmt, und beim Einschalten fließt kurz der größte Strom.

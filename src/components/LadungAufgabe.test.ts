@@ -34,20 +34,29 @@ test("reiben: der Pulli trägt die Summe der Elektronen, die die Ballons zu viel
   }
 });
 
-test("influenz: negativer Ballon: Elektronen auf die abgewandte Seite; positiver: auf die zugewandte; die Optionen sind gemischt", () => {
+test("influenz: vier Lagen mit je einer anderen richtigen Antwort, gleich oft; die Optionen sind gemischt", () => {
   const plaetze = new Set<number>();
+  const zaehl = new Map<string, number>();
+  const erwartet: Record<string, string> = {
+    "negativ-nah": "vom Ballon weg",
+    "positiv-nah": "zum Ballon hin",
+    "neutral-nah": "gleichmäßig",
+    "negativ-beruehrt": "kommen noch hinzu",
+  };
   for (let seed = 1; seed <= 67; seed++) {
     const t = generate(seed, props("influenz"));
     plaetze.add(t.richtig);
     expect(t.optionen).toHaveLength(4);
     const richtigText = t.optionen[t.richtig] as string;
-    expect(richtigText).toContain(Number(t.daten["q"]) < 0 ? "abgewandt" : "zugewandt");
-    // alle Optionen ähnlich lang: die richtige ist nie die längste um mehr als 8 Zeichen
+    zaehl.set(richtigText, (zaehl.get(richtigText) ?? 0) + 1);
+    expect(richtigText).toContain(erwartet[String(t.daten["fall"])]);
     const laengen = t.optionen.map((o) => o.length);
     expect(richtigText.length - Math.max(...laengen.filter((_, i) => i !== t.richtig))).toBeLessThanOrEqual(8);
     expect(naiv(t)).toBe(Number(t.daten["gleich"]));
   }
   expect(plaetze.size).toBe(4);
+  expect(zaehl.size).toBe(4);
+  for (const n of zaehl.values()) expect(n / 67).toBeLessThanOrEqual(0.3);
 });
 
 test("die Zeichnung zeigt die Zahlen, der Text der Frage nicht; angaben steht für den Tutor", () => {

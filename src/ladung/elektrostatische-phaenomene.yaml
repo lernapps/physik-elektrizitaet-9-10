@@ -12,7 +12,7 @@ blocks:
           Ein geriebener Ballon hebt kleine Papierschnipsel hoch. Die Schnipsel sind neutral, und trotzdem zieht der Ballon sie
           an. Nach dieser Seite erklärst du das und auch den Funken an der Türklinke und den Blitz.
 
-          Ein „+“ ist ein Atomrumpf (fest), ein „−“ ein Elektron (beweglich). Das erste Bild zeigt den Ballon weit weg, das
+          Auf der Ladungsbühne ist ein „+“ ein Atomrumpf (fest), ein „−“ ein Elektron (beweglich). Das erste Bild zeigt den Ballon weit weg, das
           zweite nah am Schnipsel. Vergleiche, wo die „−“ im Schnipsel sitzen.
       - type: vue-component
         id: schnipsel-fern
@@ -47,16 +47,22 @@ blocks:
     blocks:
       - type: text
         text: |
-          **Influenz:** In einem neutralen Körper können sich Elektronen ein Stück bewegen. Ein negativer Ballon stößt sie ab:
-          Sie sammeln sich auf der Seite, die vom Ballon wegzeigt. Auf der Seite zum Ballon bleiben die „+“ allein. Die „+“ sind
-          nah, die „−“ weit weg. Die Anziehung der nahen Ladung ist stärker als die Abstoßung der fernen. Der Schnipsel wird
-          angezogen, obwohl er als Ganzes neutral ist. Ein positiver Körper zieht die Elektronen dagegen heran. Im Papier bleiben die Elektronen bei ihren Atomen und verschieben sich nur ein winziges Stück, in Metall wandern sie weit. Das Bild zeichnet es vereinfacht.
+          **Influenz und Polarisation:** In einem neutralen Körper können sich Elektronen ein Stück bewegen. Ein negativer
+          Ballon stößt sie ab: Sie sammeln sich auf der Seite, die vom Ballon wegzeigt. Auf der Seite zum Ballon bleiben die
+          „+“ allein. Die „+“ sind nah, die „−“ weit weg. Die Anziehung der nahen Ladung ist stärker als die Abstoßung der
+          fernen. Der Schnipsel wird angezogen, obwohl er als Ganzes neutral ist. Ein positiver Körper zieht die Elektronen
+          dagegen heran, und ein ungeladener Körper verschiebt nichts. In Metall wandern die Elektronen weit, das heißt
+          **Influenz**. Im Papier bleiben sie bei ihren Atomen und verschieben sich nur ein winziges Stück, das heißt
+          **Polarisation**. Das Bild zeichnet beides gleich, vereinfacht.
 
-          **Ladungsausgleich:** Berühren sich zwei Metallkugeln gleicher Größe, fließen Elektronen, bis beide gleich geladen
-          sind. Die Gesamtladung bleibt, sie teilt sich auf.
+          **Ladungsausgleich:** Berührt ein geladener Körper einen anderen, gehen Elektronen über. Berühren sich zwei
+          Metallkugeln gleicher Größe, fließen Elektronen, bis beide gleich geladen sind. Die Gesamtladung bleibt, sie teilt
+          sich auf.
 
-          **Funke und Blitz:** Hat sich viel Ladung getrennt, springen Elektronen durch die Luft zum Gegenpol. Das ist ein
+          **Funke und Blitz:** Hat sich viel Ladung getrennt, springen Elektronen durch die Luft zum anders geladenen Körper. Das ist ein
           Ladungsausgleich über eine Strecke: bei der Türklinke ein kleiner Funke, im Gewitter ein Blitz zwischen Wolke und Erde.
+          Nähert sich deine geladene Hand der Klinke aus Metall, verschiebt die Influenz dort zuerst die Elektronen. Auf der
+          kurzen Strecke ist der Unterschied dann so groß, dass der Funke überspringt.
       - type: note
         title: Merke
         blocks:
@@ -73,7 +79,7 @@ blocks:
         component: LadungAufgabe
         props:
           art: influenz
-          frage: Der Ballon wird dem neutralen Papierschnipsel genähert, ohne ihn zu berühren. Wohin verschieben sich die Elektronen im Schnipsel?
+          frage: "Ein Ballon kommt an einen neutralen Papierschnipsel. Zähle seine Ladung im Bild. Unter dem Ballon steht, ob er nur nah ist oder den Schnipsel berührt. Was geschieht mit den Elektronen im Schnipsel?"
         examples:
           accepted:
             - { answer: 3, seed: 1 }
@@ -100,7 +106,7 @@ blocks:
         options:
           - text: Er hat bei der Berührung Ladung verloren und ist nicht mehr neutral.
             correct: false
-            info: Der Schnipsel war neutral. Er hat Elektronen bekommen, nicht verloren.
+            info: Hätte der Schnipsel Elektronen verloren, wäre er positiv und würde vom negativen Ballon weiter angezogen.
           - text: Der Ballon hat nach einiger Zeit wieder alle Elektronen zurückgezogen.
             correct: false
             info: Elektronen werden nicht zurückgezogen. Sie wandern bei der Berührung auf den Schnipsel.
@@ -113,30 +119,31 @@ blocks:
         explanation: Bei der Berührung gleicht sich Ladung aus. Der Schnipsel wird negativ wie der Ballon, und gleichnamige Ladungen stoßen sich ab.
       - type: ordering
         id: blitz-ablauf
-        text: Bringe die Schritte bei einem Blitz in die richtige Reihenfolge.
+        text: Du gehst über einen Teppich und fasst an die Türklinke aus Metall. Es funkt. Bringe die Schritte in die richtige Reihenfolge.
         items:
-          - In der Gewitterwolke trennen sich Ladungen.
-          - Zwischen Wolke und Erde wächst der Unterschied der Ladung.
-          - Die Luft hält die Ladungen nicht mehr getrennt, Elektronen springen.
-          - Die Ladungen gleichen sich aus, es blitzt.
-        explanation: Zuerst trennen sich Ladungen, dann baut sich ein Unterschied auf. Der Blitz gleicht ihn aus.
+          - Beim Gehen wandern Elektronen vom Teppich auf deine Schuhe und deinen Körper.
+          - Dein Körper trägt jetzt mehr „−“ als „+“, er ist negativ geladen.
+          - "Die Hand kommt nah an die Klinke: Dort werden Elektronen weggedrängt, die nahe Seite wird positiv."
+          - Elektronen springen durch die Luft von der Hand zur Klinke, du siehst einen Funken.
+          - Hand und Klinke haben ihre Ladung ausgeglichen, ein zweiter Griff funkt nicht.
+        explanation: "Zuerst trennt das Reiben Ladung. Die Nähe der Hand verschiebt Elektronen in der Klinke (Influenz). Erst dann ist der Unterschied auf der kurzen Strecke groß genug, Elektronen springen, und die Ladung gleicht sich aus."
       - type: single-choice
         id: blitz
-        text: Was geschieht bei einem Blitz?
+        text: Ein Blitz schlägt eher in einen hohen Kirchturm aus Metall ein als in die flache Wiese daneben. Was erklärt das am besten?
         options:
-          - text: Elektronen springen durch die Luft und gleichen die Ladungen aus.
+          - text: Im Metall des Turms sammelt die Influenz Ladung an der Spitze, nah an der Wolke.
             correct: true
-            info: Zwischen Wolke und Erde hat sich ein Unterschied der Ladung aufgebaut. Der Blitz gleicht ihn aus.
-          - text: Die Wolke erzeugt beim Blitz neue Ladung aus der Luft ringsum.
+            info: "Die geladene Wolke verschiebt Elektronen im Metall. An der Spitze sammelt sich die Gegenladung, und der Weg durch die Luft ist dort am kürzesten."
+          - text: Der Turm ist schon vor dem Gewitter geladen, die Wiese daneben dagegen nicht.
             correct: false
-            info: Es entsteht keine neue Ladung. Vorhandene Ladungen wandern.
-          - text: Positive Ladungen fallen aus der Wolke zur Erde und gleichen aus.
+            info: Ohne Wolke ist der Turm neutral wie die Wiese. Seine Ladung verschiebt sich erst, wenn die geladene Wolke darüber steht.
+          - text: Metall erzeugt bei Gewitter selbst neue Ladung, die dann zur Wolke hochspringt.
             correct: false
-            info: Im Metall wandern nur Elektronen, und auch im Blitz sind es vor allem Elektronen. Es fällt nichts Positives herunter.
-          - text: Die Wolke wird durch den Blitz erst richtig elektrisch aufgeladen.
+            info: Ladung entsteht nicht neu, auch nicht im Metall. Sie wird nur verschoben oder übertragen.
+          - text: Die Wiese ist feucht und leitet daher gar nicht, nur das Metall des Turms leitet.
             correct: false
-            info: Aufgeladen wurde sie vorher durch die Bewegung in der Wolke. Der Blitz entlädt sie.
-        explanation: Ein Blitz ist ein Ladungsausgleich über eine große Strecke, wie der Funke an der Türklinke im Kleinen.
+            info: Feuchte Erde leitet durchaus. Entscheidend ist, wo der Abstand zur Wolke am kleinsten ist und sich Ladung sammelt.
+        explanation: Die Wolke verschiebt Ladung im Turm (Influenz). An der Spitze ist der Unterschied zur Wolke groß und der Weg kurz, dort springt der Funke zuerst.
   - type: section
     id: rueckblick
     title: Rückblick auf das Kapitel Ladung

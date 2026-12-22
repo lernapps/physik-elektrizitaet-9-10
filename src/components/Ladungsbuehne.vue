@@ -113,6 +113,8 @@ interface Marke {
   zeichen: "+" | "−";
   /** Index, wenn es ein wanderndes Elektron ist. */
   wanderer?: number;
+  /** Ein Elektron in der Hülle eines Atoms: mit Kreis, damit es sich vom Ring abhebt. */
+  kreis?: boolean;
 }
 
 /** Position der Zelle `i` eines Körpers (Mitte). */
@@ -138,11 +140,15 @@ const marken = computed<Marke[]>(() => {
     const r = rahmen.value[idx]!;
     if (t.form === "schnipsel") {
       if (t.versch === "gleich") {
-        const k = Math.max(t.plus, t.minus);
-        for (let i = 0; i < t.plus; i++)
-          ergebnis.push({ x: r.x + (r.w * (i + 1)) / (k + 1), y: r.y + 16, zeichen: "+" });
-        for (let i = 0; i < t.minus; i++)
-          ergebnis.push({ x: r.x + (r.w * (i + 1)) / (k + 1), y: r.y + 34, zeichen: "−" });
+        // gleichmäßig verteilt: „+“ und „−“ abwechselnd in einer Zeile
+        const reihe: ("+" | "−")[] = [];
+        for (let i = 0; i < Math.max(t.plus, t.minus); i++) {
+          if (i < t.plus) reihe.push("+");
+          if (i < t.minus) reihe.push("−");
+        }
+        reihe.forEach((zeichen, i) =>
+          ergebnis.push({ x: r.x + (r.w * (i + 1)) / (reihe.length + 1), y: r.y + 26, zeichen }),
+        );
       } else {
         // der Nachbar steht rechts, wenn dies der erste Körper ist, sonst links; „nah“: die „−“ liegen auf der Seite des Nachbarn
         const nachbarLinks = idx > 0;
@@ -163,6 +169,7 @@ const marken = computed<Marke[]>(() => {
           x: r.x + r.w / 2 + radius * Math.cos(w),
           y: r.y + r.h / 2 + radius * Math.sin(w) + 5,
           zeichen: "−",
+          kreis: true,
         });
       }
       return;
@@ -265,6 +272,14 @@ const knopfZeigen = computed(() => !props.ohneKnopf && props.uebertrag !== undef
           {{ ladungsText(zustand[i]!) }}
         </text>
       </g>
+      <circle
+        v-for="(m, i) in marken.filter((x) => x.kreis)"
+        :key="`k${i}`"
+        class="huelle-elektron"
+        :cx="m.x"
+        :cy="m.y - 5"
+        r="8"
+      />
       <text
         v-for="(m, i) in marken"
         :key="i"
@@ -280,7 +295,7 @@ const knopfZeigen = computed(() => !props.ohneKnopf && props.uebertrag !== undef
     </svg>
     <div v-if="knopfZeigen" class="knoepfe">
       <button type="button" @click="los">
-        {{ laeuft ? "Läuft …" : fertigLauf && ms > 0 ? "Noch einmal reiben" : "Reiben" }}
+        {{ laeuft ? "Läuft …" : fertigLauf && ms > 0 ? "Noch einmal ansehen" : "Reiben" }}
       </button>
       <button v-if="ms > 0" type="button" @click="zurueck">Zurück zum Anfang</button>
     </div>
@@ -321,8 +336,14 @@ svg {
   font-weight: 700;
   fill: currentColor;
 }
+.huelle-elektron {
+  fill: var(--page-background);
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
 .marke.wandert {
   fill: var(--page-accent);
+  text-decoration: underline;
 }
 .name {
   font-size: 12.5px;

@@ -11,7 +11,7 @@ const seeds = Array.from({ length: 67 }, (_, i) => i + 1);
 pruefeAufgabe<Task, Props, Answer>("LupeAufgabe", modul, ARTEN, props);
 
 test("die vier Optionen stehen in wechselnder Reihenfolge, die richtige an jedem Platz, alle ähnlich lang", () => {
-  for (const art of ARTEN) {
+  for (const art of ARTEN.filter((a) => a !== "dicke")) {
     const plaetze = new Set<number>();
     for (const seed of seeds) {
       const t = generate(seed, props(art));
@@ -26,15 +26,20 @@ test("die vier Optionen stehen in wechselnder Reihenfolge, die richtige an jedem
   }
 });
 
-test("dicke: ein Draht ist dünner als der andere, beide Reihenfolgen kommen vor", () => {
+test("dicke: Antwort ist A2 : A1, beide Reihenfolgen kommen vor, keine Antwort trifft öfter als 30 %", () => {
   const obenDuenn = new Set<boolean>();
+  const haeufig = new Map<number, number>();
   for (const seed of seeds) {
     const t = generate(seed, props("dicke"));
     expect(t.dicke2).toBeDefined();
     expect(t.dicke).not.toBe(t.dicke2);
     obenDuenn.add(t.dicke < (t.dicke2 as number));
+    expect(t.richtig).toBeCloseTo((t.dicke2 as number) / t.dicke, 2);
+    expect(modul.check(t, 1)).toBe(false);
+    haeufig.set(t.richtig, (haeufig.get(t.richtig) ?? 0) + 1);
   }
   expect(obenDuenn.size).toBe(2);
+  expect(Math.max(...haeufig.values()) / seeds.length).toBeLessThanOrEqual(0.3);
 });
 
 test("die Lage steht nicht im Text der Frage; Pluspol links und rechts kommen vor; die Rückmeldung nennt den Fehler", () => {
@@ -43,4 +48,17 @@ test("die Lage steht nicht im Text der Frage; Pluspol links und rechts kommen vo
   const t = generate(1, props("technische-richtung"));
   expect(reason(t, naiv(t))).toContain("Elektronen");
   expect(about.mistakes).toHaveLength(6);
+});
+
+test("Richtungen: vier Lagen, jede richtige Aussage höchstens 30 % der Aufgaben", () => {
+  for (const art of ["elektronen-richtung", "technische-richtung"] as Art[]) {
+    const haeufig = new Map<string, number>();
+    for (const seed of seeds) {
+      const t = generate(seed, props(art));
+      const text = t.optionen[t.richtig] as string;
+      haeufig.set(text, (haeufig.get(text) ?? 0) + 1);
+    }
+    expect(haeufig.size).toBe(4);
+    expect(Math.max(...haeufig.values()) / seeds.length).toBeLessThanOrEqual(0.3);
+  }
 });

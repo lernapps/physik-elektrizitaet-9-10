@@ -250,3 +250,18 @@ export function hausSchritt(z: HausZustand, strom: number, dt: number): HausZust
 export const energieKwh = (watt: number, stunden: number): number => (watt / 1000) * stunden;
 /** Die Kosten in € bei einem Preis in € je kWh. */
 export const kosten = (kwh: number, preis: number): number => kwh * preis;
+
+/**
+ * Liest eine eingetippte Zahl: Komma oder Punkt, „+“ oder „−“ davor, eine Einheit dahinter („6 e“, „+6e“, „7,84 €“,
+ * „125 Ω“). Gibt `undefined` zurück, wenn keine Zahl dasteht.
+ */
+export function zahlLesen(eingabe: string): number | undefined {
+  const t = eingabe
+    .trim()
+    .replace(/[−–]/g, "-")
+    .replace(/\s*(e|C|A|mA|V|W|kW|kWh|Wh|Ω|Ohm|€|Euro|h|mal)\s*$/i, "")
+    .replace(/\s+/g, "")
+    .replace(",", ".");
+  if (t === "" || !/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(t)) return undefined;
+  return Number(t);
+}

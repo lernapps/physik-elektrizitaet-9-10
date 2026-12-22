@@ -12,14 +12,15 @@ blocks:
           Du steckst Wasserkocher, Toaster und Staubsauger in dieselbe Steckdosenleiste, und plötzlich ist es dunkel. Nach
           dieser Seite erklärst du, warum, und sagst vorher, wann eine Sicherung auslöst.
 
-          Schalte im Bild die Geräte nacheinander ein. Beobachte das Amperemeter, die Hitze der Leitung und die Sicherung. Finde
-          eine Auswahl von Geräten, die die Sicherung auslösen lässt, und eine, die sie knapp nicht auslöst. Der Knopf unten
-          schaltet die Sicherung wieder ein und alle Geräte aus.
+          Schalte im Bild die Geräte nacheinander ein. Beobachte das Amperemeter, den Balken „Überhitzung“ der Leitung und die Sicherung. Der Balken füllt sich erst bei mehr als 16 A: Warm wird die Leitung immer ein wenig, zu heiß erst über 16 A. Finde
+          eine Auswahl von Geräten, die die Sicherung auslösen lässt, und eine, die sie knapp nicht auslöst. Drücke danach
+          einmal **Kurzschluss** und vergleiche: Wie schnell löst die Sicherung jetzt aus, und füllt sich der Balken?
+          Der Knopf „Sicherung einschalten“ schaltet sie wieder ein und alle Geräte aus.
       - type: vue-component
         id: haus-sicherung
         component: Haus
         props:
-          name: Sechs Geräte an einer Leitung mit 16-A-Sicherung. Ein Amperemeter zeigt die Stromstärke, ein Balken die Hitze der Leitung.
+          name: Sechs Geräte an einer Leitung mit 16-A-Sicherung. Ein Amperemeter zeigt die Stromstärke, ein Balken die Überhitzung der Leitung.
           geraete:
             - { name: Fernseher, watt: 150, an: false, stunden: 0 }
             - { name: Toaster, watt: 800, an: false, stunden: 0 }
@@ -29,11 +30,12 @@ blocks:
             - { name: Leselampe, watt: 60, an: false, stunden: 0 }
           stellbar: true
           zeigen: [strom, sicherung]
+          kurzschluss: true
         nojs: |
           Sechs Geräte hängen parallel an einer Leitung mit einer 16-A-Sicherung an 230 V: Fernseher (150 W), Toaster (800 W),
           Staubsauger (1600 W), Wasserkocher (2000 W), Heizlüfter (2000 W) und Leselampe (60 W). Zusammen dürfen sie nicht mehr
           als 3680 W haben, also 16 A. Wasserkocher, Heizlüfter und Staubsauger gleichzeitig (5600 W, 24,3 A) bringen die
-          Sicherung nach zwei Sekunden zum Auslösen, und die Hitze der Leitung steigt bis zuletzt. Dann ist der Strom aus.
+          Sicherung nach zwei Sekunden zum Auslösen, und der Balken Überhitzung steigt bis zuletzt. Dann ist der Strom aus.
   - type: section
     id: erklaerung
     title: Die Leitung schützen
@@ -41,14 +43,20 @@ blocks:
       - type: text
         text: |
           Alle Geräte hängen **parallel** an derselben Leitung. Die Stromstärken addieren sich in der Leitung. Jede Leitung
-          hält nur eine bestimmte Stromstärke aus: Im Bild lenken die Atomrümpfe die Elektronen ab, und dabei erwärmt sich die Leitung (Wärmewirkung des Stroms). Bei zu viel Strom wird er so heiß, dass die Isolierung schmilzt und ein Brand entsteht.
+          hält nur eine bestimmte Stromstärke aus: In der Elektronen-Lupe lenken die Atomrümpfe die Elektronen ab, und dabei erwärmt sich die Leitung (Wärmewirkung des Stroms). Bei zu viel Strom wird sie so heiß, dass die Isolierung schmilzt und ein Brand entsteht.
 
           Die **Sicherung** trennt die Leitung, bevor das passiert. Eine Sicherung von 16 A löst aus, wenn länger mehr als 16 A
-          fließen. Bei 230 V entspricht das $16\,\text{A} \cdot 230\,\text{V} = 3680\,\text{W}$. Im Bild löst sie nach zwei Sekunden Überlast aus. In Wirklichkeit löst sie bei kleiner Überlast erst nach Sekunden bis Minuten aus, bei einem Kurzschluss sofort.
+          fließen. Bei 230 V entspricht das $16\,\text{A} \cdot 230\,\text{V} = 3680\,\text{W}$. Im Bild löst sie nach zwei Sekunden Überlast aus. In Wirklichkeit löst sie bei wenig Überlast (bis etwa 18 A) erst nach bis zu einer Stunde aus, bei viel Überlast nach Sekunden, bei einem Kurzschluss sofort.
       - type: text
         text: |
-          **Kurzschluss:** Verbindet man die beiden Drähte der Leitung ohne Gerät dazwischen, ist der Widerstand sehr klein. Nach
-          $I = U / R$ fließt ein sehr großer Strom. Die Sicherung löst dann sofort aus.
+          **Kurzschluss:** Verbindet man die beiden Drähte der Leitung ohne Gerät dazwischen, bleibt nur der Widerstand der Drähte selbst, oft weniger als 1 Ω. Nach
+          $I = U / R$ fließt ein sehr großer Strom. Die Sicherung löst dann sofort aus, noch bevor die Leitung warm wird.
+
+          **Zwei Arten von Sicherung:** In alten Häusern sitzt eine **Schmelzsicherung**. In ihr steckt ein dünner Draht, der
+          bei zu großem Strom durchschmilzt; danach muss man sie durch eine neue ersetzen. Heute sitzt im Sicherungskasten
+          meist ein **Leitungsschutzschalter**. Er schaltet bei Überlast nach einer Weile ab (ein Bimetall wird warm und biegt
+          sich) und bei einem Kurzschluss sofort (ein Elektromagnet zieht den Schalter auf). Man schaltet ihn mit dem Hebel
+          wieder ein.
       - type: note
         title: Merke
         blocks:
@@ -66,12 +74,12 @@ blocks:
         component: HausAufgabe
         props:
           art: ausloesen
-          frage: Alle Geräte der Liste laufen gleichzeitig an einer Steckdosenleiste. Die Leitung ist mit 16 A abgesichert. Löst die Sicherung aus?
+          frage: "Alle Geräte der Liste laufen gleichzeitig an einer Steckdosenleiste, die Leitung ist mit 16 A abgesichert. Um wie viel Ampere liegt die Stromstärke in der Leitung über 16 A? Bleibt sie darunter, gib die Zahl mit Minus an. Liegt sie darüber, ist die Leitung überlastet."
         examples:
           accepted:
-            - { answer: 0, seed: 1 }
+            - { answer: -2, seed: 1 }
           rejected:
-            - { answer: 1, seed: 1 }
+            - { answer: 2, seed: 1 }
       - type: single-choice
         id: kueche-leitung
         text: "In einer Küche laufen Toaster (800 W) und Mikrowelle (1200 W) an einer Leitung mit 16-A-Sicherung. Der Wasserkocher (2000 W) soll dazu. Was ist sinnvoll?"
@@ -87,7 +95,7 @@ blocks:
             info: Mehr Steckplätze ändern nichts an der Leitung. Sie bekommt dieselbe Stromstärke zu tragen.
           - text: Den Wasserkocher nur kurz einschalten, dann hält die Sicherung.
             correct: false
-            info: Auch kurze Überlast erwärmt die Leitung. Die Sicherung löst nach einer kurzen Zeit aus.
+            info: Auch Überlast, die nur eine Weile dauert, erwärmt die Leitung. Ob die Sicherung schnell oder langsam auslöst, hängt davon ab, wie groß die Überlast ist.
         explanation: Die Leistung aller Geräte an einer Leitung darf zusammen höchstens 3680 W betragen. Mehr verteilt man auf zwei Stromkreise.
       - type: generated
         id: restleistung
@@ -114,28 +122,24 @@ blocks:
             info: Auch weniger als 16 A kann tödlich sein. Der Schutz des Menschen ist eine andere Einrichtung als die Sicherung.
           - text: Die Sicherung löst bei einem Stromschlag erst nach etwa einer Minute aus.
             correct: false
-            info: Es kommt nicht auf die Zeit an. Der Strom durch den Menschen bleibt unter dem Auslösewert der Sicherung.
+            info: Es kommt nicht auf die Zeit an. Lies im Merke-Kasten nach, wovor eine Sicherung schützt.
           - text: Bei Menschen fließt kein Strom, denn der Körper ist ein Nichtleiter wie Gummi.
             correct: false
             info: Der Körper leitet, besonders mit nassen Händen. Deshalb sind Stromschläge gefährlich.
         explanation: Eine Sicherung schützt die Leitung vor Überhitzung. Menschen schützen andere Einrichtungen wie der FI-Schutzschalter.
-      - type: single-choice
+      - type: number
         id: kurzschluss
-        text: Bei einem Kurzschluss löst die Sicherung sofort aus. Wie kommt das?
-        options:
-          - text: Die Spannung steigt bei einem Kurzschluss stark über 230 V an.
-            correct: false
-            info: Die Spannung bleibt bei 230 V. Es ist der Widerstand, der fast verschwindet.
-          - text: Der Widerstand ist fast null, also fließt ein sehr großer Strom.
-            correct: true
-            info: Der Strom steigt weit über 16 A, und die Leitung würde in kurzer Zeit heiß.
-          - text: Der Widerstand ist sehr groß, also fließt gar kein Strom mehr.
-            correct: false
-            info: Das wäre eine Unterbrechung. Beim Kurzschluss fehlt der Widerstand, nicht die Verbindung.
-          - text: Der Kurzschluss erzeugt neue Elektronen, die den Strom erhöhen.
-            correct: false
-            info: Es entstehen keine neuen Elektronen. Die vorhandenen laufen mit großer Stromstärke.
-        explanation: Fast kein Widerstand bedeutet fast ungebremster Strom. Die Sicherung trennt die Leitung sofort.
+        text: "Die beiden Drähte einer Leitung haben hin und zurück zusammen 0,25 Ω. Am Ende der Leitung berühren sie sich: ein Kurzschluss an 230 V. Wie groß ist die Stromstärke in diesem Moment, in A?"
+        answer: 920
+        tolerance: 5
+        unit: A
+        mistakes:
+          - answer: 57.5
+            message: Du hast Spannung und Widerstand malgenommen. Wie hängen Stromstärke, Spannung und Widerstand zusammen?
+          - answer: 16
+            message: Die Sicherung begrenzt den Strom nicht, sie trennt die Leitung erst. Rechne mit dem Widerstand der Leitung.
+        hint: Beim Kurzschluss ist kein Gerät im Kreis. Nur die Drähte der Leitung haben noch Widerstand.
+        explanation: "$I = U : R = 230\\,\\text{V} : 0{,}25\\,\\Omega = 920\\,\\text{A}$, mehr als fünfzigmal so viel wie 16 A. Darum löst der Leitungsschutzschalter mit dem Elektromagneten sofort aus."
   - type: section
     id: rueckblick
     title: Rückblick auf das ganze Thema

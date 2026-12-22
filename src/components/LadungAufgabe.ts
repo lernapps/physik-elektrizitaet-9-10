@@ -94,41 +94,53 @@ function reiben(seed: number): Task {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Ein geladener Ballon nähert sich einem neutralen Papierschnipsel: Wohin gehen die Elektronen im Schnipsel?
+// Ein Ballon kommt an einen neutralen Papierschnipsel: Was geschieht mit den Elektronen im Schnipsel? Vier Lagen, jede
+// mit einer anderen richtigen Antwort: negativ und nah, positiv und nah, ungeladen und nah, negativ und berührt.
 
 const INFLUENZ_OPTIONEN = [
-  "Auf die Seite, die dem Ballon zugewandt ist",
-  "Auf die Seite, die vom Ballon abgewandt ist",
-  "Sie bleiben gleichmäßig verteilt, nichts verschiebt sich",
-  "Sie springen aus dem Schnipsel in den Ballon hinein",
+  "Sie sammeln sich auf der Seite zum Ballon hin",
+  "Sie sammeln sich auf der Seite vom Ballon weg",
+  "Sie bleiben gleichmäßig im Schnipsel verteilt",
+  "Elektronen aus dem Ballon kommen noch hinzu",
 ];
-/** Die Plätze der Optionen im Rohzustand: zugewandt, abgewandt, gleich verteilt, in den Ballon. */
+/** Die Plätze der Optionen im Rohzustand: zugewandt, abgewandt, gleich verteilt, Elektronen kommen hinzu. */
 const ZUGEWANDT = 0;
 const ABGEWANDT = 1;
 const GLEICH = 2;
+const HINZU = 3;
+export type Fall = "negativ-nah" | "positiv-nah" | "neutral-nah" | "negativ-beruehrt";
+const FAELLE: readonly Fall[] = ["negativ-nah", "positiv-nah", "neutral-nah", "negativ-beruehrt"];
+const RICHTIG: Record<Fall, number> = {
+  "negativ-nah": ABGEWANDT,
+  "positiv-nah": ZUGEWANDT,
+  "neutral-nah": GLEICH,
+  "negativ-beruehrt": HINZU,
+};
 
 function influenzAufgabe(seed: number): Task {
   const next = zufall(seed);
+  // jede Lage kommt gleich oft vor: die Nummer der Aufgabe wählt sie, der Zufall den Rest
+  const fall = FAELLE[(seed - 1) % 4] as Fall;
   const k = ganz(next, 2, 4);
-  const negativ = seed % 2 === 1;
   const reihe = mische(next, [0, 1, 2, 3]);
-  const q = negativ ? -k : k;
+  const q = fall === "neutral-nah" ? 0 : fall === "positiv-nah" ? k : -k;
   const p = ganz(next, 5, 7);
-  const ballon = teil("Ballon", p, p - q);
+  const ballon = teil(fall === "negativ-beruehrt" ? "Ballon (berührt)" : "Ballon (nah)", p, p - q);
   const schnipsel: Teil = { name: "Papierschnipsel", plus: 3, minus: 3, form: "schnipsel", versch: "gleich" };
-  const richtigRoh = negativ ? ABGEWANDT : ZUGEWANDT;
   return {
     art: "influenz",
     koerper: [ballon, schnipsel],
     optionen: reihe.map((r) => INFLUENZ_OPTIONEN[r] as string),
-    richtig: reihe.indexOf(richtigRoh),
+    richtig: reihe.indexOf(RICHTIG[fall]),
     einheit: "",
     daten: {
       q,
-      vorzeichen: negativ ? "negativ" : "positiv",
+      fall,
+      vorzeichen: q < 0 ? "negativ" : q > 0 ? "positiv" : "neutral",
       gleich: reihe.indexOf(GLEICH),
       zugewandt: reihe.indexOf(ZUGEWANDT),
       abgewandt: reihe.indexOf(ABGEWANDT),
+      hinzu: reihe.indexOf(HINZU),
     },
   };
 }
@@ -180,8 +192,8 @@ const FEHLER: { art: Art; text: string; antwort: (t: Task) => number }[] = [
   },
   {
     art: "influenz",
-    text: "Das Vorzeichen des Ballons nicht beachtet: Die Elektronen weichen dem negativen Ballon nicht aus, sie gehen auf seine Seite.",
-    antwort: (t) => (String(t.daten["vorzeichen"]) === "negativ" ? num(t, "zugewandt") : num(t, "abgewandt")),
+    text: "„Ballon zieht an“: Die Elektronen gehen immer auf die Seite zum Ballon, gleich wie er geladen ist.",
+    antwort: (t) => num(t, "zugewandt"),
   },
 ];
 
@@ -216,13 +228,9 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
         return "Du hast nur die Elektronen eines Ballons gezählt. Der Pulli hat an beide Ballons Elektronen abgegeben.";
       if (treffer === 1)
         return "Prüfe das Vorzeichen. Woher haben die Ballons ihre überzähligen Elektronen? Was bedeutet das für den Pulli?";
-      return "Beim Reiben entsteht keine Ladung, sie wandert nur. Was die Ballons an Elektronen zu viel haben, fehlt dem Pulli. Zähle beide Ballons zusammen.";
+      return "Beim Reiben entsteht keine Ladung, sie wandert nur. Bestimme die Ladung jedes Ballons im Bild. Welche Ladung muss der Pulli dann haben, damit alles zusammen wieder so viel ist wie vorher?";
     default:
-      if (treffer === 0)
-        return "Der Schnipsel ist als Ganzes neutral, aber seine Elektronen sind beweglich. Ein geladener Körper in der Nähe schiebt sie: gleichnamige Ladungen stoßen sich ab, ungleichnamige ziehen sich an.";
-      if (treffer === 1)
-        return "Du hast die Ladung des Ballons nicht beachtet. Die Elektronen im Schnipsel sind negativ: Ein negativer Ballon stößt sie ab, ein positiver zieht sie an.";
-      return "Die Elektronen im Schnipsel sind negativ und frei beweglich, die Atomrümpfe nicht. Entscheidend ist das Vorzeichen des Ballons: Gleichnamiges stößt sich ab, Ungleichnamiges zieht sich an.";
+      return "Lies zuerst im Bild ab: Ist der Ballon geladen, und mit welchem Vorzeichen? Berührt er den Schnipsel oder ist er nur nah? Dann denk an die Merke-Regeln für gleichnamige und ungleichnamige Ladungen und an das, was bei einer Berührung geschieht.";
   }
 }
 
@@ -268,13 +276,13 @@ const ABOUT: Record<Art, string> = {
   reiben:
     "Zwei Ballons, die am selben neutralen Pulli gerieben wurden, mit ihren „+“ und „−“. Das Kind gibt die Ladung des Pullis in e an (Zahl, Minus bei negativer Ladung).",
   influenz:
-    "Ein geladener Ballon nähert sich einem neutralen Papierschnipsel. Das Kind wählt, wohin sich die Elektronen im Schnipsel verschieben (eine von vier Aussagen).",
+    "Ein Ballon (negativ, positiv oder ungeladen; nah oder berührend) kommt an einen neutralen Papierschnipsel. Das Kind wählt, was mit den Elektronen im Schnipsel geschieht (eine von vier Aussagen).",
 };
 
 export const about = {
   task: Object.values(ABOUT).join(" Oder: "),
   answer: "Eine Zahl in e (Komma oder Punkt; Minus bei negativer Ladung) oder die gewählte Aussage; danach „Prüfen“.",
   correct:
-    "Richtig ist die Ladung nach der Regel „Ladung = Zahl der + minus Zahl der −“, mit Erhaltung der Gesamtladung; bei der Influenz die Verschiebung, die zum Vorzeichen des Ballons passt.",
+    "Richtig ist die Ladung nach der Regel „Ladung = Zahl der + minus Zahl der −“, mit Erhaltung der Gesamtladung; bei der Influenz die Verschiebung, die zum Vorzeichen des Ballons passt; ungeladen: nichts; Berührung: Elektronen gehen über.",
   mistakes: FEHLER.map((f) => f.text),
 };

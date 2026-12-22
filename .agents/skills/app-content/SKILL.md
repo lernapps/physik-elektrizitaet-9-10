@@ -65,20 +65,33 @@ Harte Bedingung des Owners (Regel `exercise-needs-the-page` wie ein Fehler):
   sind echte Fehlvorstellungen der Stufe, alle Optionen ähnlich lang (Test `test/optionen.test.ts` prüft: die richtige
   Option ist höchstens 5 Zeichen länger als die längste falsche, Unterschied insgesamt höchstens 45 Zeichen).
 - Werte liegen nah beieinander, sodass Schätzen nicht entscheidet (Summen nahe 3680 W, Gesamtwiderstände, Kosten).
-- Zu jedem `generated`-Block gehört ein naiver Löser in `test/naiv/<kapitel>.ts` (Standardexport: Block-ID → Löser,
-  Alltagsregel als Kommentar); `test/naiv.test.ts` verlangt mindestens 70 % falsche Antworten auf den Seeds 1 bis 67 und
-  schlägt fehl, wenn ein Block keinen Löser hat. Aufgabenkomponenten testen ihre `naiv`-Funktion in `test/aufgabe.ts`.
+- Zu jedem `generated`-Block gehören ein oder mehrere naive Löser in `test/naiv/<kapitel>.ts` (Standardexport: Block-ID →
+  Löser oder Liste von Lösern, Alltagsregel als Kommentar); `test/naiv.test.ts` verlangt je Löser mindestens 70 % falsche
+  Antworten auf den Seeds 1 bis 67, schlägt fehl, wenn ein Block keinen Löser hat, und prüft: keine feste Antwort und nicht
+  die größte Zahl der Aufgabe trifft bei mehr als 30 % der Seeds. Aufgabenkomponenten testen ihre `naiv`-Funktion in
+  `test/aufgabe.ts`.
+- Eine Auswahl braucht mindestens vier etwa gleich oft richtige Antworten (der Inhalt, nicht nur der Platz). Hat eine Lage
+  nur zwei oder drei mögliche Antworten, wird sie eine Zahl (`loest-aus`: Stromstärke über 16 A) oder bekommt vier Lagen
+  (`schnipsel-seite`, Richtungen der Lupe).
+- Jede Falle lehrt die Seite vorher: Braucht eine Übung einen Gedanken (Faktor im dünnen Draht, Elektronen je Sekunde,
+  P aus U und R), steht er im Erklärtext, oft mit einem Beispiel.
+- Rückmeldung nennt den Gedanken der Seite oder wo man nachliest, nie das Ergebnis und nie die Gegenantwort. Eine
+  Aufgabenkomponente zeigt den Vorgang im Bild erst nach einer richtigen Antwort (`check` in der `.vue`).
+- Zahlenfelder lesen Einheit und Vorzeichen mit (`zahlLesen` in `Strom.ts`: „6 e“, „+6“, „−2 e“, „7,84 €“).
+- Tipps nennen den Titel des Abschnitts („im Abschnitt „Zwei Arten von Ladung““), nie „Erklärung“.
+- Zuordnungen: rechte Seiten kurz (höchstens etwa 40 Zeichen), sonst schneidet die Auswahl bei 360 px ab.
 - Hat eine Aufgabe eine Zeichnung, stehen die Werte in der Zeichnung (Skala, Zeiger, Typenschild), nicht im Text.
 - Rückmeldung nach falscher Antwort: der Fehler und der Weg, nie das Ergebnis.
 - Messgeräte zeigen Zeiger und Skala, keine Digitalanzeige mit dem gesuchten Wert.
 
 | Muster | Form | Fest | Variabel |
 |---|---|---|---|
-| Aufladen vorhersagen | `LadungAufgabe`: `beruehren`, `reiben`, `influenz` | Körper aus „+“ und „−“, Legende unter dem Bild | Zahl der Elektronen, Art der Körper, Lage |
-| Elektronen deuten | `LupeAufgabe`: `elektronen-richtung`, `technische-richtung`, `dicke` | Draht mit Rümpfen und Elektronen, Pole | Pluspol links oder rechts, Dicke der Drähte |
+| Aufladen vorhersagen | `LadungAufgabe`: `beruehren`, `reiben`, `influenz` (vier Lagen: negativ, positiv, ungeladen nah, berührt) | Körper aus „+“ und „−“, Legende unter dem Bild | Zahl der Elektronen, Art der Körper, Lage |
+| Elektronen deuten | `LupeAufgabe`: `elektronen-richtung`, `technische-richtung` (vier Lagen: Pluspol links, rechts, Wechselspannung, Schalter offen), `dicke` (Zahl: v₁ : v₂ = A₂ : A₁) | Draht mit Rümpfen und Elektronen, Beschriftung an den Enden | Lage, Querschnitte |
 | Messreihe auswerten | `MessreiheAufgabe`: `widerstand`, `draht`, `kennlinie` | U-I-Diagramm, Skizze der Drähte | Widerstand, Punkte, Faktoren von Länge und Querschnitt |
-| Haus und Sicherung | `HausAufgabe`: `ausloesen`, `strom`, `kosten` | Typenschilder, 230 V, 16 A | Geräte aus `GERAETE` (Strom.ts), Dauer, Preis |
-| Rechnen mit Einheit | `generated` | Aufbau, Formel, Einheit | Werte aus nahen Bereichen, `mistakes` je Fehlvorstellung |
+| Haus und Sicherung | `HausAufgabe`: `ausloesen` (Zahl: Stromstärke minus 16 A), `strom`, `kosten` | Typenschilder, 230 V, 16 A | Geräte aus `GERAETE` (Strom.ts), Dauer, Preis |
+| Rechnen mit Einheit | `generated` | Aufbau, Formel, Einheit | Werte aus nahen Bereichen oder Datensätzen (`messpunkte`, `reihenfaelle`, `foehnstufen`, `parallelfaelle`, `materialien`), `mistakes` je Fehlvorstellung |
+| Transfer mit zwei Größen | `generated` | Zwei Drähte (`material-pruefen`), zwei Messpunkte (`ohm-immer`), zwei Stufen (`staerker-mehr-strom`), zwei Geräte (`kw-kwh`) | Beide Fälle gezogen, Antwort ein Unterschied oder Verhältnis |
 | Reihenfolge | `ordering` | Ablauf eines Vorgangs | – |
 | Fehlvorstellung | `single-choice`, `true-false`, `number` | Frage aus der Stufe | Optionen mit `info` |
 
@@ -94,13 +107,30 @@ Harte Bedingung des Owners (Regel `exercise-needs-the-page` wie ein Fehler):
     2 s je Schwingung; Zählstrich, Pfeile für beide Richtungen, Werte R und I; zwei Drähte im selben Stromkreis.
   - `Messreihe`: Voltmeter und Amperemeter mit Zeiger und Skala, U-I-Diagramm; Draht (Material, Länge, Querschnitt) oder
     Glühlampe (krumme Kennlinie); mit `punkte` nur das Diagramm (Aufgaben).
-  - `Haus`: Geräte parallel an 230 V, Amperemeter bis 25 A mit Marke bei 16 A, Hitze der Leitung, Sicherung löst nach
+  - `Haus`: Geräte parallel an 230 V, Amperemeter bis 25 A (oder 5 A, `skala`) mit Marke bei 16 A, Balken „Überhitzung“, Sicherung löst nach
     2 s Überlast aus; Modus `kosten` rechnet kWh und Euro.
 - Aufgabenkomponenten senden `answer` (Zahl oder Platz der gewählten Option); jede `art` hat einen naiven Löser (`naiv`).
 - Echtzeit: Animationen laufen mit der Uhr (`jetzt()` in `Strom.ts`), nie schneller als die Wirklichkeit; Lösungen
   bleiben stehen. Bei `prefers-reduced-motion` steht ein Standbild, die Lupe hat „Eine Sekunde weiter“. Test:
   `Strom.test.ts` (Echtzeit, Pendeln, Sicherung nach 2000 ms in `Haus.test.ts`).
 - Jede Komponente bleibt unter 20 kB gzip, bei 360 px ohne überlappende Beschriftungen, Schrift mindestens 11 px.
+
+### Komponenten: gleich einführen, gleich bedienen, gleich benennen
+
+Beim ersten Einsatz führt eine kleine Geschichte die Komponente ein („Stell dir vor …“), danach sagt der Text, was man
+sieht, dann, was man bedient. Später nennt der Text sie mit demselben Namen. Was eine Komponente auf einer Seite zeigt
+(Legende, Regler, Größe), kommt dort im Text oder in einer Übung vor; sonst wird es per Prop ausgeblendet.
+
+| Name im Text | Komponente | Bedienung | Begriffe und Beschriftung | Einführung |
+|---|---|---|---|---|
+| Ladungsbühne | `Ladungsbuehne` | Knopf „Reiben“, danach „Noch einmal ansehen“ und „Zurück zum Anfang“; ohne Knopf (`ohneKnopf`) als Standbild | „+“ Atomrumpf (fest), „−“ Elektron (beweglich), wandernde „−“ farbig und unterstrichen, Ladung unter dem Körper in $e$ (`zeigeLadung`), Kraft „Sie ziehen sich an / stoßen sich ab“ (`zeigeKraft`), Atom: Kern mit Zahl, Elektronen in Kreisen auf dem Ring | `ladung/elektrische-ladung` (Ballon am Pulli, Haare folgen) |
+| Elektronen-Lupe | `Elektronenlupe` | Knöpfe „Gleichstrom“ / „Wechselstrom“, Regler „Spannung“ (nur bei Gleichstrom), „Länge des Drahtes“, „Querschnitt“; „Anhalten“, „Weiter“, „Eine Sekunde weiter“ | Quadrat mit „+“ Atomrumpf, Kreis mit „−“ Elektron, Enden „Pluspol“ / „Minuspol“, „Wechselspannung“ oder „Schalter offen“; Pfeile „Elektronen: von − nach +“ und „technische Stromrichtung: von + nach −“ (`pfeile`), „Am Strich vorbei: n Elektronen“ (`zaehler`), Material, Länge, Querschnitt, R, I (`werte`) | `strom-im-draht/strom-als-ladungstransport` (Lupe, die einen Draht milliardenfach vergrößert; Übergang vom Pfeil „Strom“ aus Klasse 5-8) |
+| Messreihe | `Messreihe` | Regler „Spannung“, „Messpunkt aufnehmen“, „Punkte löschen“, „Linie durch die Punkte“; Knöpfe „Draht“ / „Glühlampe“ (`quelle`), Länge, Querschnitt, Material | Voltmeter in V, Amperemeter in A (Zeiger und Skala), U-I-Diagramm „U in V“, „I in A“, Zeile „Bauteil: …“ | `widerstand/widerstand-einflussgroessen`, Abschnitt Erklärung (Physikraum mit Netzgerät) |
+| Haus | `Haus` | Geräte antippen (an/aus), Regler „h pro Tag“ (`kosten`), „Kurzschluss: Drähte der Leitung berühren sich“ (`kurzschluss`), „Sicherung einschalten, alle Geräte aus“ | Amperemeter in A bis 25 A oder 5 A (`skala`) mit Marke 16 A (`sicherung`), „Leitung“, „Überhitzung“, „Sicherung 16 A“, „Strom fließt / Strom aus“, Gerät mit Wattzahl vom Typenschild, Energie in kWh und Kosten (`kosten`) | `haushalt/elektrische-leistung` (Küche mit Leselampe, Fernseher, Toaster) |
+
+Die Aufgabenkomponenten zeigen dieselben Bilder mit denselben Namen und einer Legende darunter (`LadungAufgabe` →
+Ladungsbühne, `LupeAufgabe` → Elektronen-Lupe, `MessreiheAufgabe` → Diagramm der Messreihe, `HausAufgabe` → Haus oder
+Typenschild).
 
 ## Sources
 
@@ -124,6 +154,10 @@ mit gerundeten Werten: e = 1,6 · 10⁻¹⁹ C, Netzspannung 230 V (Effektivwert
 - Aus dem Vorbild `physik-bewegung-kraft` (Laientest): Rechenaufgaben aus Alltagsformeln löst ein Laie ohne die Seite;
   Zahlen stehen nicht im Text, wenn sie in der Zeichnung stehen; Rückmeldungen nennen nie die Lösung; Beschriftungen bei
   360 px mit Abstand prüfen; Boolean-Props mit Vorgabe `false` negativ benennen (`ohneKnopf`).
+- Runde 2 (Laientest und Fachprüfung je Kapitel, `.vibe/laientest.md`): Rückmeldungen verrieten Weg oder Ergebnis, auch
+  verdeckt; Bilder liefen nach falscher Antwort los und zeigten die Lösung; Papier ist ein Isolator (Polarisation, nicht
+  Influenz); Tipps verwiesen auf „Erklärung“, die Abschnitte heißen anders; „6 e“ wurde als leer gelesen; statische
+  Abschnitte, die nur das Merke wiederholen, werden Übungen.
 - Laientest dieser App: Die richtige Option war oft die längste (jetzt `test/optionen.test.ts`); Zählen von „+“ und „−“
   löst jeder (jetzt Elementarladung in C); Zeichen im Übungsbild brauchen eine Legende; ein Bild, das einen Vorgang
   erklärt, zeigt Vorher und Nachher (zwei Bilder), nicht nur das Ergebnis; Gerätebeschriftungen nicht über den Zeiger legen.

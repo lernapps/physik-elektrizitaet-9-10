@@ -122,3 +122,137 @@ Kurzschluss im Bild der Sicherungsseite, Hinweis „Schmelzsicherung gegen Leitu
 | Schwierigkeit steigt nicht gleichmäßig (Kapitel 3 am schwersten) | Die Reihenfolge folgt `requires` der Karte |
 | Seitenvielfalt (Hinweis `explainer-page-variety`) | Fünf Seiten mit gleichem Aufgabenmuster; Hinweis, kein Fehler |
 
+
+# Runde 2 (Issue #2, Epic lernapps/apps#376)
+
+Prüfer: frische Sub-Agenten ohne Kontext. Laientest: nur Adresse, Klassenstufe und die Brief-Vorlage des Skills
+`lernapps-learner-check` (zuerst „Übung“ ohne die Seite lösen, dann lesen). Fachprüfung: Brief „subject“.
+
+## Kapitel Ladung (Musterseite: Seite 1)
+
+Fachprüfung:
+
+| Fund | Behebung |
+|---|---|
+| Rückmeldung `schnipsel-seite`: Elektronen im Papier „frei beweglich“ (falsch, Isolator) | Rückmeldung neu, ohne die Aussage; Legende „beweglich“ |
+| Papier: „Influenz“ statt „Polarisation“ | Absatz „Influenz und Polarisation“: Metall Influenz, Papier Polarisation |
+| Rückmeldungen verrieten den Weg oder das Ergebnis (`pulli-ladung` „Zähle beide Ballons zusammen“, `schnipsel-seite` Vorzeichen, `schnipsel-springt-weg` Option 1, `bens-fehler`, `zaehlung-nach-reiben`) | Umformuliert: was nicht passt, wo man nachsieht |
+| `blitz`: Wiederholung, drei Optionen vom Merke widerlegt | Neue Frage: Blitz in den Kirchturm (Influenz an der Spitze, kurzer Weg) |
+| `bens-fehler`: Distraktor ohne echte Fehlvorstellung | „Die Elektronen auf dem Ballon sind beim Reiben neu entstanden“ |
+| Positive Ladung ohne Vorzeichen im Text | „(ohne Minus heißt positiv)“ |
+
+Laientest:
+
+| Fund | Behebung |
+|---|---|
+| Geschichte nannte einen zweiten Ballon, den das Bild nicht zeigt | Geschichte mit Haaren, die dem Ballon folgen; danach Bild, Zeichen, Bedienung |
+| „Noch einmal reiben“ ändert nichts | Knopf heißt „Noch einmal ansehen“ |
+| Atomrumpf und $e$ vor der Erklärung benutzt | Atomrumpf im Einstieg erklärt; „+“ zählt plus 1, „−“ minus 1, $e$ im nächsten Abschnitt |
+| Wandernde „−“ kaum sichtbar (nur Farbe) | Farbig und unterstrichen, im Text genannt |
+| Rechnung in nC stand nirgends | Beispiel −3,2 nC → 20 Milliarden Elektronen im Text |
+| Abschnitt „Zwei Paare geladener Kugeln“ nur Wiederholung, keine Übung zu Anziehen/Abstoßen | Abschnitt entfernt; neue Übung `drei-kugeln-kraefte`: drei Kugeln im Bild, Ladung selbst zählen |
+| Tipp verweist auf Abschnitt „Erklärung“, der anders heißt (alle Kapitel) | Tipps nennen den Titel des Abschnitts |
+| „6e“, „+6 e“, „−2 e“ als leer behandelt | Gemeinsamer Leser `zahlLesen` in `Strom.ts` für alle Zahlenfelder (Ladung, Haus, Messreihe) |
+| „1 Elektronen“ | Abgabe und Aufnahme ab 2 Elektronen |
+| Elektronen auf dem Atomring unsichtbar; Ergebnis stand unter dem Atom | Elektronen mit Kreis; Ladung unter den Atomen ausgeblendet |
+| Atomrumpf („+“ zählt 1 e) und Kern (+3) nicht verbunden; Merke wiederholt die Definition | Satz verbindet $q = N_+ - N_-$ mit $q = Z - N$; Merke: Z bleibt, N ändert sich |
+| Schnipsel „gleichmäßig“: „+“ oben, „−“ unten | „+“ und „−“ abwechselnd in einer Zeile |
+| „Gegenpol“ unerklärt; positiver Ballon ohne Hinweis | „zum anders geladenen Körper“; Frage sagt „Zähle seine Ladung im Bild“ |
+| `schnipsel-seite`: nur zwei richtige Antworten (Regel ≥ 4) | Vier Lagen (negativ nah, positiv nah, ungeladen nah, negativ berührt), jede gleich oft |
+
+Bewusst gelassen:
+
+| Fund | Grund |
+|---|---|
+| `ion-*`, `kugeln-beruehren`, `pulli-ladung` mit Wissen von Seite 1 lösbar | Kapitelwissen, nicht Alltag: die Seite 1 lehrt „Elektron ist negativ“ und $q = N_+ - N_-$; ohne sie liegen die naiven Löser bei ≥ 70 % falsch |
+| `blitz-ablauf` (Türklinke) aus der Geschichte zu ordnen | Reihenfolge braucht den Influenz-Schritt der Seite; die Laufzeit meldet nur, wie viele am Platz sind |
+| Nach falscher Antwort zeigt die Laufzeit die `info` aller Optionen | Verhalten des Explainers; die `info` nennen den Grund, nicht „richtig“ |
+| Kleine Schrift der Ladungsbühne bei 360 px | Mindestens 11 px wie in Runde 1; Zoom des Browsers |
+
+## Kapitel Strom im Draht
+
+Fachprüfung:
+
+| Fund | Behebung |
+|---|---|
+| „an der Steckdose ein Fünfzigstel davon“: bei 50 Hz ist es ein Hundertstel von 2 s | „ein Hundertstel davon (0,02 s)“ |
+| „Halber Querschnitt, doppeltes Tempo“ ohne Bedingung | „aus demselben Metall“ |
+| „Seite 1“ ist in diesem Kapitel die Wiederholung | „Seite ‚Elektrische Ladung‘“; Link https |
+| `richtung-der-elektronen`, `technische-richtung`: richtige Option immer derselbe Text, Bild spielt keine Rolle; „wie man es vereinbart hat“ verrät | Vier Lagen (Pluspol links, rechts, Wechselspannung, Schalter offen), gleiche vier Optionen „nach links / rechts / hin und her / kein Strom“, jede 25 %; Enden der Lupe zeigen „Wechselspannung“ oder „Schalter offen“ |
+| Rückmeldungen nannten das Ergebnis (`lampe-sofort`, `wechselstrom-energie`, Wiederholung) | Umformuliert; Distraktor „Gleichrichter“ ersetzt durch „erst aus dem Kraftwerk“ |
+
+Laientest:
+
+| Fund | Behebung |
+|---|---|
+| Nach falscher Antwort lief die Lupe los und zeigte die Lösung (auch Ladung, Haus) | Bild zeigt den Vorgang erst nach richtiger Antwort (`check` in der Komponente) |
+| Regler und Zähler ohne Auftrag; Zähler ohne Zeit; „1 Elektronen“ | Auftrag: in 10 s zählen bei 3 V und 6 V, „Eine Sekunde weiter“ benutzen; Erklärung verbindet Zähler mit $I = Q/t$; Einzahl |
+| Spannungsregler bei Wechselstrom ohne Wirkung | Regler nur bei Gleichstrom |
+| Lupe schneller als die Wirklichkeit, ohne Hinweis | Satz: Wanderung schneller, Pendeln verlangsamt gezeigt |
+| „Gitter“ unerklärt; „im Kreis“, „Amperemeter überall gleich“ standen nicht auf der Seite | Gitter erklärt; Sätze zu geschlossenem Kreis und gleicher Stromstärke |
+| Zuordnung bei 360 px abgeschnitten, durch Stichwörter lösbar | Rechte Seiten kurz |
+| `tempo-im-duennen-draht`: Rückmeldung zeigte auf die Antwort | Rückmeldung fragt nach Reihenfolge der Drähte |
+
+Bewusst gelassen:
+
+| Fund | Grund |
+|---|---|
+| `tempo-im-duennen-draht` mit dem Wasserbild lösbar | Das Wasserbild ist die Voraussetzung aus Klasse 5-8 (Karte); die Aufgabe verlangt den Faktor als Zahl aus den Querschnitten im Bild; naive Löser „gleich schnell“ und „umgedreht“ liegen immer falsch |
+| `lampe-sofort`, `wechselstrom-energie` mit Wasserbild und Alltag lösbar | Fehlvorstellungen der Stufe (Elektronen so schnell wie Licht, Strom wird verbraucht); die Zuordnung `begriffe-zuordnen` prüft dieselben Gedanken als Erklärung |
+| Elektronen decken teils das „+“ der Rümpfe ab | Wie Runde 1: Elektronen bewegen sich zwischen den Rümpfen |
+| Einheit rutscht bei 360 px unter das Feld | Layout der Laufzeit |
+
+## Kapitel Widerstand und Schaltungen, Leistung, Energie und Sicherungen
+
+Fachprüfung (beide Kapitel):
+
+| Fund | Behebung |
+|---|---|
+| „Das ohmsche Gesetz R = U / I als Rechnung bleibt richtig“: R = U : I ist die Festlegung, das Gesetz sagt „R konstant“ | Text und Wiederholung getrennt: $R = U : I$ gilt immer, das ohmsche Gesetz heißt „R bleibt gleich“ |
+| 16-A-Sicherung löst bei kleiner Überlast in Wirklichkeit erst nach bis zu einer Stunde aus (1,13 · In) | Text: bis etwa 18 A bis zu einer Stunde, bei viel Überlast Sekunden, Kurzschluss sofort; `loest-aus` fragt „überlastet“, nicht „löst aus“; Info `kueche-leitung` angepasst; Bild bleibt beim Modell 2 s (genannt) |
+| `lampe-finden`: Frage nannte „eine Glühlampe“, Antwort manchmal „keine“ | „Höchstens eines davon ist eine Glühlampe“ |
+| Rückmeldungen nannten die richtige Option (`kurzschluss`, `schutz-mensch`, `dicker-draht`, `lampe-einschalten`, `effektivwert`) | Umformuliert auf den Gedanken der Seite |
+| `effektivwert`, `kurzschluss`: Wiederholung | Transfer: Bauteil hält 300 V aus (Höchstwert 325 V); Kurzschlussstrom aus 0,25 Ω an 230 V (920 A) |
+| „wird er so heiß“, „Aus der Formel“ | „sie“, „In der Formel“ |
+
+Laientest Widerstand:
+
+| Fund | Behebung |
+|---|---|
+| Kennlinien von Draht und Lampe mit verschiedener Achse: die Lampe sah steiler aus | Feste Skala 1 A (`stromSkala`) auf der Seite zum ohmschen Gesetz; Merke: vergleichen nur bei derselben Achse |
+| Lupe: Elektronen werden mit der Länge langsamer, Text sagte „nur die Werte ändern sich“ | Text erklärt: halber Strom bei doppelter Länge |
+| „Querschnitt, also die Dicke“, „doppelt so dick“ | Querschnitt als Schnittfläche in mm²; „doppelter Querschnitt (nicht doppelter Durchmesser)“ |
+| Doppelte Sätze (Temperatur, „stellt sich nicht anders ein“) | Gestrichen beziehungsweise klar formuliert |
+| `widerstand-aus-diagramm`: Punkte zwischen den Strichen | Frage: Punkt auf einem Teilstrich wählen |
+| `parallel-gesamt`: Kehrwert vergessen bekam nur den allgemeinen Text | Eigener Fehler mit Rückmeldung |
+
+Laientest Haushalt:
+
+| Fund | Behebung |
+|---|---|
+| Amperemeter bis 25 A auf der Leistungsseite: Lampe und Fernseher bewegen den Zeiger kaum | Skala 5 A (`skala`) auf dieser Seite |
+| Balken „Hitze der Leitung“ leer unter 16 A, gegen „Wärmewirkung“ | Balken heißt „Überhitzung“, Text: warm immer ein wenig, zu heiß erst über 16 A |
+| Kurzschluss: Zeiger schlägt nicht aus, Text „lag weit über der Skala“ | Text: schneller, als der Zeiger ausschlagen kann |
+| „Das ist die Leistung von der letzten Seite“: P = E : t stand auf der Wiederholung | Verweis auf die Wiederholung; kWh als Energie von 1 kW in 1 h definiert |
+| Rundung nicht genannt (`strom-der-geraete`, `kosten-berechnen`) | „auf eine Stelle nach dem Komma“, „auf den Cent genau“ |
+| `router-foehn`: „dreihundertmal“ gegen „zweihundertmal“ verriet die Antwort | Gleich gebaute Begründungen ohne Zahlen |
+| Kosten-Karte „Typenschild“ mit Preis und Zeitraum | „Angaben zum Gerät“ |
+| `loest-aus`: Vorzeichenfehler ohne Hinweis | Rückmeldung nennt das Vorzeichen |
+| „Im Bild lenken die Atomrümpfe“ auf einer Seite ohne Lupe | „In der Elektronen-Lupe“ |
+
+Bewusst gelassen:
+
+| Fund | Grund |
+|---|---|
+| Energie-Übungen mit $E = P \cdot t$ aus der Wiederholung lösbar | Die Wiederholung ist die Voraussetzung `leistung` (Karte); der Baustein ist das Rechnen in kWh mit Umrechnung, die naiven Löser (Minuten als Stunden, Watt als kW, gleiche Zeit) liegen ≥ 70 % falsch |
+| `widerstand-aus-diagramm`, `lampe-grenze`, `ohm-immer` mit $R = U : I$ aus der Wiederholung lösbar | $R = U : I$ ist Voraussetzung; die Seite lehrt das Lesen des Diagramms, die Grenze des Gesetzes und den Vergleich zweier Punkte (`ohm-immer`: Gerade ohne Ursprung, Lampe) |
+| `zweiter-widerstand`, `reihe-groesser` mit den Regeln der Wiederholung lösbar | Gleiche Begründung; beide sind Rückwärtsaufgaben über zwei Schritte |
+| Lösungswege ohne Zwischenwerte | Schritte eines `generated` dürfen nur gezogene Werte nennen (Laufzeit) |
+| Selbsttests der Wiederholungsseiten verraten die Regel | Wiederholungsseiten wiederholen Bekanntes, der Selbsttest wird nicht geprüft |
+| Kleine Schrift in Diagrammen bei 360 px | Wie Runde 1, mindestens 11 px im SVG-Maß |
+
+## Alter gespeicherter Stand
+
+Geprüft im Browser: Die alte Fassung (`main`) gebaut, alle zehn Seiten mit Übungen bedient (Auswahl, Zahlen, Prüfen),
+Speicher übernommen und die neue Fassung geladen. Der Explainer speichert nur `lernapps:…:read`, keine Antworten. Alle
+Seiten laden mit allen Übungen, keine Fehler in der Konsole.

@@ -52,14 +52,6 @@ const leer = (): Pick<Task, "geraete" | "stunden" | "tage" | "preis" | "optionen
   einheit: "",
 });
 
-// 0 richtig bei „nein“, 1 richtig bei „ja“, 2 Watt und Ampere verwechselt, 3 jedes Gerät einzeln betrachtet
-const OPTIONEN = [
-  "Nein, die Stromstärke bleibt unter 16 A",
-  "Ja, die Stromstärke liegt über 16 A",
-  "Ja, die Summe der Watt ist größer als 16",
-  "Nein, jedes Gerät einzeln braucht unter 16 A",
-];
-
 /** Wählt 3 bis 5 verschiedene Geräte, deren Gesamtleistung nahe an 3680 W liegt, aber nicht zu nah. */
 function geraeteNahGrenze(next: () => number): Geraet[] {
   for (let versuch = 0; versuch < 400; versuch++) {
@@ -74,23 +66,18 @@ function geraeteNahGrenze(next: () => number): Geraet[] {
 function ausloesen(seed: number): Task {
   const next = zufall(seed);
   const geraete = geraeteNahGrenze(next);
+  const summe = geraete.reduce((s, g) => s + g.watt, 0);
   const ja = loestAus(geraete.map((g) => g.watt));
-  const reihe = mische(next, [0, 1, 2, 3]);
-  const roh = ja ? 1 : 0;
+  const strom = gesamtStrom(geraete.map((g) => g.watt));
   return {
     ...leer(),
     art: "ausloesen",
     geraete,
-    optionen: reihe.map((r) => OPTIONEN[r] as string),
-    richtig: reihe.indexOf(roh),
-    einheit: "",
-    daten: {
-      ja: ja ? "ja" : "nein",
-      watt: reihe.indexOf(2),
-      einzeln: reihe.indexOf(3),
-      gegenteil: reihe.indexOf(ja ? 0 : 1),
-      summe: geraete.reduce((s, g) => s + g.watt, 0),
-    },
+    // wie weit die Stromstärke über (plus) oder unter (minus) dem Wert der Sicherung liegt
+    richtig: rund(strom - 16, 1),
+    toleranz: 0.15,
+    einheit: "A",
+    daten: { ja: ja ? "ja" : "nein", summe, strom: rund(strom, 2) },
   };
 }
 
@@ -161,13 +148,13 @@ const num = (task: Task, key: string): number => Number(task.daten[key]);
 const FEHLER: { art: Art; text: string; antwort: (t: Task) => number }[] = [
   {
     art: "ausloesen",
-    text: "Die Watt-Zahlen addiert und mit den 16 A verglichen, obwohl Watt und Ampere verschiedene Größen sind.",
-    antwort: (t) => num(t, "watt"),
+    text: "Die Watt-Zahlen addiert und 16 abgezogen, obwohl Watt und Ampere verschiedene Größen sind.",
+    antwort: (t) => num(t, "summe") - 16,
   },
   {
     art: "ausloesen",
-    text: "Jedes Gerät einzeln betrachtet: Die Stromstärken der parallelen Geräte addieren sich in der Leitung.",
-    antwort: (t) => num(t, "einzeln"),
+    text: "Die Stromstärke in der Leitung angegeben, ohne sie mit den 16 A der Sicherung zu vergleichen.",
+    antwort: (t) => rund(num(t, "strom"), 1),
   },
   {
     art: "strom",
@@ -203,7 +190,7 @@ export function naiv(task: Task): Answer {
 export function wrong(task: Task): Answer {
   const n = naiv(task);
   if (!check(task, n)) return n;
-  return task.art === "ausloesen" ? (task.richtig + 1) % 4 : task.richtig + 7;
+  return task.richtig + 7;
 }
 
 const nahAn = (a: number, b: number): boolean => Math.abs(a - b) <= Math.max(Math.abs(b) * 0.03, 0.02);
@@ -215,10 +202,10 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
   switch (task.art) {
     case "ausloesen":
       if (treffer === 0)
-        return "Watt und Ampere sind verschiedene Größen, man kann sie nicht vergleichen. Rechne die Leistung jedes Geräts mit I = P : U in Ampere um und addiere die Stromstärken.";
+        return "Watt und Ampere sind verschiedene Größen, man kann sie nicht verrechnen. Rechne die Leistung mit I = P : U in eine Stromstärke um.";
       if (treffer === 1)
-        return "Die Geräte hängen parallel an derselben Leitung. In dieser Leitung fließen alle Stromstärken zusammen. Die Sicherung sieht die Summe, nicht jedes Gerät einzeln.";
-      return "Rechne mit I = P : U die Stromstärke jedes Geräts aus, addiere sie und vergleiche mit der Sicherung. Die Sicherung löst aus, wenn die Summe über ihrem Nennstrom liegt.";
+        return "Gefragt ist nicht die Stromstärke selbst, sondern wie weit sie über oder unter dem Wert der Sicherung liegt.";
+      return "Die Geräte hängen parallel an derselben Leitung, ihre Stromstärken addieren sich. Rechne mit I = P : U und vergleiche mit dem Wert der Sicherung. Achte auf das Vorzeichen: Minus heißt unter 16 A.";
     case "strom":
       if (treffer === 0)
         return "Du hast durch 1000 geteilt. Das ergibt Kilowatt, nicht Ampere. Die Stromstärke ist Leistung durch Spannung, I = P : U.";
@@ -243,7 +230,7 @@ export const angaben = (task: Task): string => {
 };
 
 export const show = (answer: Answer, task?: Task, _props?: Props, _lang?: string): string =>
-  task && task.art === "ausloesen" ? (task.optionen[answer] ?? "") : `${zahl(answer, 2)} ${task?.einheit ?? ""}`.trim();
+  `${zahl(answer, 2)} ${task?.einheit ?? ""}`.trim();
 
 export function describe(task: Task, props: Props, _lang: string): { task: string; solution: string } {
   const optionen =
@@ -268,15 +255,15 @@ export function mistakes(task: Task, _props?: Props): (Answer | undefined)[] {
 
 const ABOUT: Record<Art, string> = {
   ausloesen:
-    "Mehrere Geräte mit Typenschild laufen gleichzeitig an einer Leitung mit 16-A-Sicherung. Das Kind wählt, ob die Sicherung auslöst (eine von vier Aussagen). Danach schalten die Geräte der Reihe nach ein.",
+    "Mehrere Geräte mit Typenschild laufen gleichzeitig an einer Leitung mit 16-A-Sicherung. Das Kind gibt an, um wie viel Ampere die Stromstärke über 16 A liegt (Minus, wenn darunter); daran sieht es, ob die Sicherung auslöst. Danach schalten die Geräte der Reihe nach ein.",
   strom: "Geräte mit Typenschild laufen gleichzeitig an 230 V. Das Kind gibt die Gesamtstromstärke in A an.",
   kosten: "Ein Gerät mit Leistung, Betriebsdauer pro Tag, Tagen und Preis je kWh. Das Kind gibt die Kosten in € an.",
 };
 
 export const about = {
   task: Object.values(ABOUT).join(" Oder: "),
-  answer: "Eine Zahl (Komma oder Punkt) oder die gewählte Aussage; danach „Prüfen“.",
+  answer: "Eine Zahl (Komma oder Punkt, Minus erlaubt); danach „Prüfen“.",
   correct:
-    "Richtig ist I = P : U für jedes Gerät und die Summe der Stromstärken (Vergleich mit 16 A), und bei den Kosten Energie in kWh mal Preis, auf Cent gerundet.",
+    "Richtig ist I = P : U für jedes Gerät und die Summe der Stromstärken, minus 16 A, und bei den Kosten Energie in kWh mal Preis, auf Cent gerundet.",
   mistakes: FEHLER.map((f) => f.text),
 };

@@ -5,8 +5,8 @@
 // Reihe nach ein, in Echtzeit, und die Sicherung löst aus oder nicht.
 import { computed, ref, watch } from "vue";
 import Haus from "./Haus.vue";
-import { generate } from "./HausAufgabe.ts";
-import { zahl } from "./Strom.ts";
+import { check, angaben, generate } from "./HausAufgabe.ts";
+import { zahl, zahlLesen } from "./Strom.ts";
 
 const props = defineProps<{
   /** Welche Aufgabe: löst die Sicherung aus, Gesamtstromstärke, Kosten. */
@@ -24,26 +24,27 @@ const task = computed(() => generate(props.seed, props));
 const text = ref("");
 const gewaehlt = ref<number | undefined>(undefined);
 const abspielen = ref(0);
-watch(
-  () => props.checked,
-  (ja) => {
-    if (ja && props.art === "ausloesen") abspielen.value += 1;
-  },
-);
+const aktuell = ref<number | undefined>(undefined);
+// erst nach einer richtigen Antwort schalten die Geräte der Reihe nach ein: nach einer falschen verriete das Bild die Lösung
+const geloest = computed(() => props.checked && check(task.value, aktuell.value));
+watch(geloest, (ja) => {
+  if (ja && props.art === "ausloesen") abspielen.value += 1;
+});
 function eingabe(e: Event): void {
   text.value = (e.target as HTMLInputElement).value;
-  const n = Number(text.value.trim().replace(",", "."));
-  emit("answer", text.value.trim() === "" || Number.isNaN(n) ? undefined : n);
+  aktuell.value = zahlLesen(text.value);
+  emit("answer", aktuell.value);
 }
 function waehlen(i: number): void {
   gewaehlt.value = i;
+  aktuell.value = i;
   emit("answer", i);
 }
 const geraete = computed(() =>
   task.value.geraete.map((g) => ({ name: g.name, watt: g.watt, an: props.art !== "ausloesen", stunden: 0 })),
 );
 const zeigen = computed<("strom" | "sicherung" | "kosten")[]>(() =>
-  props.art === "ausloesen" && props.checked ? ["strom", "sicherung"] : [],
+  props.art === "ausloesen" && geloest.value ? ["strom", "sicherung"] : [],
 );
 const einheit = computed(() => (props.art === "kosten" ? "€" : "A"));
 </script>
@@ -51,9 +52,10 @@ const einheit = computed(() => (props.art === "kosten" ? "€" : "A"));
 <template>
   <div class="haus-aufgabe">
     <p>{{ frage }}</p>
+    <p class="nur-vorlesen">{{ angaben(task) }}</p>
     <svg v-if="art === 'kosten'" viewBox="0 0 320 130" role="img" aria-label="Angaben zum Gerät">
       <rect class="rahmen" x="6" y="6" width="308" height="118" rx="6" />
-      <text class="beschr gross" x="16" y="30">Typenschild: {{ task.geraete[0]?.name }}</text>
+      <text class="beschr gross" x="16" y="30">Angaben zum Gerät: {{ task.geraete[0]?.name }}</text>
       <text class="beschr" x="16" y="52">Leistung: {{ zahl(task.geraete[0]?.watt ?? 0, 0) }} W</text>
       <text class="beschr" x="16" y="72">Betrieb: {{ zahl(task.stunden, 1) }} Stunden pro Tag</text>
       <text class="beschr" x="16" y="92">Zeitraum: {{ task.tage }} Tage</text>
@@ -83,6 +85,14 @@ const einheit = computed(() => (props.art === "kosten" ? "€" : "A"));
 </template>
 
 <style scoped>
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 .haus-aufgabe {
   display: grid;
   gap: 0.75rem;

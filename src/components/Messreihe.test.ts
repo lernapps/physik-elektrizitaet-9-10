@@ -33,8 +33,10 @@ test("die Messreihe rendert zwei Messgeräte mit Zeiger und Skala, ohne Digitala
   expect((html.match(/class="zeiger"/g) ?? []).length).toBe(2);
   expect(html).toContain("Messpunkt aufnehmen");
   expect(html).toContain("Länge des Drahtes");
-  // Konstantan 2 m, 0,2 mm²: R = 5 Ω, bei 6 V fließen 1,2 A: kein Text nennt diese Zahl
-  expect(html).not.toContain("1,2 A");
+  // Konstantan 2 m, 0,2 mm²: R = 5 Ω, bei 6 V fließen 1,2 A: kein sichtbarer Text nennt diese Zahl,
+  // nur der Text für Bildschirmleser (aria-label) liest den Zeigerstand vor
+  expect(html.replace(/aria-label="[^"]*"/g, "")).not.toContain("1,2 A");
+  expect(html).toContain("Amperemeter: 1,2");
 });
 
 test("mit punkte zeigt sie nur das Diagramm mit den Punkten und der Einheit der Achse", async () => {
