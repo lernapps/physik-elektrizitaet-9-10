@@ -165,6 +165,22 @@ const zaehler = computed(() => {
 });
 const pluspolLinks = computed(() => (props.pluspol ?? "rechts") === "links");
 const stromText = computed(() => (strom.value === 0 ? "kein Strom" : `${zahl(strom.value, 2)} A`));
+// dieselben Angaben wie im Bild, für Bildschirmleser
+const vorlesen = computed(() => {
+  const teile: string[] = [];
+  if (modus.value === "wechsel") teile.push("An Wechselspannung.");
+  else if (modus.value === "ruhe") teile.push("Schalter offen.");
+  else
+    teile.push(
+      `Pluspol ${pluspolLinks.value ? "links" : "rechts"}, Minuspol ${pluspolLinks.value ? "rechts" : "links"}.`,
+    );
+  if (zeigt("zaehler") && modus.value === "gleich") teile.push(`Am Strich vorbei: ${zaehler.value}.`);
+  if (zeigt("werte"))
+    teile.push(
+      `${MATERIALNAME[material.value]}, ${zahl(laenge.value, 1)} m, ${zahl(dicke.value, 1)} mm², R = ${zahl(widerstand.value, 1)} Ω, I = ${stromText.value}.`,
+    );
+  return teile.join(" ");
+});
 const elektronenPfeil = computed(() => (richtung.value === 1 ? "→" : "←"));
 const technischPfeil = computed(() => (richtung.value === 1 ? "←" : "→"));
 /** Platz unter den Pfeilen für Zähler und Werte. */
@@ -173,7 +189,7 @@ const unten = computed(() => (zeigt("zaehler") || zeigt("werte") ? 40 : 0));
 
 <template>
   <div class="lupe">
-    <svg :viewBox="`0 0 ${W} ${hoehe}`" role="img" :aria-label="name">
+    <svg :viewBox="`0 0 ${W} ${hoehe}`" role="img" :aria-label="`${name} ${vorlesen}`">
       <g v-for="(d, k) in draehte" :key="k">
         <rect class="rahmen" :x="LUPE.x0" :y="d.y" :width="LUPE.breite" :height="d.h" rx="6" />
         <text class="pol" :x="LUPE.x0" :y="d.y - 8" text-anchor="start">

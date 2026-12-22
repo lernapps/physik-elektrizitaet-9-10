@@ -56,6 +56,8 @@ watch([quelle, material, laenge, dicke], () => {
 });
 
 const strom = computed(() => messStrom(quelle.value, u.value, material.value, laenge.value, dicke.value));
+// dieselben Angaben wie im Bild, für Bildschirmleser
+const vorlesen = computed(() => `Voltmeter: ${zahl(u.value, 1)} V. Amperemeter: ${zahl(strom.value, 3)} A.`);
 // Der Skalenendwert des Amperemeters passt zum Bauteil: bei der höchsten Spannung noch im Bereich
 const stromEnde = computed(
   () =>
@@ -116,7 +118,7 @@ const nameLampe = computed(() => (quelle.value === "lampe" ? "Glühlampe" : `${M
 
 <template>
   <div class="messreihe">
-    <svg :viewBox="`0 0 ${W} ${hoehe}`" role="img" :aria-label="name">
+    <svg :viewBox="`0 0 ${W} ${hoehe}`" role="img" :aria-label="`${name} ${vorlesen}`">
       <g v-if="!statisch">
         <g v-for="g in geraete" :key="g.buchstabe">
           <path

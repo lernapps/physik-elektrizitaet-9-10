@@ -145,11 +145,19 @@ const striche = Array.from({ length: Math.round(ENDE / schritt) + 1 }, (_, n) =>
 const grenzeGrad = zeigerWinkel(SICHERUNG, ENDE);
 const hitze = computed(() => Math.min(1, zustand.value.ueberlast / UEBERLAST_MS));
 const monatsKosten = computed(() => kosten(kwh.value, preis.value));
+// dieselben Angaben wie im Bild, für Bildschirmleser
+const vorlesen = computed(
+  () =>
+    `Amperemeter: ${zahl(nenn.value, 1)} A.` +
+    (zeigt("sicherung")
+      ? ` Sicherung 16 A: ${zustand.value.ausgeloest ? "ausgelöst, Strom aus" : "Strom fließt"}.`
+      : ""),
+);
 </script>
 
 <template>
   <div class="haus">
-    <svg v-if="zeigt('strom')" viewBox="0 0 320 150" role="img" :aria-label="name">
+    <svg v-if="zeigt('strom')" viewBox="0 0 320 150" role="img" :aria-label="`${name} ${vorlesen}`">
       <path
         class="bogen"
         :d="`M ${ort(-55, R).x} ${ort(-55, R).y} A ${R} ${R} 0 0 1 ${ort(55, R).x} ${ort(55, R).y}`"

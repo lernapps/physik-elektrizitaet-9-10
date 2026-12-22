@@ -4,7 +4,7 @@
 // Aufgabe“ kommen vom Explainer.
 import { computed, ref } from "vue";
 import Messreihe from "./Messreihe.vue";
-import { generate } from "./MessreiheAufgabe.ts";
+import { angaben, generate } from "./MessreiheAufgabe.ts";
 import { zahl, zahlLesen } from "./Strom.ts";
 
 const props = defineProps<{
@@ -43,6 +43,7 @@ const draehte = computed(() => {
 <template>
   <div class="messreihe-aufgabe">
     <p>{{ frage }}</p>
+    <p class="nur-vorlesen">{{ angaben(task) }}</p>
     <svg
       v-if="draehte"
       viewBox="0 0 320 160"
@@ -86,6 +87,14 @@ const draehte = computed(() => {
 </template>
 
 <style scoped>
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 .messreihe-aufgabe {
   display: grid;
   gap: 0.75rem;

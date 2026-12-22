@@ -5,7 +5,7 @@
 // Reihe nach ein, in Echtzeit, und die Sicherung löst aus oder nicht.
 import { computed, ref, watch } from "vue";
 import Haus from "./Haus.vue";
-import { check, generate } from "./HausAufgabe.ts";
+import { check, angaben, generate } from "./HausAufgabe.ts";
 import { zahl, zahlLesen } from "./Strom.ts";
 
 const props = defineProps<{
@@ -52,6 +52,7 @@ const einheit = computed(() => (props.art === "kosten" ? "€" : "A"));
 <template>
   <div class="haus-aufgabe">
     <p>{{ frage }}</p>
+    <p class="nur-vorlesen">{{ angaben(task) }}</p>
     <svg v-if="art === 'kosten'" viewBox="0 0 320 130" role="img" aria-label="Angaben zum Gerät">
       <rect class="rahmen" x="6" y="6" width="308" height="118" rx="6" />
       <text class="beschr gross" x="16" y="30">Angaben zum Gerät: {{ task.geraete[0]?.name }}</text>
@@ -84,6 +85,14 @@ const einheit = computed(() => (props.art === "kosten" ? "€" : "A"));
 </template>
 
 <style scoped>
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 .haus-aufgabe {
   display: grid;
   gap: 0.75rem;

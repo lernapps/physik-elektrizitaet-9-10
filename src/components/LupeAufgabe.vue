@@ -4,7 +4,7 @@
 // Explainer. Bei Vorhersagen steht die Lupe still; nach „Prüfen“ läuft sie in Echtzeit los und bleibt am Ende stehen.
 import { computed, ref, watch } from "vue";
 import Elektronenlupe from "./Elektronenlupe.vue";
-import { check, generate } from "./LupeAufgabe.ts";
+import { check, angaben, generate } from "./LupeAufgabe.ts";
 import { zahlLesen } from "./Strom.ts";
 
 const props = defineProps<{
@@ -53,6 +53,7 @@ const name = computed(() =>
 <template>
   <div class="lupe-aufgabe">
     <p>{{ frage }}</p>
+    <p class="nur-vorlesen">{{ angaben(task) }}</p>
     <Elektronenlupe
       :key="seed"
       :name="name"
@@ -81,6 +82,14 @@ const name = computed(() =>
 </template>
 
 <style scoped>
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 .lupe-aufgabe {
   display: grid;
   gap: 0.75rem;

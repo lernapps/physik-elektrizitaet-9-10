@@ -4,7 +4,7 @@
 // Nach „Prüfen“ zeigt die Influenz-Aufgabe, wohin die Elektronen im Schnipsel wandern.
 import { computed, ref } from "vue";
 import Ladungsbuehne from "./Ladungsbuehne.vue";
-import { check, generate } from "./LadungAufgabe.ts";
+import { check, angaben, generate } from "./LadungAufgabe.ts";
 import { influenz, zahlLesen } from "./Strom.ts";
 
 const props = defineProps<{
@@ -55,6 +55,7 @@ function waehlen(i: number): void {
 <template>
   <div class="ladung-aufgabe">
     <p>{{ frage }}</p>
+    <p class="nur-vorlesen">{{ angaben(task) }}</p>
     <Ladungsbuehne
       :name="`Körper aus Zeichen: ein „+“ ist ein Atomrumpf, ein „−“ ein Elektron. ${task.koerper.map((k) => k.name).join(', ')}.`"
       :koerper="koerper"
@@ -76,6 +77,14 @@ function waehlen(i: number): void {
 </template>
 
 <style scoped>
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 .ladung-aufgabe {
   display: grid;
   gap: 0.75rem;
