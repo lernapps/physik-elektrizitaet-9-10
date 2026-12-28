@@ -1,0 +1,109 @@
+{
+  "format": 1,
+  "strand": "physik/elektrizitaetslehre",
+  "recapSkip": true,
+  "pages": [
+    {
+      "path": "ladung/elektrische-ladung/",
+      "title": "Elektrische Ladung",
+      "competencies": [
+        "elektrische-ladung"
+      ]
+    },
+    {
+      "path": "ladung/kern-huelle-modell/",
+      "title": "Kern und Hülle",
+      "competencies": [
+        "kern-huelle-modell"
+      ]
+    },
+    {
+      "path": "ladung/elektrostatische-phaenomene/",
+      "title": "Elektrostatik im Alltag",
+      "competencies": [
+        "elektrostatische-phaenomene"
+      ]
+    },
+    {
+      "path": "strom-im-draht/wiederholung/",
+      "title": "Das brauchst du hier: Strom und Spannung",
+      "recap": [
+        "physik/stromstaerke",
+        "physik/spannung",
+        "physik/gleich-wechselstrom"
+      ]
+    },
+    {
+      "path": "strom-im-draht/strom-als-ladungstransport/",
+      "title": "Strom ist wandernde Ladung",
+      "competencies": [
+        "strom-als-ladungstransport"
+      ]
+    },
+    {
+      "path": "widerstand/wiederholung/",
+      "title": "Das brauchst du hier: Widerstand und Messen",
+      "recap": [
+        "physik/widerstand",
+        "physik/stromstaerke-messen",
+        "physik/spannung-messen",
+        "physik/ohmsches-gesetz-rechnen"
+      ]
+    },
+    {
+      "path": "widerstand/widerstand-einflussgroessen/",
+      "title": "Widerstand eines Drahtes",
+      "competencies": [
+        "widerstand-einflussgroessen"
+      ]
+    },
+    {
+      "path": "widerstand/ohmsches-gesetz/",
+      "title": "Kennlinie und ohmsches Gesetz",
+      "competencies": [
+        "ohmsches-gesetz"
+      ]
+    },
+    {
+      "path": "widerstand/wiederholung-schaltungen/",
+      "title": "Das brauchst du hier: Reihe und parallel",
+      "recap": [
+        "physik/reihenschaltung-groessen",
+        "physik/parallelschaltung-groessen"
+      ]
+    },
+    {
+      "path": "widerstand/gesamtwiderstand/",
+      "title": "Gesamtwiderstand",
+      "competencies": [
+        "gesamtwiderstand"
+      ]
+    },
+    {
+      "path": "haushalt/wiederholung/",
+      "title": "Das brauchst du hier: Leistung",
+      "recap": "physik/leistung"
+    },
+    {
+      "path": "haushalt/elektrische-leistung/",
+      "title": "Elektrische Leistung",
+      "competencies": [
+        "elektrische-leistung"
+      ]
+    },
+    {
+      "path": "haushalt/elektrische-energie/",
+      "title": "Elektrische Energie und Kosten",
+      "competencies": [
+        "elektrische-energie"
+      ]
+    },
+    {
+      "path": "haushalt/hausinstallation-sicherungen/",
+      "title": "Sicherungen im Haus",
+      "competencies": [
+        "hausinstallation-sicherungen"
+      ]
+    }
+  ]
+}
